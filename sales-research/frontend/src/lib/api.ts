@@ -1,32 +1,9 @@
 import axios from 'axios';
 
-// Dynamically determine API URL based on environment
-const getApiUrl = () => {
-    if (typeof window === 'undefined') return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-
-    const hostname = window.location.hostname;
-
-    // 1. Localhost Check
-    if (hostname.includes('localhost') || hostname.includes('127.0.0.1')) {
-        return 'http://localhost:8000';
-    }
-
-    // 2. Staging Check
-    // Matches if hostname contains 'staging' (custom domain or cloud run URL)
-    if (hostname.includes('staging')) {
-        return 'https://glial-research-backend-service-staging-512561667165.us-central1.run.app';
-    }
-
-    // 3. Trial Check
-    if (hostname.includes('trial')) {
-        return 'https://glial-research-backend-service-trial-512561667165.us-central1.run.app';
-    }
-
-    // 4. Default to Production
-    return 'https://glial-research-backend-service-512561667165.us-central1.run.app';
-};
-
-export const API_URL = getApiUrl();
+// The browser calls this app on its own origin. Route handlers in src/app/api and
+// src/app/sales-research proxy to the backend (BACKEND_URL on the server) and add the
+// Google ID token, so the backend never needs to be public.
+export const API_URL = '';
 
 // Configure axios defaults
 axios.defaults.paramsSerializer = {

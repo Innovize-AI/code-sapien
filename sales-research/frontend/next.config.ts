@@ -1,22 +1,14 @@
 import type { NextConfig } from "next";
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
-
+// API calls to /api/* and /sales-research/* are proxied by route handlers in
+// src/app/api and src/app/sales-research (see src/lib/backend-proxy.ts), which add
+// a Google ID token for the backend. BACKEND_URL is read at runtime, not build time.
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   output: "standalone",
-  async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${BACKEND_URL}/api/:path*`,
-      },
-      {
-        source: '/sales-research/:path*',
-        destination: `${BACKEND_URL}/sales-research/:path*`,
-      },
-    ];
-  },
+  // The backend serves some routes with a trailing slash (e.g. /sales-research/). Keep the
+  // path exactly as the browser sent it so the proxy and FastAPI never redirect in a loop.
+  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;

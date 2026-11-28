@@ -15,6 +15,7 @@ spec:
         run.googleapis.com/cpu-throttling: false
     spec:
       containerConcurrency: 80
+      timeoutSeconds: 3600
       containers:
         - image: us-central1-docker.pkg.dev/innovize-ai/sales-research/glial-research-frontend-image:latest
           ports:
@@ -25,6 +26,8 @@ spec:
               cpu: "1000m"
               memory: "512Mi"
           env:
+            - name: BACKEND_URL
+              value: "https://glial-research-backend-service-trial-512561667165.us-central1.run.app"
             - name: ENVIRONMENT
               value: trial
             - name: NEXT_PUBLIC_API_URL

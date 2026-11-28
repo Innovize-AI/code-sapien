@@ -12,7 +12,6 @@ import {
   saveIntegrations,
   IntegrationSettings,
   fetchKitForms,
-  API_URL,
 } from "@/lib/api";
 import {
   CheckCircle2,
@@ -296,7 +295,7 @@ export default function IntegrationsPage() {
           {filtered.map((app) => {
             const isLocked = trialMode && app.id !== "slack";
             const isEnabled = configs[app.id]?.enabled;
-            const webhookUrl = `${API_URL}${app.webhookPath}`;
+            const webhookUrl = `${typeof window !== "undefined" ? window.location.origin : ""}${app.webhookPath}`;
 
             return (
               <div

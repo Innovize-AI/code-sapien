@@ -106,16 +106,16 @@ export function AnalysisSidePanel({
                     </SheetHeader>
 
                     {trialMode ? (
-                        <div className="h-[400px] flex flex-col items-center justify-center border-2 border-dashed rounded-xl bg-amber-50/20 p-8 text-center animate-in fade-in-50">
-                            <div className="bg-white p-4 rounded-full shadow-sm mb-4 border border-amber-100">
-                                <Lock className="w-8 h-8 text-amber-600" />
+                        <div className="h-[400px] flex flex-col items-center justify-center border-2 border-dashed rounded-xl bg-warning/20 p-8 text-center animate-in fade-in-50">
+                            <div className="bg-card p-4 rounded-full shadow-sm mb-4 border border-warning/25">
+                                <Lock className="w-8 h-8 text-warning" />
                             </div>
-                            <h3 className="text-lg font-bold text-amber-900">Manual Analysis is Locked</h3>
-                            <p className="text-amber-800/70 max-w-sm mt-2 text-sm">
+                            <h3 className="text-lg font-semibold text-warning">Manual Analysis is Locked</h3>
+                            <p className="text-warning/70 max-w-sm mt-2 text-sm">
                                 Deep-dive manual analysis is not available in the trial version. 
                                 Please use Find Leads or Autopilot to discover prospects.
                             </p>
-                            <Button variant="outline" className="mt-8 border-amber-500/50 text-amber-700 hover:bg-amber-500/10">
+                            <Button variant="outline" className="mt-8 border-warning/50 text-warning hover:bg-warning/10">
                                 Contact Support to Enable
                             </Button>
                         </div>

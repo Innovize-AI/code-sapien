@@ -122,10 +122,10 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
   };
   return (
     <Button size="sm" variant="outline"
-      className="h-7 px-2.5 gap-1.5 text-[10px] font-black uppercase tracking-tight shrink-0"
+      className="h-7 px-2.5 gap-1.5 text-[10px] font-semibold uppercase tracking-tight shrink-0"
       onClick={handle}
     >
-      {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+      {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
       {copied ? "Copied" : label}
     </Button>
   );
@@ -135,30 +135,30 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
 function EmailHistoryRow({ email }: { email: { subject: string; from: string; to?: string[]; date: string; text: string; direction: string } }) {
   const [expanded, setExpanded] = useState(false);
   return (
-    <div className="px-5 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-all cursor-pointer" onClick={() => setExpanded(!expanded)}>
+    <div className="px-5 py-4 hover:bg-muted/50 transition-all cursor-pointer" onClick={() => setExpanded(!expanded)}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <div className={cn("mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 text-white text-[10px] font-black",
-            email.direction === "received" ? "bg-emerald-500" : "bg-zinc-400 dark:bg-zinc-600")}>
+          <div className={cn("mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 text-paper text-[10px] font-semibold",
+            email.direction === "received" ? "bg-success" : "bg-muted-foreground/40")}>
             {email.direction === "received" ? <ArrowRight className="h-3 w-3 rotate-180" /> : <ArrowRight className="h-3 w-3" />}
           </div>
           <div className="min-w-0">
-            <p className="text-[12px] font-black text-zinc-900 dark:text-zinc-100 truncate">{email.subject}</p>
-            <p className="text-[11px] text-zinc-500 mt-0.5">{email.from}</p>
+            <p className="text-[12px] font-semibold text-foreground truncate">{email.subject}</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">{email.from}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] text-zinc-400 font-bold">{new Date(email.date).toLocaleDateString()}</span>
-          <Badge variant="secondary" className={cn("text-[9px] uppercase font-black h-4 px-1.5 border-none",
-            email.direction === "received" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500")}>
+          <span className="text-[10px] text-muted-foreground font-semibold">{new Date(email.date).toLocaleDateString()}</span>
+          <Badge variant="secondary" className={cn("text-[9px] uppercase font-semibold h-4 px-1.5 border-none",
+            email.direction === "received" ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>
             {email.direction}
           </Badge>
-          <ChevronRight className={cn("h-3.5 w-3.5 text-zinc-400 transition-transform", expanded && "rotate-90")} />
+          <ChevronRight className={cn("h-3.5 w-3.5 text-muted-foreground transition-transform", expanded && "rotate-90")} />
         </div>
       </div>
       {expanded && (
-        <div className="mt-3 ml-9 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-          <p className="text-[12px] text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-line">{email.text}</p>
+        <div className="mt-3 ml-9 p-3 rounded-lg bg-muted/50 border border-border">
+          <p className="text-[12px] text-muted-foreground leading-relaxed whitespace-pre-line">{email.text}</p>
         </div>
       )}
     </div>
@@ -179,35 +179,35 @@ function FieldValue({ value }: { value: any }) {
     return (
       <ul className="space-y-1.5 pl-3">
         {value.map((item, i) => (
-          <li key={i} className="flex gap-2 text-[13px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          <li key={i} className="flex gap-2 text-[13px] text-foreground leading-relaxed">
             <span className="text-primary/60 mt-1 text-[10px]">▸</span>
             {typeof item === "object" && item !== null ? (
-              <div className="flex-1 my-2 overflow-hidden rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 shadow-sm">
+              <div className="flex-1 my-2 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
                 {/* Special Case: Solution Object with Logical Gap Mapping */}
                 {item.logical_gap_mapping ? (
                   <div className="grid grid-cols-1 md:grid-cols-2">
-                    <div className="p-5 bg-rose-500/[0.02] space-y-3">
+                    <div className="p-5 bg-error/[0.02] space-y-3">
                       <div className="flex items-center gap-2">
-                         <div className="h-1 w-3 rounded-full bg-rose-500/30" />
-                         <span className="text-[9px] font-black text-rose-500 uppercase tracking-widest">Silent Friction / Logical Gapping</span>
+                         <div className="h-1 w-3 rounded-full bg-error/30" />
+                         <span className="text-[9px] font-semibold text-error uppercase tracking-widest">Silent Friction / Logical Gapping</span>
                       </div>
-                      <div className="text-[13px] text-zinc-700 dark:text-zinc-300 font-bold italic leading-relaxed">
+                      <div className="text-[13px] text-foreground font-semibold leading-relaxed">
                         <ReactMarkdown>{String(item.logical_gap_mapping)}</ReactMarkdown>
                       </div>
                     </div>
-                    <div className="p-5 border-l border-zinc-100 dark:border-zinc-800 bg-emerald-500/[0.02] space-y-3">
+                    <div className="p-5 border-l border-border bg-success/[0.02] space-y-3">
                       <div className="flex items-center gap-2">
-                         <div className="h-1 w-3 rounded-full bg-emerald-500/30" />
-                         <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">The Bridge / How it Helps</span>
+                         <div className="h-1 w-3 rounded-full bg-success/30" />
+                         <span className="text-[9px] font-semibold text-success uppercase tracking-widest">The Bridge / How it Helps</span>
                       </div>
                       <div className="space-y-2">
-                        <div className="text-[13px] text-zinc-800 dark:text-zinc-100 font-bold leading-relaxed">
+                        <div className="text-[13px] text-foreground font-semibold leading-relaxed">
                           <ReactMarkdown>{String(item.description)}</ReactMarkdown>
                         </div>
                         {item.expected_roi && (
                           <div className="pt-2 flex flex-col gap-1">
-                            <span className="text-[8px] font-black text-zinc-400 uppercase tracking-[0.2em]">Expected ROI / Impact</span>
-                            <div className="text-[12px] text-emerald-600 dark:text-emerald-400 font-black italic">
+                            <span className="text-[8px] font-semibold text-muted-foreground uppercase tracking-[0.2em]">Expected ROI / Impact</span>
+                            <div className="text-[12px] text-success font-semibold">
                               {String(item.expected_roi)}
                             </div>
                           </div>
@@ -215,9 +215,9 @@ function FieldValue({ value }: { value: any }) {
                       </div>
                     </div>
                     {item.title && (
-                      <div className="col-span-full px-5 py-2.5 bg-zinc-50 dark:bg-zinc-800/50 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                        <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Targeted Solution</span>
-                        <span className="text-[11px] font-black text-primary italic uppercase tracking-wider">{item.title}</span>
+                      <div className="col-span-full px-5 py-2.5 bg-muted/50 border-t border-border flex items-center justify-between">
+                        <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Targeted Solution</span>
+                        <span className="text-[11px] font-semibold text-primary uppercase tracking-wider">{item.title}</span>
                       </div>
                     )}
                   </div>
@@ -233,8 +233,8 @@ function FieldValue({ value }: { value: any }) {
                       const displayLabel = labelMap[k] || k.replace(/_/g, " ");
                       return (
                         <div key={k} className="flex flex-col gap-1">
-                          <span className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">{displayLabel}</span>
-                          <div className="text-[13px] text-zinc-700 dark:text-zinc-300 font-medium leading-relaxed">
+                          <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest">{displayLabel}</span>
+                          <div className="text-[13px] text-foreground font-medium leading-relaxed">
                             {typeof v === "object" ? JSON.stringify(v) : <ReactMarkdown>{String(v)}</ReactMarkdown>}
                           </div>
                         </div>
@@ -252,7 +252,7 @@ function FieldValue({ value }: { value: any }) {
 
   if (typeof value === "object" && value !== null) {
     return (
-      <div className="pl-3 border-l border-zinc-100 dark:border-zinc-800 space-y-3">
+      <div className="pl-3 border-l border-border space-y-3">
         {Object.entries(value).map(([k, v]) => {
           const labelMap: Record<string, string> = {
             logical_gap_mapping: "Silent Friction / Logical Gapping",
@@ -264,8 +264,8 @@ function FieldValue({ value }: { value: any }) {
           
           return (
             <div key={k} className="flex flex-col gap-1">
-              <span className="text-[9px] font-black text-primary/60 uppercase tracking-widest">{displayLabel}</span>
-              <div className="text-[13px] text-zinc-700 dark:text-zinc-300 font-medium leading-relaxed">
+              <span className="text-[9px] font-semibold text-primary/60 uppercase tracking-widest">{displayLabel}</span>
+              <div className="text-[13px] text-foreground font-medium leading-relaxed">
                 {typeof v === "object" ? JSON.stringify(v) : <ReactMarkdown>{String(v)}</ReactMarkdown>}
               </div>
             </div>
@@ -282,7 +282,7 @@ function FieldValue({ value }: { value: any }) {
 }
 
 function IntelContent({ content, excludeKeys = [] }: { content: any; excludeKeys?: string[] }) {
-  if (!content) return <p className="text-sm text-zinc-400 italic">No data available.</p>;
+  if (!content) return <p className="text-sm text-muted-foreground">No data available.</p>;
 
   let displayContent = content;
   if (typeof content === "string") {
@@ -318,9 +318,9 @@ function IntelContent({ content, excludeKeys = [] }: { content: any; excludeKeys
                return (
                  <div key={key} className="space-y-4">
                    <div className="flex items-center gap-3">
-                     <div className="h-px flex-1 bg-zinc-100 dark:bg-zinc-800" />
-                     <h4 className="text-[10px] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.3em]">{display}</h4>
-                     <div className="h-px flex-1 bg-zinc-100 dark:bg-zinc-800" />
+                     <div className="h-px flex-1 bg-muted" />
+                     <h4 className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.3em]">{display}</h4>
+                     <div className="h-px flex-1 bg-muted" />
                    </div>
                    <FieldValue value={value} />
                  </div>
@@ -331,10 +331,10 @@ function IntelContent({ content, excludeKeys = [] }: { content: any; excludeKeys
               const isPoor = String(value).includes("STOP") || String(value).includes("POOR");
               return (
                 <div key={key} className={cn("p-4 rounded-xl flex items-center gap-3 border",
-                  isPoor ? "bg-rose-500/5 border-rose-500/20 text-rose-600 dark:text-rose-400"
-                         : "bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400")}>
+                  isPoor ? "bg-error/5 border-error/20 text-error"
+                         : "bg-success/5 border-success/20 text-success")}>
                   {isPoor ? <ShieldAlert className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
-                  <span className="font-black text-lg italic uppercase">{String(value)}</span>
+                  <span className="font-semibold text-lg uppercase">{String(value)}</span>
                 </div>
               );
             }
@@ -342,7 +342,7 @@ function IntelContent({ content, excludeKeys = [] }: { content: any; excludeKeys
               <div key={key} className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary/40 shrink-0" />
-                  <h4 className="text-[10px] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em]">{display}</h4>
+                  <h4 className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.2em]">{display}</h4>
                 </div>
                 <div className="pl-4">
                   <FieldValue value={value} />
@@ -723,9 +723,9 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
   // ── Status helpers ────────────────────────────────────────────────────────
   const statusConfig: Record<string, { label: string; className: string }> = {
-    not_started: { label: "Not Started", className: "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400" },
-    in_progress: { label: "In Progress", className: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400" },
-    completed: { label: "Completed", className: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400" },
+    not_started: { label: "Not Started", className: "bg-muted text-muted-foreground" },
+    in_progress: { label: "In Progress", className: "bg-warning/10 text-warning" },
+    completed: { label: "Completed", className: "bg-success/10 text-success" },
   };
   const currentStatus = statusConfig[outreachStatus] || statusConfig.not_started;
 
@@ -733,12 +733,12 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
   // RENDER
   // ═════════════════════════════════════════════════════════════════════════
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-screen bg-muted/50">
 
       {/* ── PROFILE HERO ──────────────────────────────────────────────────── */}
-      <div className="relative bg-zinc-900 overflow-hidden">
+      <div className="relative inverse overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.18),transparent_60%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink/30 pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-6">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
@@ -746,16 +746,16 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             <div className="relative shrink-0">
               {data.profile_picture_url ? (
                 <img src={data.profile_picture_url} alt={identity.name}
-                  className="h-20 w-20 rounded-2xl object-cover ring-2 ring-white/10 shadow-2xl" />
+                  className="h-20 w-20 rounded-2xl object-cover ring-2 ring-foreground/10 shadow-2xl" />
               ) : (
-                <div className="h-20 w-20 rounded-2xl bg-zinc-800 border border-white/5 flex items-center justify-center shadow-xl">
-                  <User className="h-9 w-9 text-zinc-500" />
+                <div className="h-20 w-20 rounded-2xl inverse-raised border border-foreground/5 flex items-center justify-center shadow-xl">
+                  <User className="h-9 w-9 text-muted-foreground" />
                 </div>
               )}
               <div className={cn(
-                "absolute -bottom-1.5 -right-1.5 h-5 px-1.5 rounded-full border-2 border-zinc-900 flex items-center text-[8px] font-black uppercase tracking-wide",
-                (data.lead_score || 0) >= 75 ? "bg-emerald-500 text-white" :
-                (data.lead_score || 0) >= 50 ? "bg-amber-500 text-white" : "bg-zinc-600 text-white",
+                "absolute -bottom-1.5 -right-1.5 h-5 px-1.5 rounded-full border-2 border-border flex items-center text-[8px] font-semibold uppercase tracking-wide",
+                (data.lead_score || 0) >= 75 ? "bg-success text-on-accent" :
+                (data.lead_score || 0) >= 50 ? "bg-warning text-on-accent" : "bg-muted-foreground text-paper",
               )}>
                 {(data.lead_score || 0) >= 75 ? "Hot" : (data.lead_score || 0) >= 50 ? "Warm" : "Cold"}
               </div>
@@ -765,39 +765,39 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             <div className="flex-1 min-w-0 space-y-2.5">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                  <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-tight">{identity.name}</h1>
+                  <h1 className="text-2xl md:text-3xl font-semibold text-paper tracking-tight leading-tight">{identity.name}</h1>
                 </div>
 
-                <p className="text-zinc-400 text-sm leading-relaxed max-w-2xl">{identity.headline}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl">{identity.headline}</p>
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 {data.linkedin_url && (
                   <a href={data.linkedin_url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors group">
-                    <div className="p-1.5 rounded-lg bg-zinc-800 group-hover:bg-[#0077B5]/30 transition-all">
+                    className="flex items-center gap-2 text-muted-foreground hover:text-paper transition-colors group">
+                    <div className="p-1.5 rounded-lg inverse-raised group-hover:bg-[#0077B5]/30 transition-all">
                       <Linkedin className="h-3.5 w-3.5" />
                     </div>
-                    <span className="text-xs font-bold">LinkedIn</span>
+                    <span className="text-xs font-semibold">LinkedIn</span>
                     <ExternalLink className="h-2.5 w-2.5 opacity-0 group-hover:opacity-60 transition-all" />
                   </a>
                 )}
                 {data.website && (
                   <a href={ensureProtocol(data.website)} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors group">
-                    <div className="p-1.5 rounded-lg bg-zinc-800 group-hover:bg-primary/20 transition-all">
+                    className="flex items-center gap-2 text-muted-foreground hover:text-paper transition-colors group">
+                    <div className="p-1.5 rounded-lg inverse-raised group-hover:bg-primary/20 transition-all">
                       <Globe className="h-3.5 w-3.5" />
                     </div>
-                    <span className="text-xs font-bold truncate max-w-[160px]">{data.website}</span>
+                    <span className="text-xs font-semibold truncate max-w-[160px]">{data.website}</span>
                     <ExternalLink className="h-2.5 w-2.5 opacity-0 group-hover:opacity-60 transition-all" />
                   </a>
                 )}
                 {effectiveEmail && (
-                  <div className="flex items-center gap-2 text-zinc-400">
-                    <div className="p-1.5 rounded-lg bg-zinc-800">
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="p-1.5 rounded-lg inverse-raised">
                       <Mail className="h-3.5 w-3.5" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-white/90 leading-none">{effectiveEmail}</span>
+                      <span className="text-xs font-semibold text-paper/90 leading-none">{effectiveEmail}</span>
                       <div className="mt-1">
                         <VerificationBadge status={effectiveVerificationStatus} size="sm" />
                       </div>
@@ -810,7 +810,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
             {onRerun && (
               <Button variant="outline" size="sm" onClick={onRerun}
-                className="h-8 px-3 text-[10px] font-black uppercase bg-white/5 border-white/10 text-white hover:bg-white/10 gap-1.5 shrink-0 self-start">
+                className="h-8 px-3 text-[10px] font-semibold uppercase bg-card/5 border-foreground/10 text-paper hover:bg-card/10 gap-1.5 shrink-0 self-start">
                 <RotateCcw className="h-3 w-3" /> Re-run
               </Button>
             )}
@@ -818,42 +818,42 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
         </div>
 
         {/* Metrics strip */}
-        <div className="relative border-t border-white/[0.07] bg-black/30">
+        <div className="relative border-t border-foreground/[0.07] bg-ink/30">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center gap-5 overflow-x-auto scrollbar-none">
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Lead Score</span>
-              <span className="text-xl font-black text-blue-400 leading-none">
+              <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Lead Score</span>
+              <span className="text-xl font-semibold text-info leading-none">
                 {data.lead_score || (typeof data.lead_score_analysis === "object" ? data.lead_score_analysis?.total_lead_score : "—")}
               </span>
             </div>
-            <div className="h-4 w-px bg-white/10 shrink-0" />
+            <div className="h-4 w-px bg-card/10 shrink-0" />
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Heat</span>
-              <span className="text-xl font-black text-amber-400 leading-none">{data.buyer_journey_analysis?.sentiment_score || "—"}</span>
+              <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Heat</span>
+              <span className="text-xl font-semibold text-warning leading-none">{data.buyer_journey_analysis?.sentiment_score || "—"}</span>
             </div>
-            <div className="h-4 w-px bg-white/10 shrink-0" />
+            <div className="h-4 w-px bg-card/10 shrink-0" />
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Journey</span>
-              <span className="text-[11px] font-black text-white uppercase tracking-tight">
+              <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Journey</span>
+              <span className="text-[11px] font-semibold text-paper uppercase tracking-tight">
                 {data.buyer_journey_analysis?.journey_stage || (data.post_engagements?.length ? "Consideration" : "Awareness")}
               </span>
             </div>
-            <div className="h-4 w-px bg-white/10 shrink-0" />
+            <div className="h-4 w-px bg-card/10 shrink-0" />
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Status</span>
-              <span className={cn("text-[10px] font-black uppercase",
-                outreachStatus === "completed" ? "text-emerald-400" :
-                outreachStatus === "in_progress" ? "text-amber-400" : "text-white/60"
+              <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Status</span>
+              <span className={cn("text-[10px] font-semibold uppercase",
+                outreachStatus === "completed" ? "text-success" :
+                outreachStatus === "in_progress" ? "text-warning" : "text-paper/60"
               )}>
                 {currentStatus.label}
               </span>
             </div>
             {(data.extra_metadata?.lead_source || (data as any).input_lead_data?.lead_source) && (
               <>
-                <div className="h-4 w-px bg-white/10 shrink-0" />
+                <div className="h-4 w-px bg-card/10 shrink-0" />
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Source</span>
-                  <span className="text-[10px] font-black text-white/80 uppercase">
+                  <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Source</span>
+                  <span className="text-[10px] font-semibold text-paper/80 uppercase">
                     {(data.extra_metadata?.lead_source || (data as any).input_lead_data?.lead_source || "").replace(/_/g, " ")}
                   </span>
                 </div>
@@ -861,10 +861,10 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             )}
             {discoverySource && (
               <>
-                <div className="h-4 w-px bg-white/10 shrink-0" />
+                <div className="h-4 w-px bg-card/10 shrink-0" />
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Discovery</span>
-                  <span className="text-[10px] font-black text-amber-400 uppercase">
+                  <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Discovery</span>
+                  <span className="text-[10px] font-semibold text-warning uppercase">
                     {discoverySource.replace(/_/g, " ")}
                   </span>
                 </div>
@@ -872,12 +872,12 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             )}
             {isOutreachEdited && (
               <>
-                <div className="h-4 w-px bg-white/10 shrink-0" />
+                <div className="h-4 w-px bg-card/10 shrink-0" />
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[9px] font-black uppercase text-white/40 tracking-widest">Edited</span>
+                  <span className="text-[9px] font-semibold uppercase text-paper/40 tracking-widest">Edited</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xl font-black text-amber-400 leading-none">{editDepthPercentage}%</span>
-                    <Edit2 className="h-3 w-3 text-amber-400/60" />
+                    <span className="text-xl font-semibold text-warning leading-none">{editDepthPercentage}%</span>
+                    <Edit2 className="h-3 w-3 text-warning/60" />
                   </div>
                 </div>
               </>
@@ -887,7 +887,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
       </div>
 
       {/* ── TAB BAR ───────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+      <div className="sticky top-0 z-30 bg-card/90 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
           <div className="flex">
             {([
@@ -897,10 +897,10 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             ] as const).map(tab => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-3.5 text-[11px] font-black uppercase tracking-widest border-b-2 transition-all",
+                  "flex items-center gap-2 px-4 py-3.5 text-[11px] font-semibold uppercase tracking-widest border-b-2 transition-all",
                   activeTab === tab.id
                     ? "border-primary text-primary"
-                    : "border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300",
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 )}>
                 {tab.icon}{tab.label}
               </button>
@@ -908,7 +908,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
           </div>
           {/* Status pill always visible */}
           <div className="flex items-center gap-2">
-            <Badge className={cn("text-[9px] font-black uppercase tracking-widest border-none px-2.5 h-6", currentStatus.className)}>
+            <Badge className={cn("text-[9px] font-semibold uppercase tracking-widest border-none px-2.5 h-6", currentStatus.className)}>
               {currentStatus.label}
             </Badge>
           </div>
@@ -922,27 +922,27 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 space-y-6">
 
           {/* Status action bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 rounded-xl bg-card border border-border">
             <div className="flex items-center gap-2">
-              <div className={cn("h-2 w-2 rounded-full", outreachStatus === "completed" ? "bg-emerald-500" : outreachStatus === "in_progress" ? "bg-amber-500 animate-pulse" : "bg-zinc-400")} />
-              <span className="text-[11px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-widest">{currentStatus.label}</span>
+              <div className={cn("h-2 w-2 rounded-full", outreachStatus === "completed" ? "bg-success" : outreachStatus === "in_progress" ? "bg-warning animate-pulse" : "bg-muted-foreground/40")} />
+              <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-widest">{currentStatus.label}</span>
             </div>
             <div className="flex items-center gap-2">
               {outreachStatus === "not_started" && (
                 <Button size="sm" onClick={() => handleUpdateStatus("in_progress")} disabled={isUpdatingStatus}
-                  className="h-8 gap-1.5 text-[10px] font-black uppercase shadow-sm shadow-primary/20">
+                  className="h-8 gap-1.5 text-[10px] font-semibold uppercase shadow-sm shadow-primary/20">
                   <Zap className="h-3 w-3" /> Start Outreach
                 </Button>
               )}
               {outreachStatus === "in_progress" && (
                 <Button size="sm" onClick={() => handleUpdateStatus("completed")} disabled={isUpdatingStatus}
-                  className="h-8 gap-1.5 text-[10px] font-black uppercase bg-emerald-600 hover:bg-emerald-700 shadow-sm shadow-emerald-500/20">
+                  className="h-8 gap-1.5 text-[10px] font-semibold uppercase bg-success hover:bg-success shadow-sm shadow-success/20">
                   <Check className="h-3 w-3" /> Mark Completed
                 </Button>
               )}
               {outreachStatus === "completed" && (
                 <Button size="sm" variant="outline" onClick={() => handleUpdateStatus("in_progress")} disabled={isUpdatingStatus}
-                  className="h-8 gap-1.5 text-[10px] font-black uppercase">
+                  className="h-8 gap-1.5 text-[10px] font-semibold uppercase">
                   <RotateCcw className="h-3 w-3" /> Re-open
                 </Button>
               )}
@@ -954,14 +954,14 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                    <ShieldCheck className="h-3.5 w-3.5 text-amber-500" />
+                  <div className="h-7 w-7 rounded-lg bg-warning/10 border border-warning/20 flex items-center justify-center">
+                    <ShieldCheck className="h-3.5 w-3.5 text-warning" />
                   </div>
-                  <span className="text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-zinc-100">CSO Strategic Command</span>
-                  <Badge variant="outline" className="border-amber-500/30 text-amber-600 dark:text-amber-500 bg-amber-500/5 text-[9px] font-black uppercase h-5 px-2">Unified Verdict</Badge>
+                  <span className="text-sm font-semibold uppercase tracking-tight text-foreground">CSO Strategic Command</span>
+                  <Badge variant="outline" className="border-warning/30 text-warning bg-warning/5 text-[9px] font-semibold uppercase h-5 px-2">Unified Verdict</Badge>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => setIsProofOpen(true)}
-                  className="h-7 px-2.5 text-[10px] font-black uppercase text-zinc-400 hover:text-primary gap-1.5">
+                  className="h-7 px-2.5 text-[10px] font-semibold uppercase text-muted-foreground hover:text-primary gap-1.5">
                   <BookOpen className="h-3 w-3" /> View Proofs
                 </Button>
               </div>
@@ -971,8 +971,8 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
               {briefing.advanced_strategic_pivots && briefing.advanced_strategic_pivots.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {briefing.advanced_strategic_pivots.map((pivot: string, i: number) => (
-                    <div key={i} className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 hover:border-amber-500/25 transition-all">
-                      <div className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
+                    <div key={i} className="p-4 rounded-xl bg-warning/5 border border-warning/10 hover:border-warning/25 transition-all">
+                      <div className="text-[13px] font-semibold text-foreground leading-relaxed">
                         <ReactMarkdown>{pivot}</ReactMarkdown>
                       </div>
                     </div>
@@ -983,27 +983,27 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
           )}
 
           {/* Outreach section */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+          <div className="bg-card border border-border rounded-xl overflow-hidden">
             {/* Header */}
-            <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10 text-primary"><Target className="h-4 w-4" /></div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-zinc-100">Outreach Playbook</h2>
+                    <h2 className="text-sm font-semibold uppercase tracking-tight text-foreground">Outreach Playbook</h2>
                     {(data?.strategic_rag_briefing || data?.extra_metadata?.strategic_rag_briefing) && (
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <span className="cursor-help p-0.5 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">
+                            <span className="cursor-help p-0.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
                               <Info className="h-3.5 w-3.5" />
                             </span>
                           </TooltipTrigger>
-                          <TooltipContent className="max-w-md max-h-[400px] overflow-y-auto p-4 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xl rounded-lg">
+                          <TooltipContent className="max-w-md max-h-[400px] overflow-y-auto p-4 bg-card border border-border shadow-2xl rounded-lg">
                             <div className="space-y-2 text-left">
-                              <h4 className="text-xs font-black uppercase tracking-wider text-primary border-b pb-1">Pinecone RAG Intelligence</h4>
-                              <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Retrieved Playbooks & Narrative Context</p>
-                              <div className="text-[11px] text-zinc-600 dark:text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed mt-2 bg-zinc-50 dark:bg-zinc-900 p-2.5 rounded border border-zinc-100 dark:border-zinc-800">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-primary border-b pb-1">Pinecone RAG Intelligence</h4>
+                              <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest">Retrieved Playbooks & Narrative Context</p>
+                              <div className="text-[11px] text-muted-foreground whitespace-pre-wrap font-sans leading-relaxed mt-2 bg-muted/50 p-2.5 rounded border border-border">
                                 {data.strategic_rag_briefing || data.extra_metadata?.strategic_rag_briefing}
                               </div>
                             </div>
@@ -1012,32 +1012,32 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                       </TooltipProvider>
                     )}
                   </div>
-                  <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
+                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
                     {isSequence ? "Multi-touch Sequence" : "Campaign Drafts"}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 {isOutreachEdited && (
-                  <Badge variant="outline" className="h-7 px-2.5 gap-1.5 border-amber-500/30 text-amber-600 bg-amber-500/5 text-[9px] font-black uppercase">
+                  <Badge variant="outline" className="h-7 px-2.5 gap-1.5 border-warning/30 text-warning bg-warning/5 text-[9px] font-semibold uppercase">
                     <Edit2 className="h-2.5 w-2.5" /> Edited · {editDepthPercentage}%
                   </Badge>
                 )}
                 {isEditingOutreach ? (
                   <div className="flex gap-2">
                     <Button size="sm" variant="ghost" onClick={() => setIsEditingOutreach(false)} disabled={isSavingOutreach}
-                      className="h-8 gap-1.5 text-[10px] font-black uppercase">
+                      className="h-8 gap-1.5 text-[10px] font-semibold uppercase">
                       <X className="h-3 w-3" /> Cancel
                     </Button>
                     <Button size="sm" onClick={handleSaveOutreach} disabled={isSavingOutreach}
-                      className="h-8 gap-1.5 text-[10px] font-black uppercase">
+                      className="h-8 gap-1.5 text-[10px] font-semibold uppercase">
                       {isSavingOutreach ? <RotateCcw className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
                       Save Draft
                     </Button>
                   </div>
                 ) : (
                   <Button size="sm" variant="outline" onClick={() => setIsEditingOutreach(true)}
-                    className="h-8 gap-1.5 text-[10px] font-black uppercase border-dashed">
+                    className="h-8 gap-1.5 text-[10px] font-semibold uppercase border-dashed">
                     <Edit2 className="h-3 w-3" /> Edit
                   </Button>
                 )}
@@ -1046,14 +1046,14 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
             {/* Variant selector */}
             {hasVariants && campaignVariants.length > 1 && (
-              <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center gap-2">
-                <span className="text-[9px] font-black uppercase text-zinc-400 tracking-widest mr-1">Variant</span>
+              <div className="px-5 py-3 border-b border-border flex flex-wrap items-center gap-2">
+                <span className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest mr-1">Variant</span>
                 {campaignVariants.map((v: any, i: number) => (
                   <button key={i} onClick={() => setSelectedVariantIndex(i)}
-                    className={cn("px-3 py-1 rounded-md text-[10px] font-black uppercase tracking-tight transition-all flex items-center gap-1.5",
+                    className={cn("px-3 py-1 rounded-md text-[10px] font-semibold uppercase tracking-tight transition-all flex items-center gap-1.5",
                       selectedVariantIndex === i
-                        ? "bg-primary text-white"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700")}>
+                        ? "bg-primary text-on-accent"
+                        : "bg-muted text-muted-foreground hover:bg-border")}>
                     {v.variant_name || `Variant ${i + 1}`}
                     {v._edit_depth > 0 && (
                         <span className="text-[8px] opacity-70">· {v._edit_depth}%</span>
@@ -1061,7 +1061,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                   </button>
                 ))}
                 {activeOutreach?.primary_pain_point && (
-                  <span className="ml-2 text-[11px] text-zinc-500 italic truncate hidden md:inline">
+                  <span className="ml-2 text-[11px] text-muted-foreground truncate hidden md:inline">
                     "{activeOutreach.primary_pain_point}"
                   </span>
                 )}
@@ -1070,11 +1070,11 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
             {/* Tactical / Strategic tabs (only show strategic tab if CSO content exists) */}
             {strategicActions.length > 0 && (
-              <div className="px-5 pt-3 flex gap-4 border-b border-zinc-100 dark:border-zinc-800">
+              <div className="px-5 pt-3 flex gap-4 border-b border-border">
                 {(["tactical", "strategic"] as const).map(t => (
                   <button key={t} onClick={() => setActiveOutreachTab(t)}
-                    className={cn("pb-2.5 text-[10px] font-black uppercase tracking-widest border-b-2 transition-all",
-                      activeOutreachTab === t ? "border-primary text-primary" : "border-transparent text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300")}>
+                    className={cn("pb-2.5 text-[10px] font-semibold uppercase tracking-widest border-b-2 transition-all",
+                      activeOutreachTab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
                     {t === "tactical" ? (isSequence ? "Full Sequence" : "Rapid Execution") : "CSO Strategic"}
                   </button>
                 ))}
@@ -1085,9 +1085,9 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
             <div className="p-5">
               {/* Exit strategy / fit reasoning note */}
               {(activeOutreach?.exit_strategy || activeOutreach?.fit_reasoning) && (
-                <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-amber-500/5 border border-amber-500/10">
-                  <Zap className="h-3.5 w-3.5 text-amber-500 mt-0.5 shrink-0" />
-                  <p className="text-[12px] font-medium text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
+                <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-warning/5 border border-warning/10">
+                  <Zap className="h-3.5 w-3.5 text-warning mt-0.5 shrink-0" />
+                  <p className="text-[12px] font-medium text-foreground leading-relaxed">
                     "{activeOutreach.exit_strategy || activeOutreach.fit_reasoning}"
                   </p>
                 </div>
@@ -1095,42 +1095,42 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
               {/* Sequence steps (timeline) */}
               {activeOutreachTab === "tactical" && isSequence && (
-                <div className="relative ml-3 pl-7 border-l-2 border-zinc-100 dark:border-zinc-800 space-y-4">
+                <div className="relative ml-3 pl-7 border-l-2 border-border space-y-4">
                   {tacticalActions.map((action: any, i: number) => (
                     <div key={i} className="relative">
                       {/* Timeline node */}
                       <div className={cn(
-                        "absolute -left-[35px] top-3 h-6 w-6 rounded-full border-2 border-white dark:border-zinc-950 flex items-center justify-center z-10 text-white text-[9px] font-black shadow-sm",
-                        action.type === "email" ? "bg-zinc-800" : "bg-primary",
+                        "absolute -left-[35px] top-3 h-6 w-6 rounded-full border-2 border-border flex items-center justify-center z-10 text-paper text-[9px] font-semibold shadow-sm",
+                        action.type === "email" ? "inverse-raised" : "bg-primary",
                       )}>
                         {action.type === "email" ? <Mail className="h-2.5 w-2.5" /> : <Linkedin className="h-2.5 w-2.5" />}
                       </div>
 
-                      <div className="bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 rounded-xl p-4 hover:border-primary/30 transition-all">
+                      <div className="bg-muted/50 border border-border rounded-xl p-4 hover:border-primary/30 transition-all">
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-black text-zinc-500 uppercase tracking-tight">{action.title}</span>
-                            <Badge className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase h-4 px-1.5">
+                            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-tight">{action.title}</span>
+                            <Badge className="bg-primary/10 text-primary border-none text-[8px] font-semibold uppercase h-4 px-1.5">
                               {action.narrative_angle || (action.type === "email" ? "Email" : "LinkedIn")}
                             </Badge>
                             {action.delay_days !== undefined && (
-                              <Badge variant="outline" className="text-[8px] font-black text-zinc-400 h-4 px-1.5">
+                              <Badge variant="outline" className="text-[8px] font-semibold text-muted-foreground h-4 px-1.5">
                                 Day {action.delay_days}
                               </Badge>
                             )}
                             {action.trigger === "if_no_reply" && (
-                              <Badge variant="outline" className="text-[8px] font-black text-amber-500 border-amber-500/30 h-4 px-1.5">
+                              <Badge variant="outline" className="text-[8px] font-semibold text-warning border-warning/30 h-4 px-1.5">
                                 If No Reply
                               </Badge>
                             )}
                             {action.cta_type && (
-                              <Badge variant="outline" className="text-[8px] font-black text-indigo-500 border-indigo-500/30 h-4 px-1.5 uppercase">
+                              <Badge variant="outline" className="text-[8px] font-semibold text-info border-info/30 h-4 px-1.5 uppercase">
                                 {action.cta_type.replace(/_/g, " ")}
                               </Badge>
                             )}
                             {/* Per-step edited indicator */}
                             {action._edit_depth > 0 && (
-                                <Badge variant="outline" className="text-[8px] font-black text-emerald-500 border-emerald-500/30 h-4 px-1.5 gap-1">
+                                <Badge variant="outline" className="text-[8px] font-semibold text-success border-success/30 h-4 px-1.5 gap-1">
                                     <Edit2 className="h-2 w-2" /> {action._edit_depth}% Edited
                                 </Badge>
                             )}
@@ -1138,8 +1138,8 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                           <CopyButton text={isEditingOutreach ? (editedOutreach.steps?.[i]?.draft || action.content) : action.content} label="Copy" />
                         </div>
                         {(action.email_subject || (isEditingOutreach && action.type === "email")) && (
-                          <div className="flex flex-col gap-1.5 mb-3 py-2 px-3 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
-                            <span className="text-[9px] font-black text-zinc-400 uppercase">Subject:</span>
+                          <div className="flex flex-col gap-1.5 mb-3 py-2 px-3 rounded-md bg-card border border-border">
+                            <span className="text-[9px] font-semibold text-muted-foreground uppercase">Subject:</span>
                             {isEditingOutreach ? (
                               <div className="space-y-2">
                                 <Input
@@ -1149,7 +1149,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                     if (newSteps[i]) newSteps[i] = { ...newSteps[i], email_subject: e.target.value };
                                     setEditedOutreach((p: any) => ({ ...p, steps: newSteps }));
                                   }}
-                                  className="h-8 text-[12px] font-bold bg-transparent border-primary/20 focus:border-primary/50"
+                                  className="h-8 text-[12px] font-semibold bg-transparent border-primary/20 focus:border-primary/50"
                                   placeholder="Enter email subject..."
                                 />
                                 <Input
@@ -1159,7 +1159,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                     if (newSteps[i]) newSteps[i] = { ...newSteps[i], preview_text: e.target.value };
                                     setEditedOutreach((p: any) => ({ ...p, steps: newSteps }));
                                   }}
-                                  className="h-7 text-[10px] bg-transparent border-primary/10 focus:border-primary/30 italic"
+                                  className="h-7 text-[10px] bg-transparent border-primary/10 focus:border-primary/30"
                                   placeholder="Mobile preview text..."
                                 />
                                 {action.subject_line_variants?.length > 0 && (
@@ -1170,7 +1170,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                           <TooltipTrigger asChild>
                                             <Badge 
                                               variant="secondary" 
-                                              className="cursor-pointer bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 text-[8px] font-bold transition-colors"
+                                              className="cursor-pointer bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 text-[8px] font-semibold transition-colors"
                                               onClick={() => {
                                                 const newSteps = [...(editedOutreach.steps || [])];
                                                 if (newSteps[i]) newSteps[i] = { ...newSteps[i], email_subject: v };
@@ -1191,11 +1191,11 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                               </div>
                             ) : (
                               <div className="space-y-1.5">
-                                <span className="text-[12px] font-bold text-zinc-900 dark:text-zinc-100">
+                                <span className="text-[12px] font-semibold text-foreground">
                                   {selectedSubjectVariants[`var_${selectedVariantIndex}_step_${i}`] || action.email_subject}
                                 </span>
                                 {action.preview_text && (
-                                  <p className="text-[10px] text-zinc-400 font-medium italic truncate">
+                                  <p className="text-[10px] text-muted-foreground font-medium truncate">
                                     Preview: {action.preview_text}
                                   </p>
                                 )}
@@ -1210,10 +1210,10 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                               <Badge 
                                                 variant="secondary" 
                                                 className={cn(
-                                                  "cursor-pointer text-[8px] font-bold transition-colors",
+                                                  "cursor-pointer text-[8px] font-semibold transition-colors",
                                                   isSelected 
                                                     ? "bg-primary/20 text-primary border border-primary/30" 
-                                                    : "bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100"
+                                                    : "bg-muted/50 hover:bg-muted"
                                                 )}
                                                 onClick={() => {
                                                   setSelectedSubjectVariants(prev => ({ 
@@ -1243,9 +1243,9 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                           </div>
                         )}
                         {action.internal_note && (
-                          <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-tight mb-2">Note: {action.internal_note}</p>
+                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-tight mb-2">Note: {action.internal_note}</p>
                         )}
-                        <div className="prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium text-zinc-700 dark:text-zinc-300 italic border-l-2 border-primary/10 pl-3">
+                        <div className="prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium text-foreground border-l-2 border-primary/10 pl-3">
                           {isEditingOutreach ? (
                             <div className="space-y-3">
                               <Textarea
@@ -1258,8 +1258,8 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                 className="min-h-[120px] text-[13px] leading-relaxed resize-none bg-transparent border-primary/20 focus:border-primary/50"
                                 placeholder="Enter draft content..."
                               />
-                              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                                <span className="text-[9px] font-black text-zinc-400 uppercase mb-1 block">P.S. Line:</span>
+                              <div className="pt-2 border-t border-border">
+                                <span className="text-[9px] font-semibold text-muted-foreground uppercase mb-1 block">P.S. Line:</span>
                                 <Input
                                   value={editedOutreach.steps?.[i]?.ps_line || ""}
                                   onChange={(e) => {
@@ -1267,7 +1267,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                                     if (newSteps[i]) newSteps[i] = { ...newSteps[i], ps_line: e.target.value };
                                     setEditedOutreach((p: any) => ({ ...p, steps: newSteps }));
                                   }}
-                                  className="h-8 text-[11px] bg-transparent border-primary/10 focus:border-primary/30 italic text-primary"
+                                  className="h-8 text-[11px] bg-transparent border-primary/10 focus:border-primary/30 text-primary"
                                   placeholder="Add a P.S. line..."
                                 />
                               </div>
@@ -1276,8 +1276,8 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                             <div className="space-y-3">
                               <ReactMarkdown>{action.draft || action.content || ""}</ReactMarkdown>
                               {action.ps_line && (
-                                <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-700/50">
-                                  <p className="text-[12px] font-bold text-primary italic">
+                                <div className="mt-4 pt-3 border-t border-border">
+                                  <p className="text-[12px] font-semibold text-primary">
                                     <span className="text-[10px] uppercase tracking-widest mr-2 opacity-50">P.S.</span>
                                     {action.ps_line}
                                   </p>
@@ -1289,24 +1289,24 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
                         {/* Grounding Evidence / Sources for this step */}
                         {action.sources && action.sources.length > 0 && !isEditingOutreach && (
-                          <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-700/50 space-y-2">
+                          <div className="mt-4 pt-3 border-t border-border space-y-2">
                             <div className="flex items-center gap-2">
                               <BookOpen className="h-3 w-3 text-primary" />
-                              <span className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Grounding Evidence / Playbook</span>
+                              <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest">Grounding Evidence / Playbook</span>
                             </div>
                             <div className="flex flex-wrap gap-2">
                               {action.sources.map((src: any, idx: number) => (
                                 <TooltipProvider key={idx}>
                                   <Tooltip>
                                     <TooltipTrigger asChild>
-                                      <Badge variant="outline" className="cursor-help bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-[10px] font-bold py-1 px-2.5 text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors">
+                                      <Badge variant="outline" className="cursor-help bg-card border-border text-[10px] font-semibold py-1 px-2.5 text-muted-foreground hover:text-primary transition-colors">
                                         {src.source}
                                       </Badge>
                                     </TooltipTrigger>
-                                    <TooltipContent className="max-w-xs p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+                                    <TooltipContent className="max-w-xs p-4 bg-card border border-border shadow-2xl">
                                       <div className="space-y-2">
-                                        <p className="text-[9px] font-black uppercase text-primary tracking-widest">Verified Snippet</p>
-                                        <p className="text-[11px] font-medium leading-relaxed italic text-zinc-700 dark:text-zinc-300">"{src.snippet}"</p>
+                                        <p className="text-[9px] font-semibold uppercase text-primary tracking-widest">Verified Snippet</p>
+                                        <p className="text-[11px] font-medium leading-relaxed text-foreground">"{src.snippet}"</p>
                                       </div>
                                     </TooltipContent>
                                   </Tooltip>
@@ -1325,13 +1325,13 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
               {activeOutreachTab === "tactical" && !isSequence && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {tacticalActions.map((action: any, i: number) => (
-                    <div key={i} className={cn("rounded-xl p-5 space-y-3 border", action.type === "email" ? "bg-zinc-900 border-zinc-800" : "bg-zinc-50 dark:bg-zinc-800/50 border-zinc-200 dark:border-zinc-700")}>
+                    <div key={i} className={cn("rounded-xl p-5 space-y-3 border", action.type === "email" ? "inverse border-border" : "bg-muted/50 border-border")}>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className={cn("p-1.5 rounded-lg", action.type === "email" ? "bg-primary/20 text-primary" : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-primary shadow-sm")}>
+                          <div className={cn("p-1.5 rounded-lg", action.type === "email" ? "bg-primary/20 text-primary" : "bg-card border border-border text-primary shadow-sm")}>
                             {action.icon}
                           </div>
-                          <span className={cn("text-[10px] font-black uppercase tracking-widest", action.type === "email" ? "text-zinc-400" : "text-zinc-500")}>
+                          <span className={cn("text-[10px] font-semibold uppercase tracking-widest", action.type === "email" ? "text-muted-foreground" : "text-muted-foreground")}>
                             {action.title}
                           </span>
                         </div>
@@ -1346,34 +1346,34 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                             else if (action.title.toLowerCase().includes("linkedin")) setEditedOutreach((p: any) => ({ ...p, linkedin_message: val }));
                             else setEditedOutreach((p: any) => ({ ...p, email_body: val }));
                           }}
-                          className={cn("min-h-[100px] text-[13px] leading-relaxed resize-none", action.type === "email" ? "bg-zinc-800 border-zinc-700 text-zinc-100" : "")}
+                          className={cn("min-h-[100px] text-[13px] leading-relaxed resize-none", action.type === "email" ? "inverse-raised border-muted-foreground/40 text-muted-foreground/70" : "")}
                         />
                       ) : (
-                        <div className={cn("prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium italic border-l-2 pl-3", action.type === "email" ? "text-zinc-200 border-primary/20" : "text-zinc-800 dark:text-zinc-200 border-primary/10")}>
+                        <div className={cn("prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium border-l-2 pl-3", action.type === "email" ? "text-muted-foreground/70 border-primary/20" : "text-foreground border-primary/10")}>
                           <ReactMarkdown>{action.content}</ReactMarkdown>
                         </div>
                       )}
 
                       {/* Grounding Evidence for standalone messages */}
                       {action.sources && action.sources.length > 0 && !isEditingOutreach && (
-                        <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-700/50 space-y-2">
+                        <div className="mt-4 pt-3 border-t border-border space-y-2">
                           <div className="flex items-center gap-2">
                             <BookOpen className="h-3 w-3 text-primary" />
-                            <span className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Grounding Evidence / Playbook</span>
+                            <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest">Grounding Evidence / Playbook</span>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             {action.sources.map((src: any, idx: number) => (
                               <TooltipProvider key={idx}>
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <Badge variant="outline" className={cn("cursor-help border-zinc-200 dark:border-zinc-800 text-[10px] font-bold py-1 px-2.5 transition-colors", action.type === "email" ? "bg-zinc-800 text-zinc-400 hover:text-primary" : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-primary")}>
+                                    <Badge variant="outline" className={cn("cursor-help border-border text-[10px] font-semibold py-1 px-2.5 transition-colors", action.type === "email" ? "inverse-raised text-muted-foreground hover:text-primary" : "bg-card text-muted-foreground hover:text-primary")}>
                                       {src.source}
                                     </Badge>
                                   </TooltipTrigger>
-                                  <TooltipContent className="max-w-xs p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+                                  <TooltipContent className="max-w-xs p-4 bg-card border border-border shadow-2xl">
                                     <div className="space-y-2">
-                                      <p className="text-[9px] font-black uppercase text-primary tracking-widest">Verified Snippet</p>
-                                      <p className="text-[11px] font-medium leading-relaxed italic text-zinc-700 dark:text-zinc-300">"{src.snippet}"</p>
+                                      <p className="text-[9px] font-semibold uppercase text-primary tracking-widest">Verified Snippet</p>
+                                      <p className="text-[11px] font-medium leading-relaxed text-foreground">"{src.snippet}"</p>
                                     </div>
                                   </TooltipContent>
                                 </Tooltip>
@@ -1391,16 +1391,16 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
               {activeOutreachTab === "strategic" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {strategicActions.map((action: any, i: number) => (
-                    <div key={i} className={cn("rounded-xl p-5 space-y-3 border", action.type === "email" ? "bg-zinc-900 border-zinc-800" : "bg-zinc-50 dark:bg-zinc-800/50 border-zinc-200 dark:border-zinc-700")}>
+                    <div key={i} className={cn("rounded-xl p-5 space-y-3 border", action.type === "email" ? "inverse border-border" : "bg-muted/50 border-border")}>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className={cn("p-1.5 rounded-lg", action.type === "email" ? "bg-primary/20 text-primary" : "bg-white dark:bg-zinc-900 border border-zinc-200 text-primary shadow-sm")}>
+                          <div className={cn("p-1.5 rounded-lg", action.type === "email" ? "bg-primary/20 text-primary" : "bg-card border border-border text-primary shadow-sm")}>
                             {action.icon}
                           </div>
-                          <span className={cn("text-[10px] font-black uppercase tracking-widest", action.type === "email" ? "text-zinc-400" : "text-zinc-500")}>{action.title}</span>
-                          <Badge variant="outline" className="text-[8px] font-black text-amber-500 border-amber-500/30 h-4 px-1.5">CSO</Badge>
+                          <span className={cn("text-[10px] font-semibold uppercase tracking-widest", action.type === "email" ? "text-muted-foreground" : "text-muted-foreground")}>{action.title}</span>
+                          <Badge variant="outline" className="text-[8px] font-semibold text-warning border-warning/30 h-4 px-1.5">CSO</Badge>
                           {action._edit_depth > 0 && (
-                            <Badge variant="outline" className="text-[8px] font-black text-emerald-500 border-emerald-500/30 h-4 px-1.5 gap-1">
+                            <Badge variant="outline" className="text-[8px] font-semibold text-success border-success/30 h-4 px-1.5 gap-1">
                                 <Edit2 className="h-2 w-2" /> {action._edit_depth}% Edited
                             </Badge>
                           )}
@@ -1415,34 +1415,34 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                             if (action.type === "linkedin") setEditedStrategicOutreach((p: any) => ({ ...p, linkedin_message: val }));
                             else setEditedStrategicOutreach((p: any) => ({ ...p, email_body: val }));
                           }}
-                          className={cn("min-h-[100px] text-[13px] leading-relaxed resize-none", action.type === "email" ? "bg-zinc-800 border-zinc-700 text-zinc-100" : "")}
+                          className={cn("min-h-[100px] text-[13px] leading-relaxed resize-none", action.type === "email" ? "inverse-raised border-muted-foreground/40 text-muted-foreground/70" : "")}
                         />
                       ) : (
-                        <div className={cn("prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium italic border-l-2 pl-3", action.type === "email" ? "text-zinc-200 border-primary/20" : "text-zinc-800 dark:text-zinc-200 border-primary/10")}>
+                        <div className={cn("prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium border-l-2 pl-3", action.type === "email" ? "text-muted-foreground/70 border-primary/20" : "text-foreground border-primary/10")}>
                           <ReactMarkdown>{action.content}</ReactMarkdown>
                         </div>
                       )}
 
                       {/* Grounding Evidence for strategic messages */}
                       {action.sources && action.sources.length > 0 && !isEditingOutreach && (
-                        <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+                        <div className="mt-4 pt-3 border-t border-border space-y-2">
                           <div className="flex items-center gap-2">
                             <BookOpen className="h-3 w-3 text-primary" />
-                            <span className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Grounding Evidence / Playbook</span>
+                            <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest">Grounding Evidence / Playbook</span>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             {action.sources.map((src: any, idx: number) => (
                               <TooltipProvider key={idx}>
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <Badge variant="outline" className={cn("cursor-help border-zinc-200 dark:border-zinc-800 text-[10px] font-bold py-1 px-2.5 transition-colors", action.type === "email" ? "bg-zinc-800 text-zinc-400 hover:text-primary" : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-primary")}>
+                                    <Badge variant="outline" className={cn("cursor-help border-border text-[10px] font-semibold py-1 px-2.5 transition-colors", action.type === "email" ? "inverse-raised text-muted-foreground hover:text-primary" : "bg-card text-muted-foreground hover:text-primary")}>
                                       {src.source}
                                     </Badge>
                                   </TooltipTrigger>
-                                  <TooltipContent className="max-w-xs p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+                                  <TooltipContent className="max-w-xs p-4 bg-card border border-border shadow-2xl">
                                     <div className="space-y-2">
-                                      <p className="text-[9px] font-black uppercase text-primary tracking-widest">Verified Snippet</p>
-                                      <p className="text-[11px] font-medium leading-relaxed italic text-zinc-700 dark:text-zinc-300">"{src.snippet}"</p>
+                                      <p className="text-[9px] font-semibold uppercase text-primary tracking-widest">Verified Snippet</p>
+                                      <p className="text-[11px] font-medium leading-relaxed text-foreground">"{src.snippet}"</p>
                                     </div>
                                   </TooltipContent>
                                 </Tooltip>
@@ -1458,17 +1458,17 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
               {/* Hook / strategic angle */}
               {hook && activeOutreachTab === "tactical" && (
-                <div className="mt-4 flex items-start gap-3 p-4 rounded-xl bg-zinc-100 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700">
-                  <div className="p-2 rounded-lg bg-white dark:bg-zinc-900 text-amber-500 border border-amber-100 dark:border-amber-900/30 shrink-0">
+                <div className="mt-4 flex items-start gap-3 p-4 rounded-xl bg-muted border border-border">
+                  <div className="p-2 rounded-lg bg-card text-warning border border-warning/25 shrink-0">
                     <Zap className="h-4 w-4" />
                   </div>
                   <div className="space-y-1 flex-1 min-w-0">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Psychological Hook</span>
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-muted-foreground">Psychological Hook</span>
                     {isEditingOutreach ? (
                       <Textarea value={editedOutreach.hook} onChange={(e) => setEditedOutreach((p: any) => ({ ...p, hook: e.target.value }))}
-                        className="min-h-[60px] text-[13px] italic resize-none" placeholder="Strategic hook..." />
+                        className="min-h-[60px] text-[13px] resize-none" placeholder="Strategic hook..." />
                     ) : (
-                      <p className="text-[14px] font-black text-zinc-900 dark:text-white italic leading-snug">"{hook}"</p>
+                      <p className="text-[14px] font-semibold text-foreground leading-snug">"{hook}"</p>
                     )}
                   </div>
                 </div>
@@ -1477,9 +1477,9 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
               {/* Primary proofs for sequence */}
               {activeOutreach?.sources && activeOutreach.sources.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2 items-center px-1">
-                  <span className="text-[9px] font-black uppercase text-zinc-400 tracking-widest mr-1">Primary Proof Assets:</span>
+                  <span className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest mr-1">Primary Proof Assets:</span>
                   {activeOutreach.sources.map((src: any, idx: number) => (
-                    <Badge key={idx} variant="secondary" className="bg-primary/10 text-primary border-none text-[9px] font-black uppercase tracking-tight">
+                    <Badge key={idx} variant="secondary" className="bg-primary/10 text-primary border-none text-[9px] font-semibold uppercase tracking-tight">
                       {src.source}
                     </Badge>
                   ))}
@@ -1490,24 +1490,24 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Buyer Journey */}
           {data.buyer_journey_analysis && (
-              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+              <div className="bg-card border border-border rounded-xl overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <TrendingUp className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-black uppercase tracking-tight">Buyer Journey</span>
+                    <span className="text-sm font-semibold uppercase tracking-tight">Buyer Journey</span>
                   </div>
                   {isEditingJourney ? (
                     <div className="flex gap-1.5">
-                      <Button size="sm" variant="ghost" onClick={() => { setIsEditingJourney(false); setEditedJourney({ ...data.buyer_journey_analysis }); }} disabled={isSavingJourney} className="h-7 px-2.5 text-[10px] font-black uppercase gap-1">
+                      <Button size="sm" variant="ghost" onClick={() => { setIsEditingJourney(false); setEditedJourney({ ...data.buyer_journey_analysis }); }} disabled={isSavingJourney} className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1">
                         <X className="h-2.5 w-2.5" /> Cancel
                       </Button>
-                      <Button size="sm" onClick={handleSaveJourney} disabled={isSavingJourney} className="h-7 px-2.5 text-[10px] font-black uppercase gap-1">
+                      <Button size="sm" onClick={handleSaveJourney} disabled={isSavingJourney} className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1">
                         {isSavingJourney ? <RotateCcw className="h-2.5 w-2.5 animate-spin" /> : <Save className="h-2.5 w-2.5" />} Save
                       </Button>
                     </div>
                   ) : (
                     <Button size="sm" variant="ghost" onClick={() => setIsEditingJourney(true)}
-                      className="h-7 px-2.5 text-[10px] font-black uppercase text-zinc-400 gap-1.5">
+                      className="h-7 px-2.5 text-[10px] font-semibold uppercase text-muted-foreground gap-1.5">
                       <Edit2 className="h-3 w-3" /> Edit
                     </Button>
                   )}
@@ -1515,58 +1515,58 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                 <div className="p-4 space-y-3">
                   <div className="grid grid-cols-3 gap-3">
                     {/* Stage */}
-                    <div className="p-3 rounded-xl bg-zinc-900 text-white col-span-1 space-y-2">
-                      <div className="text-[9px] font-black uppercase text-zinc-500 tracking-widest">Stage</div>
+                    <div className="p-3 rounded-xl inverse text-foreground col-span-1 space-y-2">
+                      <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Stage</div>
                       {isEditingJourney ? (
-                        <Input value={editedJourney?.journey_stage || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, journey_stage: e.target.value }))} className="h-7 text-xs bg-white/10 border-white/20 text-white uppercase" />
+                        <Input value={editedJourney?.journey_stage || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, journey_stage: e.target.value }))} className="h-7 text-xs bg-card/10 border-foreground/20 text-paper uppercase" />
                       ) : (
-                        <div className="text-sm font-black italic text-white uppercase leading-tight">{data.buyer_journey_analysis.journey_stage || "Discovery"}</div>
+                        <div className="text-sm font-semibold text-paper uppercase leading-tight">{data.buyer_journey_analysis.journey_stage || "Discovery"}</div>
                       )}
-                      <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                      <div className="h-1 w-full bg-card/10 rounded-full overflow-hidden">
                         <div className="h-full bg-primary" style={{ width: `${(isEditingJourney ? editedJourney?.sentiment_score : data.buyer_journey_analysis.sentiment_score) || 50}%` }} />
                       </div>
                     </div>
                     {/* Heat */}
-                    <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 space-y-2">
-                      <div className="text-[9px] font-black uppercase text-zinc-500 tracking-widest">Heat</div>
+                    <div className="p-3 rounded-xl bg-muted/50 border border-border space-y-2">
+                      <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Heat</div>
                       {isEditingJourney ? (
                         <Input type="number" min="0" max="100" value={editedJourney?.sentiment_score || 50}
                           onChange={(e) => setEditedJourney((p: any) => ({ ...p, sentiment_score: parseInt(e.target.value) }))}
-                          className="h-7 text-lg font-black text-amber-500 bg-amber-500/5 border-amber-500/20 w-full" />
+                          className="h-7 text-lg font-semibold text-warning bg-warning/5 border-warning/20 w-full" />
                       ) : (
-                        <div className="text-2xl font-black text-amber-500 italic">{data.buyer_journey_analysis.sentiment_score || 50}</div>
+                        <div className="text-2xl font-semibold text-warning">{data.buyer_journey_analysis.sentiment_score || 50}</div>
                       )}
                       {isEditingJourney ? (
                         <select value={editedJourney?.urgency_level} onChange={(e) => setEditedJourney((p: any) => ({ ...p, urgency_level: e.target.value }))}
-                          className="w-full text-[9px] font-black uppercase border rounded px-1 py-0.5 bg-white dark:bg-zinc-900">
+                          className="w-full text-[9px] font-semibold uppercase border rounded px-1 py-0.5 bg-card">
                           {["Low", "Medium", "High", "Critical"].map(u => <option key={u} value={u}>{u}</option>)}
                         </select>
                       ) : (
-                        <Badge className={cn("text-[9px] font-black uppercase border-none px-1.5 h-4",
-                          data.buyer_journey_analysis.urgency_level === "High" || data.buyer_journey_analysis.urgency_level === "Critical" ? "bg-rose-500 text-white" : "bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400")}>
+                        <Badge className={cn("text-[9px] font-semibold uppercase border-none px-1.5 h-4",
+                          data.buyer_journey_analysis.urgency_level === "High" || data.buyer_journey_analysis.urgency_level === "Critical" ? "bg-error text-on-accent" : "bg-border text-muted-foreground")}>
                           {data.buyer_journey_analysis.urgency_level || "Normal"}
                         </Badge>
                       )}
                     </div>
                     {/* Optimal play */}
-                    <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 space-y-1.5">
-                      <div className="text-[9px] font-black uppercase text-emerald-600/70 tracking-widest">Play</div>
+                    <div className="p-3 rounded-xl bg-success/5 border border-success/10 space-y-1.5">
+                      <div className="text-[9px] font-semibold uppercase text-success/70 tracking-widest">Play</div>
                       {isEditingJourney ? (
-                        <Textarea value={editedJourney?.optimal_play || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, optimal_play: e.target.value }))} className="min-h-[60px] text-[11px] bg-emerald-500/5 border-emerald-500/20 resize-none" />
+                        <Textarea value={editedJourney?.optimal_play || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, optimal_play: e.target.value }))} className="min-h-[60px] text-[11px] bg-success/5 border-success/20 resize-none" />
                       ) : (
-                        <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 italic leading-relaxed">"{data.buyer_journey_analysis.optimal_play}"</p>
+                        <p className="text-[11px] font-semibold text-success leading-relaxed">"{data.buyer_journey_analysis.optimal_play}"</p>
                       )}
                     </div>
                   </div>
                   {/* Strategic reasoning */}
-                  <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-                    <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest mb-1.5 flex items-center gap-1.5">
+                  <div className="p-3 rounded-xl bg-muted/50 border border-border">
+                    <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest mb-1.5 flex items-center gap-1.5">
                       <MessageSquareQuote className="h-3 w-3" /> Strategic Reasoning
                     </div>
                     {isEditingJourney ? (
-                      <Textarea value={editedJourney?.strategic_reasoning || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, strategic_reasoning: e.target.value }))} className="min-h-[60px] text-[12px] italic resize-none" />
+                      <Textarea value={editedJourney?.strategic_reasoning || ""} onChange={(e) => setEditedJourney((p: any) => ({ ...p, strategic_reasoning: e.target.value }))} className="min-h-[60px] text-[12px] resize-none" />
                     ) : (
-                      <p className="text-[13px] text-zinc-600 dark:text-zinc-400 italic leading-relaxed">{data.buyer_journey_analysis.strategic_reasoning}</p>
+                      <p className="text-[13px] text-muted-foreground leading-relaxed">{data.buyer_journey_analysis.strategic_reasoning}</p>
                     )}
                   </div>
                 </div>
@@ -1582,21 +1582,21 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 flex gap-6 items-start">
           {/* Left nav */}
           <aside className="w-52 shrink-0 sticky top-[106px]">
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
               {INTEL_GROUPS.map((group) => (
-                <div key={group.label} className="border-b border-zinc-100 dark:border-zinc-800 last:border-0">
-                  <div className="px-3 py-2 text-[9px] font-black uppercase tracking-widest text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50">
+                <div key={group.label} className="border-b border-border last:border-0">
+                  <div className="px-3 py-2 text-[9px] font-semibold uppercase tracking-widest text-muted-foreground bg-muted/50">
                     {group.label}
                   </div>
                   {group.sections.map((s) => (
                     <button key={s.id} onClick={() => setActiveIntelSection(s.id)}
                       className={cn(
-                        "w-full flex items-center gap-2.5 px-3 py-2.5 text-[11px] font-bold text-left transition-all",
+                        "w-full flex items-center gap-2.5 px-3 py-2.5 text-[11px] font-semibold text-left transition-all",
                         activeIntelSection === s.id
                           ? "bg-primary/5 text-primary border-l-2 border-primary"
-                          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border-l-2 border-transparent",
+                          : "text-muted-foreground hover:bg-muted/50 border-l-2 border-transparent",
                       )}>
-                      <span className={activeIntelSection === s.id ? "text-primary" : "text-zinc-400"}>{s.icon}</span>
+                      <span className={activeIntelSection === s.id ? "text-primary" : "text-muted-foreground"}>{s.icon}</span>
                       {s.title}
                     </button>
                   ))}
@@ -1607,15 +1607,15 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Content */}
           <div className="flex-1 min-w-0">
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
 
               {/* Section header */}
-              <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+              <div className="px-6 py-4 border-b border-border flex items-center justify-between">
                 <div>
                   {INTEL_GROUPS.flatMap(g => g.sections).find(s => s.id === activeIntelSection) && (
                     <div className="flex items-center gap-2.5">
                       <span className="text-primary">{INTEL_GROUPS.flatMap(g => g.sections).find(s => s.id === activeIntelSection)!.icon}</span>
-                      <h2 className="text-sm font-black uppercase tracking-tight text-zinc-900 dark:text-zinc-100">
+                      <h2 className="text-sm font-semibold uppercase tracking-tight text-foreground">
                         {INTEL_GROUPS.flatMap(g => g.sections).find(s => s.id === activeIntelSection)!.title}
                       </h2>
                     </div>
@@ -1626,17 +1626,17 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                   isEditingStrategicCommand ? (
                     <div className="flex gap-2">
                       <Button size="sm" variant="ghost" onClick={() => setIsEditingStrategicCommand(false)} disabled={isSavingStrategic}
-                        className="h-7 px-2.5 text-[10px] font-black uppercase gap-1">
+                        className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1">
                         <X className="h-2.5 w-2.5" /> Cancel
                       </Button>
                       <Button size="sm" onClick={handleSaveStrategicCommand} disabled={isSavingStrategic}
-                        className="h-7 px-2.5 text-[10px] font-black uppercase gap-1">
+                        className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1">
                         {isSavingStrategic ? <RotateCcw className="h-2.5 w-2.5 animate-spin" /> : <Save className="h-2.5 w-2.5" />} Save
                       </Button>
                     </div>
                   ) : (
                     <Button size="sm" variant="outline" onClick={() => { setEditedStrategicCommand(data.sales_research_report.advanced_next_steps); setIsEditingStrategicCommand(true); }}
-                      className="h-7 px-2.5 text-[10px] font-black uppercase border-dashed gap-1">
+                      className="h-7 px-2.5 text-[10px] font-semibold uppercase border-dashed gap-1">
                       <Edit2 className="h-2.5 w-2.5" /> Edit Steps
                     </Button>
                   )
@@ -1659,19 +1659,19 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                       }} />
                     </div>
                     {briefing.executive_blueprint_summary && (
-                      <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 space-y-2">
-                        <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Executive Summary</h4>
-                        <p className="text-[14px] text-zinc-700 dark:text-zinc-300 leading-relaxed">{briefing.executive_blueprint_summary}</p>
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-2">
+                        <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Executive Summary</h4>
+                        <p className="text-[14px] text-foreground leading-relaxed">{briefing.executive_blueprint_summary}</p>
                       </div>
                     )}
                     {briefing.advanced_strategic_pivots?.length && (
                       <div className="space-y-3">
-                        <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-2">
-                          <Zap className="h-3 w-3 text-amber-500" /> Advanced Strategic Pivots
+                        <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                          <Zap className="h-3 w-3 text-warning" /> Advanced Strategic Pivots
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {briefing.advanced_strategic_pivots.map((pivot, i) => (
-                            <div key={i} className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-[13px] font-bold text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
+                            <div key={i} className="p-4 rounded-xl bg-warning/5 border border-warning/10 text-[13px] font-semibold text-foreground leading-relaxed">
                               <ReactMarkdown>{pivot}</ReactMarkdown>
                             </div>
                           ))}
@@ -1686,23 +1686,23 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                   <div className="space-y-6">
                     {/* Advanced next steps with editing */}
                     {(data.sales_research_report?.advanced_next_steps || editedStrategicCommand.length > 0) && (
-                      <div className="space-y-3 pb-6 border-b border-zinc-100 dark:border-zinc-800">
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-2">
+                      <div className="space-y-3 pb-6 border-b border-border">
+                        <h3 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                           <Zap className="h-3 w-3 text-primary" /> Advanced Next Steps
                         </h3>
                         <div className="relative pl-5 border-l-2 border-primary/20 space-y-3">
                           {(isEditingStrategicCommand ? editedStrategicCommand : data.sales_research_report?.advanced_next_steps || []).map((step: any, i: number) => (
                             <div key={i} className="relative">
-                              <div className="absolute -left-[22px] top-3 h-4 w-4 rounded-full bg-white dark:bg-zinc-900 border-2 border-primary flex items-center justify-center text-[8px] font-black text-primary">{i + 1}</div>
+                              <div className="absolute -left-[22px] top-3 h-4 w-4 rounded-full bg-card border-2 border-primary flex items-center justify-center text-[8px] font-semibold text-primary">{i + 1}</div>
                               {isEditingStrategicCommand ? (
                                 <div className="space-y-1">
                                   <Textarea value={step} onChange={(e) => { const ns = [...editedStrategicCommand]; ns[i] = e.target.value; setEditedStrategicCommand(ns); }}
-                                    className="min-h-[80px] text-[13px] font-bold italic resize-none" />
+                                    className="min-h-[80px] text-[13px] font-semibold resize-none" />
                                   <Button size="sm" variant="ghost" onClick={() => setEditedStrategicCommand(editedStrategicCommand.filter((_, idx) => idx !== i))}
-                                    className="h-5 text-[9px] text-rose-500 hover:text-rose-600 uppercase">Remove</Button>
+                                    className="h-5 text-[9px] text-error hover:text-error uppercase">Remove</Button>
                                 </div>
                               ) : (
-                                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[13px] font-bold text-zinc-900 dark:text-zinc-100 italic leading-relaxed">
+                                <div className="p-4 rounded-xl bg-muted/50 border border-border text-[13px] font-semibold text-foreground leading-relaxed">
                                   <ReactMarkdown>{String(step)}</ReactMarkdown>
                                 </div>
                               )}
@@ -1710,7 +1710,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                           ))}
                           {isEditingStrategicCommand && (
                             <Button size="sm" variant="outline" onClick={() => setEditedStrategicCommand([...editedStrategicCommand, ""])}
-                              className="h-7 text-[10px] font-black uppercase border-dashed gap-1 w-full">
+                              className="h-7 text-[10px] font-semibold uppercase border-dashed gap-1 w-full">
                               <Plus className="h-3 w-3" /> Add Step
                             </Button>
                           )}
@@ -1724,20 +1724,20 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                 {/* Discovery Intelligence */}
                 {activeIntelSection === "discovery" && (
                   <div className="space-y-6">
-                    <div className="p-5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+                    <div className="p-5 rounded-xl bg-card border border-border shadow-sm">
                       <div className="flex items-center gap-2 mb-3">
-                        <Badge className="bg-primary/10 text-primary border-none text-[9px] font-black uppercase">{discoverySource}</Badge>
+                        <Badge className="bg-primary/10 text-primary border-none text-[9px] font-semibold uppercase">{discoverySource}</Badge>
                       </div>
-                      <div className="prose prose-zinc dark:prose-invert max-w-none text-[14px] leading-[1.8] italic">
+                      <div className="prose prose-zinc dark:prose-invert max-w-none text-[14px] leading-[1.8]">
                         <ReactMarkdown>{extraMeta.lead_extracted_data?.discovery_insights || inputLead.lead_extracted_data?.discovery_insights || "No discovery insights."}</ReactMarkdown>
                       </div>
                     </div>
                     {(extraMeta.discovery_context?.comments || inputLead.discovery_context?.comments) && (
                       <div className="space-y-2">
-                        <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Original Context</h4>
+                        <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Original Context</h4>
                         <ul className="space-y-2">
                           {((extraMeta.discovery_context?.comments || inputLead.discovery_context?.comments) as string[]).map((c, i) => (
-                            <li key={i} className="text-[13px] text-zinc-600 dark:text-zinc-400 italic border-l-2 border-primary/20 pl-3 py-1">"{c}"</li>
+                            <li key={i} className="text-[13px] text-muted-foreground border-l-2 border-primary/20 pl-3 py-1">"{c}"</li>
                           ))}
                         </ul>
                       </div>
@@ -1773,19 +1773,19 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                       <>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                           {[
-                            { label: "Firmographic", score: data.lead_score_analysis.score_breakdown?.firmographic_fit?.score || 0, color: "text-blue-500", bg: "bg-blue-500/5 border-blue-500/10" },
-                            { label: "Persona", score: data.lead_score_analysis.score_breakdown?.persona_alignment?.score || 0, color: "text-emerald-500", bg: "bg-emerald-500/5 border-emerald-500/10" },
-                            { label: "Behavioral", score: data.lead_score_analysis.score_breakdown?.behavioral_engagement?.score || 0, color: "text-orange-500", bg: "bg-orange-500/5 border-orange-500/10" },
-                            { label: "Intent", score: data.lead_score_analysis.score_breakdown?.strategic_intent?.score || 0, color: "text-rose-500", bg: "bg-rose-500/5 border-rose-500/10" },
+                            { label: "Firmographic", score: data.lead_score_analysis.score_breakdown?.firmographic_fit?.score || 0, color: "text-info", bg: "bg-info/5 border-info/10" },
+                            { label: "Persona", score: data.lead_score_analysis.score_breakdown?.persona_alignment?.score || 0, color: "text-success", bg: "bg-success/5 border-success/10" },
+                            { label: "Behavioral", score: data.lead_score_analysis.score_breakdown?.behavioral_engagement?.score || 0, color: "text-warning", bg: "bg-warning/5 border-warning/10" },
+                            { label: "Intent", score: data.lead_score_analysis.score_breakdown?.strategic_intent?.score || 0, color: "text-error", bg: "bg-error/5 border-error/10" },
                           ].map((item) => (
                             <div key={item.label} className={cn("p-4 rounded-xl border flex flex-col items-center text-center", item.bg)}>
-                              <div className={cn("text-2xl font-black", item.color)}>{item.score}</div>
-                              <div className="text-[9px] font-black uppercase tracking-widest text-zinc-400 mt-1">{item.label}</div>
+                              <div className={cn("text-2xl font-semibold", item.color)}>{item.score}</div>
+                              <div className="text-[9px] font-semibold uppercase tracking-widest text-muted-foreground mt-1">{item.label}</div>
                             </div>
                           ))}
                         </div>
                         {data.lead_score_analysis.analysis && (
-                          <div className="p-5 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800 text-[14px] leading-relaxed italic">
+                          <div className="p-5 rounded-xl inverse text-muted-foreground/70 border border-border text-[14px] leading-relaxed">
                             {data.lead_score_analysis.analysis}
                           </div>
                         )}
@@ -1794,7 +1794,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                             {data.lead_score_analysis.lead_score_recommendations.map((rec: string, i: number) => (
                               <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-primary/5 border border-primary/10">
                                 <div className="h-1.5 w-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                                <span className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300 italic">{rec}</span>
+                                <span className="text-[13px] font-semibold text-foreground">{rec}</span>
                               </div>
                             ))}
                           </div>
@@ -1834,31 +1834,31 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
               { label: "Social Signals", value: data.post_engagements?.length || 0, color: "text-primary", bg: "border-primary/10 bg-primary/5" },
-              { label: "Emails Tracked", value: data.email_history?.length || 0, color: "text-emerald-500", bg: "border-emerald-500/10 bg-emerald-500/5" },
-              { label: "Conversions", value: conversionCount, color: "text-amber-500", bg: "border-amber-500/10 bg-amber-500/5" },
-              { label: "News Triggers", value: data.company_news?.length || 0, color: "text-blue-500", bg: "border-blue-500/10 bg-blue-500/5" },
-              { label: "Hiring Signals", value: data.hiring_data?.length || 0, color: "text-purple-500", bg: "border-purple-500/10 bg-purple-500/5" },
-              { label: "Prospect Posts", value: prospectPosts.length, color: "text-rose-500", bg: "border-rose-500/10 bg-rose-500/5" },
+              { label: "Emails Tracked", value: data.email_history?.length || 0, color: "text-success", bg: "border-success/10 bg-success/5" },
+              { label: "Conversions", value: conversionCount, color: "text-warning", bg: "border-warning/10 bg-warning/5" },
+              { label: "News Triggers", value: data.company_news?.length || 0, color: "text-info", bg: "border-info/10 bg-info/5" },
+              { label: "Hiring Signals", value: data.hiring_data?.length || 0, color: "text-plum", bg: "border-plum/10 bg-plum/5" },
+              { label: "Prospect Posts", value: prospectPosts.length, color: "text-error", bg: "border-error/10 bg-error/5" },
             ].map(stat => (
               <div key={stat.label} className={cn("rounded-xl p-3.5 border", stat.bg)}>
-                <div className="text-[8px] font-black uppercase tracking-widest text-zinc-400 mb-1">{stat.label}</div>
-                <div className={cn("text-2xl font-black leading-none", stat.color)}>{stat.value}</div>
+                <div className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</div>
+                <div className={cn("text-2xl font-semibold leading-none", stat.color)}>{stat.value}</div>
               </div>
             ))}
           </div>
 
           {/* Intent Signals Waterfall & Strategic Angles */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
+          <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
+              <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
                 <BarChart3 className="h-4 w-4 text-primary" /> Intent Signals Waterfall & Strategic Angles
               </span>
-              <Badge className="bg-primary/10 text-primary border-none text-[10px] font-black uppercase tracking-wider">
+              <Badge className="bg-primary/10 text-primary border-none text-[10px] font-semibold uppercase tracking-wider">
                 Ranked by priority
               </Badge>
             </div>
             <div className="p-5 space-y-4">
-              <p className="text-[12px] text-zinc-500 leading-relaxed dark:text-zinc-400">
+              <p className="text-[12px] text-muted-foreground leading-relaxed">
                 Our multi-tiered waterfall scans prospect and company channels to identify high-intent triggers. Standard buying angles are dynamically generated based on active signals.
               </p>
               
@@ -1873,7 +1873,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     desc: "Prospect took explicit action on our owned assets, indicating immediate purchasing intent.",
                     angle: "Direct offer addressing their stated interest with automated meeting links.",
                     color: "amber",
-                    icon: <Zap className="h-4 w-4 text-amber-500" />,
+                    icon: <Zap className="h-4 w-4 text-warning" />,
                   },
                   {
                     title: "Active Hiring",
@@ -1884,7 +1884,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     desc: "Active company recruitment in operational or back-office roles matching our templates.",
                     angle: `Hiring ${data.hiring_data?.[0]?.role || "operations"} - position our templates to absorb operational overhead.`,
                     color: "purple",
-                    icon: <TrendingUp className="h-4 w-4 text-purple-500" />,
+                    icon: <TrendingUp className="h-4 w-4 text-plum" />,
                   },
                   {
                     title: "Competitor Intercept",
@@ -1895,7 +1895,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     desc: "Prospect left a comment on a direct competitor's page, asking questions or discussing software.",
                     angle: "Direct interception presenting automated alternatives to competitor friction points.",
                     color: "blue",
-                    icon: <MessageSquareQuote className="h-4 w-4 text-blue-500" />,
+                    icon: <MessageSquareQuote className="h-4 w-4 text-info" />,
                   },
                   {
                     title: "Topic/Keyword Match",
@@ -1906,7 +1906,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     desc: "Prospect is actively posting or commenting on relevant industry keywords and topics.",
                     angle: "Contextual hook framing our automation platform around their specific topic discussions.",
                     color: "rose",
-                    icon: <Linkedin className="h-4 w-4 text-rose-500" />,
+                    icon: <Linkedin className="h-4 w-4 text-error" />,
                   },
                   {
                     title: "General ICP Fit",
@@ -1917,51 +1917,51 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     desc: "Corporate parameters (size, sector) and persona seniority map to our sweet spot.",
                     angle: "Standard persona-based value prop customized for their specific role and industry vertical.",
                     color: "emerald",
-                    icon: <Target className="h-4 w-4 text-emerald-500" />,
+                    icon: <Target className="h-4 w-4 text-success" />,
                   },
                 ].map((tier, idx) => {
                   const borderClass = tier.active
-                    ? tier.color === "amber" ? "border-amber-500/30 bg-amber-500/[0.03] dark:bg-amber-500/[0.05]"
-                      : tier.color === "purple" ? "border-purple-500/30 bg-purple-500/[0.03] dark:bg-purple-500/[0.05]"
-                      : tier.color === "blue" ? "border-blue-500/30 bg-blue-500/[0.03] dark:bg-blue-500/[0.05]"
-                      : tier.color === "rose" ? "border-rose-500/30 bg-rose-500/[0.03] dark:bg-rose-500/[0.05]"
-                      : "border-emerald-500/30 bg-emerald-500/[0.03] dark:bg-emerald-500/[0.05]"
-                    : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 opacity-60";
+                    ? tier.color === "amber" ? "border-warning/30 bg-warning/[0.03]"
+                      : tier.color === "purple" ? "border-plum/30 bg-plum/[0.03]"
+                      : tier.color === "blue" ? "border-info/30 bg-info/[0.03]"
+                      : tier.color === "rose" ? "border-error/30 bg-error/[0.03]"
+                      : "border-success/30 bg-success/[0.03]"
+                    : "border-border bg-muted/50 opacity-60";
                   
                   return (
                     <div key={idx} className={cn("p-4 rounded-xl border flex flex-col justify-between space-y-3 transition-all", borderClass)}>
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-black uppercase text-zinc-400 dark:text-zinc-500 tracking-wider">Tier {idx + 1}</span>
-                          <span className="text-[10px] font-black text-zinc-400 dark:text-zinc-500">Score {tier.score}</span>
+                          <span className="text-[10px] font-semibold uppercase text-muted-foreground tracking-wider">Tier {idx + 1}</span>
+                          <span className="text-[10px] font-semibold text-muted-foreground">Score {tier.score}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           {tier.icon}
-                          <span className="text-xs font-black text-zinc-800 dark:text-zinc-200">{tier.title}</span>
+                          <span className="text-xs font-semibold text-foreground">{tier.title}</span>
                         </div>
-                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-snug">{tier.desc}</p>
+                        <p className="text-[10px] text-muted-foreground leading-snug">{tier.desc}</p>
                       </div>
                       
-                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+                      <div className="pt-2 border-t border-border">
                         {tier.active ? (
                           <div className="space-y-1">
-                            <Badge variant="outline" className={cn("text-[9px] font-black uppercase tracking-wide border-none px-1.5 h-4.5",
-                              tier.color === "amber" ? "text-amber-500 bg-amber-500/10"
-                              : tier.color === "purple" ? "text-purple-500 bg-purple-500/10"
-                              : tier.color === "blue" ? "text-blue-500 bg-blue-500/10"
-                              : tier.color === "rose" ? "text-rose-500 bg-rose-500/10"
-                              : "text-emerald-500 bg-emerald-500/10"
+                            <Badge variant="outline" className={cn("text-[9px] font-semibold uppercase tracking-wide border-none px-1.5 h-4.5",
+                              tier.color === "amber" ? "text-warning bg-warning/10"
+                              : tier.color === "purple" ? "text-plum bg-plum/10"
+                              : tier.color === "blue" ? "text-info bg-info/10"
+                              : tier.color === "rose" ? "text-error bg-error/10"
+                              : "text-success bg-success/10"
                             )}>
                               {tier.activeLabel}
                             </Badge>
-                            <div className="text-[10px] font-bold text-zinc-800 dark:text-zinc-300 italic leading-snug">
+                            <div className="text-[10px] font-semibold text-foreground leading-snug">
                               "{tier.angle}"
                             </div>
                           </div>
                         ) : (
                           <div className="space-y-1">
-                            <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest">Not Detected</span>
-                            <div className="text-[9px] text-zinc-400 dark:text-zinc-600 leading-snug">
+                            <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest">Not Detected</span>
+                            <div className="text-[9px] text-muted-foreground leading-snug">
                               {tier.placeholder}
                             </div>
                           </div>
@@ -1975,28 +1975,28 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
           </div>
 
           {/* Contact Readiness */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800">
-              <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" /> Contact Readiness
+          <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-border">
+              <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-success" /> Contact Readiness
               </span>
             </div>
             <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* Email */}
               <div className={cn("p-3 rounded-xl border space-y-1.5 sm:col-span-2 lg:col-span-1",
-                effectiveVerificationStatus === "verified" ? "bg-emerald-500/5 border-emerald-500/15" :
-                effectiveVerificationStatus === "invalid" ? "bg-rose-500/5 border-rose-500/15" :
-                effectiveEmail ? "bg-amber-500/5 border-amber-500/15" : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700")}>
+                effectiveVerificationStatus === "verified" ? "bg-success/5 border-success/15" :
+                effectiveVerificationStatus === "invalid" ? "bg-error/5 border-error/15" :
+                effectiveEmail ? "bg-warning/5 border-warning/15" : "bg-muted/50 border-border")}>
                 <div className="flex items-center justify-between">
-                  <Mail className="h-4 w-4 text-zinc-400" />
-                  {effectiveVerificationStatus === "verified" && <ShieldCheck className="h-3 w-3 text-emerald-500" />}
-                  {effectiveVerificationStatus === "invalid" && <ShieldAlert className="h-3 w-3 text-rose-500" />}
-                  {effectiveEmail && !["verified","invalid"].includes(effectiveVerificationStatus || "") && <ShieldQuestion className="h-3 w-3 text-amber-500" />}
+                  <Mail className="h-4 w-4 text-muted-foreground" />
+                  {effectiveVerificationStatus === "verified" && <ShieldCheck className="h-3 w-3 text-success" />}
+                  {effectiveVerificationStatus === "invalid" && <ShieldAlert className="h-3 w-3 text-error" />}
+                  {effectiveEmail && !["verified","invalid"].includes(effectiveVerificationStatus || "") && <ShieldQuestion className="h-3 w-3 text-warning" />}
                 </div>
-                <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Email</div>
+                <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Email</div>
                 {effectiveEmail ? (
                   <>
-                    <div className="text-[12px] font-bold text-zinc-800 dark:text-zinc-200 break-all leading-tight">
+                    <div className="text-[12px] font-semibold text-foreground break-all leading-tight">
                       {effectiveEmail}
                     </div>
                     <div className="mt-1">
@@ -2005,30 +2005,30 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                   </>
 
                 ) : (
-                  <div className="text-[10px] font-black uppercase text-zinc-400">Not Found</div>
+                  <div className="text-[10px] font-semibold uppercase text-muted-foreground">Not Found</div>
                 )}
               </div>
               {/* LinkedIn */}
               <div className={cn("p-3 rounded-xl border space-y-1.5",
-                effectiveLinkedin ? "bg-[#0077B5]/5 border-[#0077B5]/15" : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700")}>
+                effectiveLinkedin ? "bg-[#0077B5]/5 border-[#0077B5]/15" : "bg-muted/50 border-border")}>
                 <div className="flex items-center justify-between">
-                  <Linkedin className="h-4 w-4 text-zinc-400" />
+                  <Linkedin className="h-4 w-4 text-muted-foreground" />
                   {effectiveLinkedin && <Check className="h-3 w-3 text-[#0077B5]" />}
                 </div>
-                <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">LinkedIn</div>
-                <div className={cn("text-[10px] font-black uppercase", effectiveLinkedin ? "text-[#0077B5]" : "text-zinc-400")}>
+                <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">LinkedIn</div>
+                <div className={cn("text-[10px] font-semibold uppercase", effectiveLinkedin ? "text-[#0077B5]" : "text-muted-foreground")}>
                   {effectiveLinkedin ? "Profile Found" : "Not Found"}
                 </div>
               </div>
               {/* Website */}
               <div className={cn("p-3 rounded-xl border space-y-1.5",
-                effectiveWebsite ? "bg-primary/5 border-primary/15" : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700")}>
+                effectiveWebsite ? "bg-primary/5 border-primary/15" : "bg-muted/50 border-border")}>
                 <div className="flex items-center justify-between">
-                  <Globe className="h-4 w-4 text-zinc-400" />
+                  <Globe className="h-4 w-4 text-muted-foreground" />
                   {effectiveWebsite && <Check className="h-3 w-3 text-primary" />}
                 </div>
-                <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Website</div>
-                <div className={cn("text-[10px] font-black uppercase", effectiveWebsite ? "text-primary" : "text-zinc-400")}>
+                <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Website</div>
+                <div className={cn("text-[10px] font-semibold uppercase", effectiveWebsite ? "text-primary" : "text-muted-foreground")}>
                   {effectiveWebsite ? "Tracked" : "Not Found"}
                 </div>
               </div>
@@ -2037,18 +2037,18 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                 const score = Math.round([effectiveEmail, effectiveLinkedin, effectiveWebsite].filter(Boolean).length / 3 * 100);
                 return (
                   <div className={cn("p-3 rounded-xl border space-y-1.5",
-                    score === 100 ? "bg-emerald-500/5 border-emerald-500/15" :
-                    score >= 60 ? "bg-amber-500/5 border-amber-500/15" :
-                    "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700")}>
-                    <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Reachability</div>
-                    <div className={cn("text-2xl font-black leading-none",
-                      score === 100 ? "text-emerald-600 dark:text-emerald-400" :
-                      score >= 60 ? "text-amber-600 dark:text-amber-400" : "text-zinc-500")}>
+                    score === 100 ? "bg-success/5 border-success/15" :
+                    score >= 60 ? "bg-warning/5 border-warning/15" :
+                    "bg-muted/50 border-border")}>
+                    <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Reachability</div>
+                    <div className={cn("text-2xl font-semibold leading-none",
+                      score === 100 ? "text-success" :
+                      score >= 60 ? "text-warning" : "text-muted-foreground")}>
                       {score}%
                     </div>
-                    <div className="h-1 w-full bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-border rounded-full overflow-hidden">
                       <div className={cn("h-full transition-all rounded-full",
-                        score === 100 ? "bg-emerald-500" : score >= 60 ? "bg-amber-500" : "bg-zinc-400")}
+                        score === 100 ? "bg-success" : score >= 60 ? "bg-warning" : "bg-muted-foreground/40")}
                         style={{ width: `${score}%` }} />
                     </div>
                   </div>
@@ -2059,33 +2059,33 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Lead Origin */}
           {(discoverySource || data.extra_metadata?.lead_source || (data as any).input_lead_data?.lead_source) && (
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800">
-                <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
-                  <Search className="h-4 w-4 text-amber-500" /> Lead Origin
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-border">
+                <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
+                  <Search className="h-4 w-4 text-warning" /> Lead Origin
                 </span>
               </div>
               <div className="p-4 flex flex-wrap gap-4">
                 {(data.extra_metadata?.lead_source || (data as any).input_lead_data?.lead_source) && (
                   <div className="space-y-1">
-                    <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Source Channel</div>
-                    <Badge className="bg-amber-500/10 text-amber-600 border-none text-[10px] font-black uppercase px-3 h-6">
+                    <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Source Channel</div>
+                    <Badge className="bg-warning/10 text-warning border-none text-[10px] font-semibold uppercase px-3 h-6">
                       {(data.extra_metadata?.lead_source || (data as any).input_lead_data?.lead_source || "").replace(/_/g, " ")}
                     </Badge>
                   </div>
                 )}
                 {discoverySource && (
                   <div className="space-y-1">
-                    <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Discovery Method</div>
-                    <Badge className="bg-primary/10 text-primary border-none text-[10px] font-black uppercase px-3 h-6">
+                    <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Discovery Method</div>
+                    <Badge className="bg-primary/10 text-primary border-none text-[10px] font-semibold uppercase px-3 h-6">
                       {discoverySource.replace(/_/g, " ")}
                     </Badge>
                   </div>
                 )}
                 {(data.extra_metadata?.discovery_context || (data as any).input_lead_data?.discovery_context) && (
                   <div className="flex-1 min-w-[200px] space-y-1">
-                    <div className="text-[9px] font-black uppercase text-zinc-400 tracking-widest">Original Signal</div>
-                    <p className="text-[12px] text-zinc-600 dark:text-zinc-400 italic leading-relaxed border-l-2 border-primary/20 pl-3">
+                    <div className="text-[9px] font-semibold uppercase text-muted-foreground tracking-widest">Original Signal</div>
+                    <p className="text-[12px] text-muted-foreground leading-relaxed border-l-2 border-primary/20 pl-3">
                       {typeof (data.extra_metadata?.discovery_context || (data as any).input_lead_data?.discovery_context) === "string"
                         ? (data.extra_metadata?.discovery_context || (data as any).input_lead_data?.discovery_context)
                         : (data.extra_metadata?.discovery_context?.comments?.[0] || (data as any).input_lead_data?.discovery_context?.comments?.[0] || "Signal captured")}
@@ -2098,67 +2098,67 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Intent analysis (if exists) */}
           {data.intent_analysis && (
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Target className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-black uppercase tracking-tight">Access & Intent</span>
+                  <span className="text-sm font-semibold uppercase tracking-tight">Access & Intent</span>
                 </div>
                 {isEditingIntent ? (
                   <div className="flex gap-1.5">
-                    <Button size="sm" variant="ghost" onClick={() => { setIsEditingIntent(false); setEditedIntent({ ...data.intent_analysis }); }} disabled={isSavingIntent} className="h-7 px-2.5 text-[10px] font-black uppercase gap-1"><X className="h-2.5 w-2.5" /> Cancel</Button>
-                    <Button size="sm" onClick={handleSaveIntent} disabled={isSavingIntent} className="h-7 px-2.5 text-[10px] font-black uppercase gap-1">{isSavingIntent ? <RotateCcw className="h-2.5 w-2.5 animate-spin" /> : <Save className="h-2.5 w-2.5" />} Save</Button>
+                    <Button size="sm" variant="ghost" onClick={() => { setIsEditingIntent(false); setEditedIntent({ ...data.intent_analysis }); }} disabled={isSavingIntent} className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1"><X className="h-2.5 w-2.5" /> Cancel</Button>
+                    <Button size="sm" onClick={handleSaveIntent} disabled={isSavingIntent} className="h-7 px-2.5 text-[10px] font-semibold uppercase gap-1">{isSavingIntent ? <RotateCcw className="h-2.5 w-2.5 animate-spin" /> : <Save className="h-2.5 w-2.5" />} Save</Button>
                   </div>
                 ) : (
-                  <Button size="sm" variant="ghost" onClick={() => setIsEditingIntent(true)} className="h-7 px-2.5 text-[10px] font-black uppercase text-zinc-400 gap-1"><Edit2 className="h-3 w-3" /> Edit</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setIsEditingIntent(true)} className="h-7 px-2.5 text-[10px] font-semibold uppercase text-muted-foreground gap-1"><Edit2 className="h-3 w-3" /> Edit</Button>
                 )}
               </div>
               <div className="p-5 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 space-y-2">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-primary/70">Detected Intent</span>
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-primary/70">Detected Intent</span>
                     {isEditingIntent ? (
                       <Input value={editedIntent?.intent || ""} onChange={(e) => setEditedIntent((p: any) => ({ ...p, intent: e.target.value }))} className="bg-primary/10 border-primary/20 text-primary uppercase h-9" />
                     ) : (
-                      <div className="text-xl font-black text-primary capitalize">{data.intent_analysis.intent.replace(/_/g, " ")}</div>
+                      <div className="text-xl font-semibold text-primary capitalize">{data.intent_analysis.intent.replace(/_/g, " ")}</div>
                     )}
                     <div className="flex flex-wrap gap-2">
                       {isEditingIntent ? (
                         <select value={editedIntent?.sentiment} onChange={(e) => setEditedIntent((p: any) => ({ ...p, sentiment: e.target.value }))}
-                          className="border rounded px-2 py-0.5 text-[10px] uppercase font-bold bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700">
+                          className="border rounded px-2 py-0.5 text-[10px] uppercase font-semibold bg-card border-border">
                           {["positive", "neutral", "negative"].map(s => <option key={s} value={s}>{s}</option>)}
                         </select>
                       ) : (
-                        <Badge variant="outline" className="text-[10px] uppercase font-bold">{data.intent_analysis.sentiment}</Badge>
+                        <Badge variant="outline" className="text-[10px] uppercase font-semibold">{data.intent_analysis.sentiment}</Badge>
                       )}
                       {data.intent_analysis.post_topic_depth && (
-                        <Badge className="bg-primary/10 text-primary border-none text-[9px] font-black uppercase">{data.intent_analysis.post_topic_depth.replace(/_/g, " ")}</Badge>
+                        <Badge className="bg-primary/10 text-primary border-none text-[9px] font-semibold uppercase">{data.intent_analysis.post_topic_depth.replace(/_/g, " ")}</Badge>
                       )}
                     </div>
                   </div>
-                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 space-y-2">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-emerald-600/70">Next Best Action</span>
+                  <div className="p-4 rounded-xl bg-success/5 border border-success/10 space-y-2">
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-success/70">Next Best Action</span>
                     {isEditingIntent ? (
-                      <Textarea value={editedIntent?.next_steps || ""} onChange={(e) => setEditedIntent((p: any) => ({ ...p, next_steps: e.target.value }))} className="min-h-[60px] bg-emerald-500/5 border-emerald-500/20 text-sm italic resize-none" />
+                      <Textarea value={editedIntent?.next_steps || ""} onChange={(e) => setEditedIntent((p: any) => ({ ...p, next_steps: e.target.value }))} className="min-h-[60px] bg-success/5 border-success/20 text-sm resize-none" />
                     ) : (
-                      <p className="text-[13px] font-semibold text-emerald-700 dark:text-emerald-400 italic leading-relaxed">"{data.intent_analysis.next_steps}"</p>
+                      <p className="text-[13px] font-semibold text-success leading-relaxed">"{data.intent_analysis.next_steps}"</p>
                     )}
                   </div>
                 </div>
 
                 {/* Follow-up email — rendered separately below intent block */}
                 {data.intent_analysis.recommended_email && (
-                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 space-y-3">
+                  <div className="p-4 rounded-xl bg-success/5 border border-success/10 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-black uppercase tracking-widest text-emerald-600/70 flex items-center gap-1.5"><Mail className="h-3 w-3" /> Recommended Follow-up</span>
+                      <span className="text-[9px] font-semibold uppercase tracking-widest text-success/70 flex items-center gap-1.5"><Mail className="h-3 w-3" /> Recommended Follow-up</span>
                       {isEditingIntentEmail ? (
                         <div className="flex gap-1.5">
-                          <Button size="sm" variant="ghost" onClick={() => { setIsEditingIntentEmail(false); setEditedIntentEmail(data.intent_analysis?.recommended_email ?? ""); }} disabled={isSavingIntentEmail} className="h-6 px-2 text-[9px] font-black uppercase gap-1">Cancel</Button>
-                          <Button size="sm" onClick={handleSaveIntentEmail} disabled={isSavingIntentEmail} className="h-6 px-2 text-[9px] font-black uppercase gap-1">{isSavingIntentEmail ? "Saving..." : "Save"}</Button>
+                          <Button size="sm" variant="ghost" onClick={() => { setIsEditingIntentEmail(false); setEditedIntentEmail(data.intent_analysis?.recommended_email ?? ""); }} disabled={isSavingIntentEmail} className="h-6 px-2 text-[9px] font-semibold uppercase gap-1">Cancel</Button>
+                          <Button size="sm" onClick={handleSaveIntentEmail} disabled={isSavingIntentEmail} className="h-6 px-2 text-[9px] font-semibold uppercase gap-1">{isSavingIntentEmail ? "Saving..." : "Save"}</Button>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2">
-                          <Button size="sm" variant="ghost" onClick={() => setIsEditingIntentEmail(true)} className="h-6 px-2 text-[9px] font-black uppercase text-zinc-400 gap-1"><Edit2 className="h-2.5 w-2.5" /> Edit</Button>
+                          <Button size="sm" variant="ghost" onClick={() => setIsEditingIntentEmail(true)} className="h-6 px-2 text-[9px] font-semibold uppercase text-muted-foreground gap-1"><Edit2 className="h-2.5 w-2.5" /> Edit</Button>
                           <CopyButton text={data.intent_analysis.recommended_email} />
                         </div>
                       )}
@@ -2167,10 +2167,10 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                       <Textarea
                         value={editedIntentEmail}
                         onChange={(e) => setEditedIntentEmail(e.target.value)}
-                        className="min-h-[150px] text-[13px] leading-relaxed resize-none bg-emerald-500/10 border-emerald-500/20"
+                        className="min-h-[150px] text-[13px] leading-relaxed resize-none bg-success/10 border-success/20"
                       />
                     ) : (
-                      <div className="prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium text-zinc-700 dark:text-zinc-300 italic border-l-2 border-emerald-500/20 pl-3">
+                      <div className="prose prose-zinc dark:prose-invert max-w-none text-[13px] leading-relaxed font-medium text-foreground border-l-2 border-success/20 pl-3">
                         <ReactMarkdown>{data.intent_analysis.recommended_email}</ReactMarkdown>
                       </div>
                     )}
@@ -2179,12 +2179,12 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
                 {/* Summary */}
                 {data.intent_analysis.summary && (
-                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-                    <div className="text-[9px] font-black uppercase tracking-widest text-zinc-400 mb-2 flex items-center gap-1.5"><Info className="h-3 w-3" /> Conversation Summary</div>
+                  <div className="p-4 rounded-xl bg-muted/50 border border-border">
+                    <div className="text-[9px] font-semibold uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1.5"><Info className="h-3 w-3" /> Conversation Summary</div>
                     {isEditingIntent ? (
-                      <Textarea value={editedIntent?.summary || ""} onChange={(e) => setEditedIntent((p: any) => ({ ...p, summary: e.target.value }))} className="min-h-[80px] text-[13px] italic resize-none" />
+                      <Textarea value={editedIntent?.summary || ""} onChange={(e) => setEditedIntent((p: any) => ({ ...p, summary: e.target.value }))} className="min-h-[80px] text-[13px] resize-none" />
                     ) : (
-                      <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{data.intent_analysis.summary}</p>
+                      <p className="text-[13px] text-muted-foreground leading-relaxed">{data.intent_analysis.summary}</p>
                     )}
                   </div>
                 )}
@@ -2195,15 +2195,15 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Email History */}
           {data.email_history && data.email_history.length > 0 && (
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-emerald-500/10"><Mail className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /></div>
-                  <span className="text-sm font-black uppercase tracking-tight">Email History</span>
+                  <div className="p-1.5 rounded-lg bg-success/10"><Mail className="h-4 w-4 text-success" /></div>
+                  <span className="text-sm font-semibold uppercase tracking-tight">Email History</span>
                 </div>
-                <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-none text-[9px] font-black">{data.email_history.length} threads</Badge>
+                <Badge className="bg-success/10 text-success border-none text-[9px] font-semibold">{data.email_history.length} threads</Badge>
               </div>
-              <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <div className="divide-y divide-border">
                 {data.email_history.map((email, i) => (
                   <EmailHistoryRow key={email.id || i} email={email} />
                 ))}
@@ -2213,27 +2213,27 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Meeting notes */}
           {data.meeting_notes && (
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/5 border border-amber-500/15">
-              <div className="p-2 rounded-lg bg-amber-500/10 text-amber-500 shrink-0"><MessageSquareQuote className="h-4 w-4" /></div>
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-warning/5 border border-warning/15">
+              <div className="p-2 rounded-lg bg-warning/10 text-warning shrink-0"><MessageSquareQuote className="h-4 w-4" /></div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-amber-600">Human Intelligence</span>
-                  <Badge className="bg-amber-500 text-white border-none text-[8px] font-black uppercase h-4 px-1.5">Meeting Notes</Badge>
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-warning">Human Intelligence</span>
+                  <Badge className="bg-warning text-on-accent border-none text-[8px] font-semibold uppercase h-4 px-1.5">Meeting Notes</Badge>
                 </div>
-                <p className="text-[14px] text-zinc-800 dark:text-zinc-200 italic leading-relaxed border-l-2 border-amber-500/30 pl-3">{data.meeting_notes}</p>
+                <p className="text-[14px] text-foreground leading-relaxed border-l-2 border-warning/30 pl-3">{data.meeting_notes}</p>
               </div>
             </div>
           )}
 
           {/* Merged timeline */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800">
-              <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-zinc-400" /> Interaction Timeline
+          <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-border">
+              <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-muted-foreground" /> Interaction Timeline
               </span>
             </div>
             <div className="p-5">
-              <div className="relative pl-7 border-l-2 border-zinc-100 dark:border-zinc-800 ml-2 space-y-4">
+              <div className="relative pl-7 border-l-2 border-border ml-2 space-y-4">
                 {[
                   ...(data.post_engagements?.map(e => ({ ...e, _type: "social", _sort: Infinity })) || []),
                   // email_history shown in dedicated section above
@@ -2245,64 +2245,64 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                   .sort((a: any, b: any) => b._sort - a._sort)
                   .map((item: any, idx: number) => {
                     const nodeConfig: Record<string, { color: string; bg: string; icon: React.ReactNode }> = {
-                      social: { color: "border-primary", bg: "bg-primary text-white", icon: <Linkedin className="h-3 w-3" /> },
-                      email: { color: "border-emerald-500", bg: "bg-emerald-500 text-white", icon: <Mail className="h-3 w-3" /> },
-                      news: { color: "border-blue-500", bg: "bg-blue-500 text-white", icon: <Globe className="h-3 w-3" /> },
-                      hiring: { color: "border-purple-500", bg: "bg-purple-500 text-white", icon: <ShieldCheck className="h-3 w-3" /> },
-                      conversion: { color: "border-amber-500", bg: "bg-amber-500 text-white", icon: <Zap className="h-3 w-3" /> },
+                      social: { color: "border-primary", bg: "bg-primary text-on-accent", icon: <Linkedin className="h-3 w-3" /> },
+                      email: { color: "border-success/40", bg: "bg-success text-on-accent", icon: <Mail className="h-3 w-3" /> },
+                      news: { color: "border-info/40", bg: "bg-info text-on-accent", icon: <Globe className="h-3 w-3" /> },
+                      hiring: { color: "border-plum/40", bg: "bg-plum text-on-accent", icon: <ShieldCheck className="h-3 w-3" /> },
+                      conversion: { color: "border-warning/40", bg: "bg-warning text-on-accent", icon: <Zap className="h-3 w-3" /> },
                     };
                     const cfg = nodeConfig[item._type] || nodeConfig.conversion;
                     return (
                       <div key={idx} className="relative">
-                        <div className={cn("absolute -left-[33px] top-2.5 h-6 w-6 rounded-full border-2 border-white dark:border-zinc-900 flex items-center justify-center z-10 shadow-sm", cfg.bg)}>
+                        <div className={cn("absolute -left-[33px] top-2.5 h-6 w-6 rounded-full border-2 border-border flex items-center justify-center z-10 shadow-sm", cfg.bg)}>
                           {cfg.icon}
                         </div>
-                        <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 transition-all">
+                        <div className="p-3.5 rounded-xl bg-muted/50 border border-border hover:border-border transition-all">
                           {item._type === "social" && (
                             <div className="space-y-1">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-black text-zinc-900 dark:text-white capitalize">{item.type} on {item.target} post</span>
+                                <span className="text-[11px] font-semibold text-foreground capitalize">{item.type} on {item.target} post</span>
                                 <Badge variant="outline" className="text-[8px] uppercase border-primary/30 text-primary h-4 px-1.5">High Intent</Badge>
                               </div>
-                              <p className="text-[12px] text-zinc-600 dark:text-zinc-400">{item.reaction_type ? `Reacted: ${item.reaction_type}` : `Comment: "${item.comment_text}"`}</p>
-                              {item.post_url && <a href={item.post_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[9px] font-black uppercase text-primary hover:underline mt-1"><ExternalLink className="h-2.5 w-2.5" /> View Post</a>}
+                              <p className="text-[12px] text-muted-foreground">{item.reaction_type ? `Reacted: ${item.reaction_type}` : `Comment: "${item.comment_text}"`}</p>
+                              {item.post_url && <a href={item.post_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[9px] font-semibold uppercase text-primary hover:underline mt-1"><ExternalLink className="h-2.5 w-2.5" /> View Post</a>}
                             </div>
                           )}
                           {item._type === "email" && (
                             <div className="space-y-1">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold text-zinc-900 dark:text-white">{item.from}</span>
+                                <span className="text-[11px] font-semibold text-foreground">{item.from}</span>
                                 <div className="flex items-center gap-2">
-                                  <span className="text-[9px] text-zinc-400 uppercase">{new Date(item.date).toLocaleDateString()}</span>
-                                  <Badge variant="secondary" className={cn("text-[9px] uppercase font-bold h-4 px-1.5", item.direction === "received" ? "bg-emerald-500/10 text-emerald-500" : "")}>{item.direction}</Badge>
+                                  <span className="text-[9px] text-muted-foreground uppercase">{new Date(item.date).toLocaleDateString()}</span>
+                                  <Badge variant="secondary" className={cn("text-[9px] uppercase font-semibold h-4 px-1.5", item.direction === "received" ? "bg-success/10 text-success" : "")}>{item.direction}</Badge>
                                 </div>
                               </div>
-                              <p className="text-[12px] font-medium text-zinc-700 dark:text-zinc-300">{item.subject}</p>
-                              <p className="text-[11px] text-zinc-500 leading-relaxed line-clamp-2">{item.text}</p>
+                              <p className="text-[12px] font-medium text-foreground">{item.subject}</p>
+                              <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{item.text}</p>
                             </div>
                           )}
                           {item._type === "news" && (
                             <div className="space-y-0.5">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-black text-zinc-900 dark:text-white">Market Event: {item.source}</span>
-                                <span className="text-[9px] text-zinc-400 uppercase">{item.date}</span>
+                                <span className="text-[11px] font-semibold text-foreground">Market Event: {item.source}</span>
+                                <span className="text-[9px] text-muted-foreground uppercase">{item.date}</span>
                               </div>
-                              <p className="text-[12px] text-zinc-600 dark:text-zinc-400">{item.title}</p>
+                              <p className="text-[12px] text-muted-foreground">{item.title}</p>
                             </div>
                           )}
                           {item._type === "hiring" && (
                             <div className="flex items-center justify-between gap-2">
                               <div>
-                                <span className="text-[11px] font-black text-zinc-900 dark:text-white">Hiring: {item.role}</span>
-                                <p className="text-[11px] text-zinc-500">{item.location}</p>
+                                <span className="text-[11px] font-semibold text-foreground">Hiring: {item.role}</span>
+                                <p className="text-[11px] text-muted-foreground">{item.location}</p>
                               </div>
-                              <Badge variant="outline" className="text-[8px] uppercase border-purple-500/30 text-purple-500 h-4 px-1.5">Growth</Badge>
+                              <Badge variant="outline" className="text-[8px] uppercase border-plum/30 text-plum h-4 px-1.5">Growth</Badge>
                             </div>
                           )}
                           {item._type === "conversion" && (
                             <div className="flex items-center gap-2">
-                              <span className="text-[11px] font-black text-zinc-900 dark:text-white">Converted: {item.title}</span>
-                              <Badge className="bg-amber-500 text-white border-none text-[8px] font-black uppercase h-4 px-1.5">High Intent</Badge>
+                              <span className="text-[11px] font-semibold text-foreground">Converted: {item.title}</span>
+                              <Badge className="bg-warning text-on-accent border-none text-[8px] font-semibold uppercase h-4 px-1.5">High Intent</Badge>
                             </div>
                           )}
                         </div>
@@ -2310,7 +2310,7 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
                     );
                   })}
                 {!data.post_engagements?.length && !data.email_history?.length && !data.company_news?.length && !data.hiring_data?.length && (
-                  <p className="text-sm text-zinc-400 italic py-4">No signals recorded yet for this lead.</p>
+                  <p className="text-sm text-muted-foreground py-4">No signals recorded yet for this lead.</p>
                 )}
               </div>
             </div>
@@ -2318,31 +2318,31 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
           {/* Prospect LinkedIn Posts */}
           {prospectPosts.length > 0 && (
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
+                <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
                   <Linkedin className="h-4 w-4 text-[#0077B5]" /> Prospect's LinkedIn Posts
                 </span>
-                <Badge variant="outline" className="text-[9px] font-black uppercase border-rose-500/20 text-rose-500 bg-rose-500/5">Intent Signals</Badge>
+                <Badge variant="outline" className="text-[9px] font-semibold uppercase border-error/20 text-error bg-error/5">Intent Signals</Badge>
               </div>
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
                 {prospectPosts.slice(0, 6).map((post: any, i: number) => (
-                  <div key={i} className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-primary/30 transition-all group space-y-2">
+                  <div key={i} className="p-4 rounded-xl bg-muted/50 border border-border hover:border-primary/30 transition-all group space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <Badge variant="outline" className="text-[8px] font-black uppercase border-zinc-300 dark:border-zinc-600 text-zinc-500 shrink-0">
+                      <Badge variant="outline" className="text-[8px] font-semibold uppercase border-border text-muted-foreground shrink-0">
                         {post.posted_date || "Recent"}
                       </Badge>
                       {post.post_url && (
                         <a href={post.post_url} target="_blank" rel="noopener noreferrer"
-                          className="opacity-0 group-hover:opacity-100 transition-all text-zinc-400 hover:text-primary">
+                          className="opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-primary">
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       )}
                     </div>
-                    <p className="text-[12px] font-black text-zinc-900 dark:text-zinc-100 leading-snug line-clamp-2">
+                    <p className="text-[12px] font-semibold text-foreground leading-snug line-clamp-2">
                       {post.post_title}
                     </p>
-                    <p className="text-[11px] text-zinc-500 italic leading-relaxed line-clamp-3 border-l-2 border-primary/10 pl-2">
+                    <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-3 border-l-2 border-primary/10 pl-2">
                       "{post.summary}"
                     </p>
                   </div>
@@ -2355,22 +2355,22 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
           {hasTriggers && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {data.company_news && data.company_news.length > 0 && (
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                    <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
-                      <Globe className="h-4 w-4 text-blue-500" /> Market Triggers
+                <div className="bg-card border border-border rounded-xl overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
+                    <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
+                      <Globe className="h-4 w-4 text-info" /> Market Triggers
                     </span>
-                    <Badge className="bg-blue-500/10 text-blue-500 border-none text-[9px] font-black">{data.company_news.length}</Badge>
+                    <Badge className="bg-info/10 text-info border-none text-[9px] font-semibold">{data.company_news.length}</Badge>
                   </div>
-                  <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <div className="divide-y divide-border">
                     {data.company_news.slice(0, 5).map((news, i) => (
-                      <div key={i} className="px-5 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-all">
+                      <div key={i} className="px-5 py-3 hover:bg-muted/50 transition-all">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="text-[12px] font-bold text-zinc-900 dark:text-zinc-100 leading-snug">{news.title}</p>
-                            <span className="text-[10px] text-zinc-400 font-bold uppercase">{news.source}</span>
+                            <p className="text-[12px] font-semibold text-foreground leading-snug">{news.title}</p>
+                            <span className="text-[10px] text-muted-foreground font-semibold uppercase">{news.source}</span>
                           </div>
-                          <span className="text-[9px] text-zinc-400 shrink-0 mt-0.5">{news.date}</span>
+                          <span className="text-[9px] text-muted-foreground shrink-0 mt-0.5">{news.date}</span>
                         </div>
                       </div>
                     ))}
@@ -2379,29 +2379,29 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
               )}
 
               {data.hiring_data && data.hiring_data.length > 0 && (
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                    <span className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-purple-500" /> Hiring Signals
+                <div className="bg-card border border-border rounded-xl overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
+                    <span className="text-sm font-semibold uppercase tracking-tight flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-plum" /> Hiring Signals
                     </span>
-                    <Badge className="bg-purple-500/10 text-purple-500 border-none text-[9px] font-black">{data.hiring_data.length} active</Badge>
+                    <Badge className="bg-plum/10 text-plum border-none text-[9px] font-semibold">{data.hiring_data.length} active</Badge>
                   </div>
-                  <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <div className="divide-y divide-border">
                     {data.hiring_data.slice(0, 5).map((job, i) => (
-                      <div key={i} className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-all">
+                      <div key={i} className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-muted/50 transition-all">
                         <div>
-                          <p className="text-[12px] font-bold text-zinc-900 dark:text-zinc-100">{job.role}</p>
-                          <span className="text-[10px] text-zinc-400 font-bold uppercase">{job.location}</span>
+                          <p className="text-[12px] font-semibold text-foreground">{job.role}</p>
+                          <span className="text-[10px] text-muted-foreground font-semibold uppercase">{job.location}</span>
                         </div>
-                        <Badge variant="outline" className="text-[8px] font-black uppercase border-purple-500/20 text-purple-500 shrink-0">
+                        <Badge variant="outline" className="text-[8px] font-semibold uppercase border-plum/20 text-plum shrink-0">
                           Growth
                         </Badge>
                       </div>
                     ))}
                   </div>
                   {data.hiring_data.length > 1 && (
-                    <div className="px-5 py-2 bg-purple-500/5 border-t border-purple-500/10">
-                      <p className="text-[10px] font-black text-purple-600 uppercase tracking-widest">
+                    <div className="px-5 py-2 bg-plum/5 border-t border-plum/10">
+                      <p className="text-[10px] font-semibold text-plum uppercase tracking-widest">
                         {data.hiring_data.length} open roles → scaling signal
                       </p>
                     </div>
@@ -2417,20 +2417,20 @@ export function ReportDisplayV2({ data, onRerun }: ReportDisplayV2Props) {
 
       {/* Knowledge Proof Sheet */}
       <Sheet open={isProofOpen} onOpenChange={setIsProofOpen}>
-        <SheetContent side="right" className="sm:max-w-xl w-full overflow-y-auto bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 p-0">
+        <SheetContent side="right" className="sm:max-w-xl w-full overflow-y-auto bg-card border-l border-border p-0">
           <div className="p-8 space-y-8">
             <SheetHeader className="space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+              <div className="h-12 w-12 rounded-2xl bg-warning/10 text-warning flex items-center justify-center">
                 <BookOpen className="h-6 w-6" />
               </div>
-              <SheetTitle className="text-2xl font-black italic uppercase">Knowledge Proofs</SheetTitle>
-              <SheetDescription className="text-zinc-500 font-medium">Strategic assets synthesized by our CSO to validate this command.</SheetDescription>
+              <SheetTitle className="text-2xl font-semibold uppercase">Knowledge Proofs</SheetTitle>
+              <SheetDescription className="text-muted-foreground font-medium">Strategic assets synthesized by our CSO to validate this command.</SheetDescription>
             </SheetHeader>
             <div className="space-y-6">
               {data?.cso_strategic_briefing?.unified_command?.sources?.map((source, i) => (
-                <div key={i} className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-primary/20 text-primary bg-primary/5">Asset: {source.source}</Badge>
-                  <div className="prose prose-zinc dark:prose-invert max-w-none text-[14px] font-medium italic border-l-2 border-primary/10 pl-4 leading-relaxed">
+                <div key={i} className="p-5 rounded-xl bg-muted/50 border border-border space-y-3">
+                  <Badge variant="outline" className="text-[10px] font-semibold uppercase tracking-widest border-primary/20 text-primary bg-primary/5">Asset: {source.source}</Badge>
+                  <div className="prose prose-zinc dark:prose-invert max-w-none text-[14px] font-medium border-l-2 border-primary/10 pl-4 leading-relaxed">
                     <ReactMarkdown>{source.snippet}</ReactMarkdown>
                   </div>
                 </div>

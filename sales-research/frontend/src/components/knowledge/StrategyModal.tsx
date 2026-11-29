@@ -139,7 +139,7 @@ export function StrategyModal({ isOpen, onClose, filename, description, onSave, 
 
                                 {/* Playbooks */}
                                 <div className="grid gap-2">
-                                    <Label className="flex items-center gap-2 text-xs text-blue-600">
+                                    <Label className="flex items-center gap-2 text-xs text-info">
                                         Attached Playbooks
                                     </Label>
                                     <div className="border rounded-md p-2 h-32 overflow-y-auto space-y-2 bg-background">
@@ -164,7 +164,7 @@ export function StrategyModal({ isOpen, onClose, filename, description, onSave, 
 
                                 {/* Case Studies */}
                                 <div className="grid gap-2">
-                                    <Label className="flex items-center gap-2 text-xs text-orange-600">
+                                    <Label className="flex items-center gap-2 text-xs text-warning">
                                         Attached Case Studies
                                     </Label>
                                     <div className="border rounded-md p-2 h-32 overflow-y-auto space-y-2 bg-background">

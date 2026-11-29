@@ -310,21 +310,21 @@ export function LeadForm({ onSuccess, defaultUrl, defaultWebsite }: LeadFormProp
                 </div>
 
                 {error && (
-                    <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg space-y-3">
+                    <div className="p-4 bg-error/10 border border-error/20 rounded-lg space-y-3">
                         <div className="flex items-center justify-between">
-                            <p className="text-sm font-medium text-red-500 flex items-center gap-2">
+                            <p className="text-sm font-medium text-error flex items-center gap-2">
                                 <XCircle className="w-4 h-4" />
                                 Research Error
                             </p>
                         </div>
-                        <p className="text-sm text-red-500/80 ml-6">{error}</p>
+                        <p className="text-sm text-error/80 ml-6">{error}</p>
                         
                         {error.includes("Selling Profile") && (
                             <div className="ml-6 pt-2">
                                 <Button 
                                     variant="outline" 
                                     size="sm" 
-                                    className="text-xs bg-red-500/5 border-red-500/20 hover:bg-red-500/10 text-red-600"
+                                    className="text-xs bg-error/5 border-error/20 hover:bg-error/10 text-error"
                                     onClick={() => window.location.href = "/settings?tab=organization"}
                                 >
                                     Configure Selling Profile

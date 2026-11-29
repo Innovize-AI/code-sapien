@@ -24,10 +24,10 @@ function AnalyzeLeadContent() {
 
     if (trialMode) {
         return (
-            <Card className="border-amber-500/20 bg-amber-500/5 backdrop-blur-sm">
+            <Card className="border-warning/20 bg-warning/5 backdrop-blur-sm">
                 <CardHeader className="text-center py-12">
-                    <div className="mx-auto w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center mb-4">
-                        <Lock className="w-6 h-6 text-amber-600" />
+                    <div className="mx-auto w-12 h-12 rounded-full bg-warning/10 flex items-center justify-center mb-4">
+                        <Lock className="w-6 h-6 text-warning" />
                     </div>
                     <CardTitle>Manual Analysis is Locked</CardTitle>
                     <CardDescription className="max-w-md mx-auto">
@@ -35,7 +35,7 @@ function AnalyzeLeadContent() {
                         Please use the Find Leads or Autopilot features to discover and classify prospects.
                     </CardDescription>
                     <div className="mt-8 flex justify-center">
-                        <Button variant="outline" className="border-amber-500/50 text-amber-700 hover:bg-amber-500/10">
+                        <Button variant="outline" className="border-warning/50 text-warning hover:bg-warning/10">
                             Contact Support to Enable
                         </Button>
                     </div>
@@ -133,7 +133,7 @@ export default function AnalyzeLeadPage() {
         <DashboardLayout>
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">
+                    <h1 className="text-3xl font-semibold tracking-tight">
                         Analyze Lead
                     </h1>
                     <p className="text-muted-foreground mt-2">

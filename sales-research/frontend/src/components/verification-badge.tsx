@@ -17,7 +17,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({ status, si
 
   if (normalizedStatus === 'verified' || normalizedStatus === 'deliverable') {
     return (
-      <Badge variant="secondary" className={`bg-emerald-500/10 text-emerald-500 border-emerald-500/20 font-bold ${badgeClasses}`}>
+      <Badge variant="secondary" className={`bg-success/10 text-success border-success/20 font-semibold ${badgeClasses}`}>
         <CheckCircle2 className={iconSize} />
         Verified
       </Badge>
@@ -26,7 +26,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({ status, si
 
   if (normalizedStatus === 'undeliverable' || normalizedStatus === 'invalid') {
     return (
-      <Badge variant="secondary" className={`bg-rose-500/10 text-rose-500 border-rose-500/20 font-bold ${badgeClasses}`}>
+      <Badge variant="secondary" className={`bg-error/10 text-error border-error/20 font-semibold ${badgeClasses}`}>
         <AlertCircle className={iconSize} />
         Undeliverable
       </Badge>
@@ -35,7 +35,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({ status, si
 
   if (normalizedStatus === 'risky' || normalizedStatus === 'catch-all') {
     return (
-      <Badge variant="secondary" className={`bg-amber-500/10 text-amber-500 border-amber-500/20 font-bold ${badgeClasses}`}>
+      <Badge variant="secondary" className={`bg-warning/10 text-warning border-warning/20 font-semibold ${badgeClasses}`}>
         <Mail className={iconSize} />
         Risky
       </Badge>
@@ -43,7 +43,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({ status, si
   }
 
   return (
-    <Badge variant="secondary" className={`bg-slate-500/10 text-slate-500 border-slate-500/20 font-bold ${badgeClasses}`}>
+    <Badge variant="secondary" className={`bg-muted-foreground/10 text-muted-foreground border-border/20 font-semibold ${badgeClasses}`}>
       <HelpCircle className={iconSize} />
       {status}
     </Badge>

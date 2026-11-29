@@ -137,7 +137,7 @@ export default function ProfilesPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center gap-1"
+            className="text-[9px] h-4 px-1.5 bg-success/10 text-success border-success/25 flex items-center gap-1"
           >
             <ShieldCheck className="w-2.5 h-2.5" />
             Verified
@@ -150,7 +150,7 @@ export default function ProfilesPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-red-600 text-white border-red-700 flex items-center gap-1 font-bold shadow-sm"
+            className="text-[9px] h-4 px-1.5 bg-error text-on-accent border-error flex items-center gap-1 font-semibold shadow-sm"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             {s === "invalid" ? "Invalid" : "Error"}
@@ -162,7 +162,7 @@ export default function ProfilesPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-amber-100 text-amber-700 border-amber-300 flex items-center gap-1 font-bold"
+            className="text-[9px] h-4 px-1.5 bg-warning/10 text-warning border-warning/25 flex items-center gap-1 font-semibold"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             Risky
@@ -172,7 +172,7 @@ export default function ProfilesPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-5 px-1.5 bg-gray-50 text-gray-600 border-gray-200 flex items-center gap-1"
+            className="text-[9px] h-5 px-1.5 bg-muted/50 text-muted-foreground border-border flex items-center gap-1"
           >
             <ShieldQuestion className="w-2.5 h-2.5" />
             {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -393,7 +393,7 @@ export default function ProfilesPage() {
 
   const { list: activeList } = getActiveConfig();
 
-  // Auto-deselect leads that are being processed
+ // Auto-deselect leads that are being processed
   useEffect(() => {
     if (selectedIds.size > 0 && leadsStatus.length > 0) {
       const processingUrls = new Set(
@@ -472,7 +472,7 @@ export default function ProfilesPage() {
       <div className="space-y-6">
         <div className="flex justify-between items-center bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10 py-4 border-b">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl font-semibold tracking-tight">
               Identified Profiles
             </h1>
             <p className="text-muted-foreground mt-2">
@@ -521,7 +521,7 @@ export default function ProfilesPage() {
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
-                <span className="text-[10px] font-bold px-2 tabular-nums">
+                <span className="text-[10px] font-semibold px-2 tabular-nums">
                   {page + 1} / {totalPages}
                 </span>
                 <Button
@@ -638,7 +638,7 @@ export default function ProfilesPage() {
 
                   {isStatusDropdownOpen && (
                     <div className="absolute top-11 left-0 z-50 w-64 p-3 bg-background border border-primary/10 rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200 origin-top">
-                      <div className="mb-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground/70">
+                      <div className="mb-2 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground/70">
                         Select Segments
                       </div>
                       <div className="space-y-1">
@@ -646,31 +646,31 @@ export default function ProfilesPage() {
                           {
                             id: "fit",
                             label: "Potential (Fit)",
-                            color: "bg-green-500",
+                            color: "bg-success",
                             desc: "Identified as ICP match",
                           },
                           {
                             id: "competitor",
                             label: "Competitor",
-                            color: "bg-red-500",
+                            color: "bg-error",
                             desc: "Working for competition",
                           },
                           {
                             id: "dm",
                             label: "Decision Maker",
-                            color: "bg-blue-500",
+                            color: "bg-info",
                             desc: "High-level stakeholder",
                           },
                           {
                             id: "buy_signal",
                             label: "Buy Signal",
-                            color: "bg-violet-500",
+                            color: "bg-plum",
                             desc: "Genuine pain or intent",
                           },
                           {
                             id: "strategic_seller",
                             label: "Strategic Seller",
-                            color: "bg-zinc-500",
+                            color: "bg-muted-foreground",
                             desc: "Self-promoting poster",
                           },
                         ].map((s) => (
@@ -717,7 +717,7 @@ export default function ProfilesPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 px-2 text-[10px] font-bold text-muted-foreground hover:text-primary transition-colors"
+                            className="h-7 px-2 text-[10px] font-semibold text-muted-foreground hover:text-primary transition-colors"
                             onClick={(e) => {
                               e.stopPropagation();
                               setStatusFilter([]);

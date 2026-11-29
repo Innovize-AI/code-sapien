@@ -299,7 +299,7 @@ export default function KnowledgeBasePage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-primary">
+            <h1 className="text-3xl font-semibold tracking-tight text-primary">
               Knowledge Base
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -430,10 +430,10 @@ export default function KnowledgeBasePage() {
                   <div
                     className={`p-2 rounded-lg ${
                       ns.name === "playbooks"
-                        ? "bg-blue-500/10 text-blue-500"
+                        ? "bg-info/10 text-info"
                         : ns.name === "solutions"
-                          ? "bg-purple-500/10 text-purple-500"
-                          : "bg-orange-500/10 text-orange-500"
+                          ? "bg-plum/10 text-plum"
+                          : "bg-warning/10 text-warning"
                     }`}
                   >
                     {ns.name === "playbooks" && <Book className="w-4 h-4" />}
@@ -572,8 +572,8 @@ export default function KnowledgeBasePage() {
                           <div className="flex justify-between items-start">
                             <CardTitle className="text-lg">{p.name}</CardTitle>
                             {p.is_strategic_pivot && (
-                              <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20">
-                                <Star className="w-3 h-3 mr-1 fill-amber-600" />{" "}
+                              <Badge className="bg-warning/10 text-warning border-warning/20 hover:bg-warning/20">
+                                <Star className="w-3 h-3 mr-1 fill-warning" />{" "}
                                 Hero Product
                               </Badge>
                             )}
@@ -588,14 +588,14 @@ export default function KnowledgeBasePage() {
                               className="flex items-center gap-1"
                               title="Playbooks"
                             >
-                              <Book className="w-3 h-3 text-blue-500" />{" "}
+                              <Book className="w-3 h-3 text-info" />{" "}
                               {(p.attached_playbooks || []).length}
                             </span>
                             <span
                               className="flex items-center gap-1"
                               title="Case Studies"
                             >
-                              <Award className="w-3 h-3 text-orange-500" />{" "}
+                              <Award className="w-3 h-3 text-warning" />{" "}
                               {(p.attached_case_studies || []).length}
                             </span>
                             {(p.target_roles || []).length > 0 && (
@@ -768,9 +768,9 @@ function DocumentItem({
               {pivotInfo && (
                 <Badge
                   variant="default"
-                  className="bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 border-amber-500/20 text-[10px] px-1 py-0 h-5"
+                  className="bg-warning/10 text-warning hover:bg-warning/20 border-warning/20 text-[10px] px-1 py-0 h-5"
                 >
-                  <Star className="w-3 h-3 mr-1 fill-amber-600" />
+                  <Star className="w-3 h-3 mr-1 fill-warning" />
                   Hero Product
                 </Badge>
               )}
@@ -788,7 +788,7 @@ function DocumentItem({
               {assetMetadata?.industry && (
                 <>
                   <span className="text-muted-foreground/30">•</span>
-                  <span className="text-[10px] text-muted-foreground italic">
+                  <span className="text-[10px] text-muted-foreground">
                     {assetMetadata.industry}
                   </span>
                 </>
@@ -816,7 +816,7 @@ function DocumentItem({
           
           <Badge
             variant="outline"
-            className="bg-green-500/10 text-green-600 border-green-500/20 gap-1 px-2 py-0"
+            className="bg-success/10 text-success border-success/20 gap-1 px-2 py-0"
           >
             <CheckCircle2 className="w-3 h-3" />
             {status}

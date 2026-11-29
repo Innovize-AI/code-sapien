@@ -118,10 +118,10 @@ export function ProductModal({ isOpen, onClose, onSave, initialConfig, available
                     </div>
 
                     {/* Strategic Pivot Config */}
-                    <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg bg-amber-500/5 border-amber-500/20">
+                    <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg bg-warning/5 border-warning/20">
                         <div className="flex flex-col space-y-1">
-                            <Label htmlFor="pivot-mode" className="font-semibold text-amber-700">Strategic Pivot (Hero Mode)</Label>
-                            <span className="text-xs text-amber-600/80">
+                            <Label htmlFor="pivot-mode" className="font-semibold text-warning">Strategic Pivot (Hero Mode)</Label>
+                            <span className="text-xs text-warning/80">
                                 If enabled, this will be the primary "Option B" pitch for qualified leads.
                             </span>
                         </div>
@@ -156,7 +156,7 @@ export function ProductModal({ isOpen, onClose, onSave, initialConfig, available
 
                         {/* Playbooks */}
                         <div className="grid gap-2">
-                            <Label className="flex items-center gap-2 text-blue-600">
+                            <Label className="flex items-center gap-2 text-info">
                                 <Book className="w-4 h-4" /> Attached Playbooks
                             </Label>
                             <div className="border rounded-md p-2 h-32 overflow-y-auto space-y-2 bg-background/50">
@@ -177,7 +177,7 @@ export function ProductModal({ isOpen, onClose, onSave, initialConfig, available
 
                         {/* Case Studies */}
                         <div className="grid gap-2">
-                            <Label className="flex items-center gap-2 text-orange-600">
+                            <Label className="flex items-center gap-2 text-warning">
                                 <Award className="w-4 h-4" /> Attached Case Studies
                             </Label>
                             <div className="border rounded-md p-2 h-32 overflow-y-auto space-y-2 bg-background/50">

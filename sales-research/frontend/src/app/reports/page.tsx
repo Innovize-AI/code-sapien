@@ -37,7 +37,7 @@ function ReportPageContent() {
         <div className="grid grid-cols-1 gap-8">
             <div className="xl:col-span-1">
                 {loading ? (
-                    <div className="h-64 flex items-center justify-center bg-muted/20 rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800">
+                    <div className="h-64 flex items-center justify-center bg-muted/20 rounded-2xl border border-dashed border-border">
                         <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full" />
                     </div>
                 ) : researchData ? (
@@ -63,7 +63,7 @@ export default function ReportsPage() {
         <DashboardLayout>
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">
+                    <h1 className="text-3xl font-semibold tracking-tight">
                         Research Report
                     </h1>
                     <p className="text-muted-foreground mt-2">

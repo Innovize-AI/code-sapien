@@ -140,7 +140,7 @@ export default function DemoPage() {
     <div className="space-y-4 animate-in fade-in duration-700">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
+          <h2 className="text-2xl font-semibold text-primary flex items-center gap-2">
             <Search className="w-6 h-6" /> Signal Interception
           </h2>
           <p className="text-muted-foreground">
@@ -173,7 +173,7 @@ export default function DemoPage() {
                     {post.posted_at?.relative || "Just now"}
                   </Badge>
                 </div>
-                <p className="text-xs text-muted-foreground line-clamp-2 italic">
+                <p className="text-xs text-muted-foreground line-clamp-2">
                   "{post.text}"
                 </p>
               </div>
@@ -188,7 +188,7 @@ export default function DemoPage() {
     <div className="space-y-6 animate-in fade-in duration-700">
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
+          <h2 className="text-2xl font-semibold text-primary flex items-center gap-2">
             <UserCheck className="w-6 h-6" /> Neural Sifting Layer
           </h2>
           <p className="text-muted-foreground">
@@ -212,8 +212,8 @@ export default function DemoPage() {
             className={cn(
               "transition-all duration-500",
               lead.isFit
-                ? "border-emerald-500/50 bg-emerald-500/5"
-                : "opacity-40 scale-95 border-rose-500/20",
+                ? "border-success/50 bg-success/5"
+                : "opacity-40 scale-95 border-error/20",
             )}
           >
             <CardContent className="p-4 space-y-3">
@@ -226,13 +226,13 @@ export default function DemoPage() {
                       <div />
                     )}
                   </div>
-                  <span className="font-bold text-sm truncate w-24">
+                  <span className="font-semibold text-sm truncate w-24">
                     {lead.author?.first_name} {lead.author?.last_name}
                   </span>
                 </div>
                 <Badge
                   variant={lead.isFit ? "default" : "outline"}
-                  className={lead.isFit ? "bg-emerald-600" : "text-rose-600"}
+                  className={lead.isFit ? "bg-success" : "text-error"}
                 >
                   {lead.isFit ? "Target ICP" : "Non-Fit"}
                 </Badge>
@@ -241,7 +241,7 @@ export default function DemoPage() {
                 "{lead.text}"
               </p>
               {lead.isFit && (
-                <div className="pt-2 border-t border-emerald-500/20 flex items-center gap-1 text-[10px] font-bold text-emerald-600 uppercase">
+                <div className="pt-2 border-t border-success/20 flex items-center gap-1 text-[10px] font-semibold text-success uppercase">
                   <Target className="w-3 h-3" /> Decision Maker Identified
                 </div>
               )}
@@ -259,14 +259,14 @@ export default function DemoPage() {
         <div className="relative w-32 h-32 bg-primary/10 rounded-3xl border border-primary/20 flex items-center justify-center">
           <Zap className="w-16 h-16 text-primary animate-bounce" />
         </div>
-        <div className="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full border-4 border-background flex items-center justify-center">
-          <Sparkles className="w-4 h-4 text-white" />
+        <div className="absolute -top-2 -right-2 w-8 h-8 bg-success rounded-full border-4 border-background flex items-center justify-center">
+          <Sparkles className="w-4 h-4 text-paper" />
         </div>
       </div>
 
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <h3 className="text-xl font-bold">Sales Brain in Action</h3>
+          <h3 className="text-xl font-semibold">Sales Brain in Action</h3>
           <p className="text-sm text-muted-foreground">
             Architecting the strategic narrative for {demoReport.fullname}...
           </p>
@@ -284,7 +284,7 @@ export default function DemoPage() {
               className={cn(
                 "flex items-center gap-3 text-sm transition-all duration-300",
                 analyzingStep > i
-                  ? "text-emerald-500 font-medium"
+                  ? "text-success font-medium"
                   : analyzingStep === i
                     ? "text-primary animate-pulse"
                     : "text-muted-foreground opacity-30",
@@ -294,7 +294,7 @@ export default function DemoPage() {
                 className={cn(
                   "w-5 h-5 rounded-full border flex items-center justify-center text-[10px]",
                   analyzingStep > i
-                    ? "bg-emerald-500 border-emerald-500 text-white"
+                    ? "bg-success border-success/40 text-on-accent"
                     : "border-muted-foreground",
                 )}
               >
@@ -326,11 +326,11 @@ export default function DemoPage() {
   const renderBriefing = () => (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
       <div className="flex items-center gap-4 bg-primary/5 p-4 rounded-2xl border border-primary/20 mb-8">
-        <div className="p-3 bg-primary rounded-xl text-white shadow-lg shadow-primary/20">
+        <div className="p-3 bg-primary rounded-xl text-on-accent shadow-lg shadow-primary/20">
           <TrendingUp className="w-6 h-6" />
         </div>
         <div>
-          <h2 className="text-xl font-black text-primary uppercase tracking-tight">
+          <h2 className="text-xl font-semibold text-primary uppercase tracking-tight">
             Strategic Intelligence Ready
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -362,14 +362,14 @@ export default function DemoPage() {
                   className={cn(
                     "w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500",
                     currentStage === s.id
-                      ? "bg-primary text-white scale-110"
+                      ? "bg-primary text-on-accent scale-110"
                       : "bg-muted text-muted-foreground",
                   )}
                 >
                   <s.icon className="w-5 h-5" />
                 </div>
                 <div className="text-center hidden md:block">
-                  <p className="text-xs font-black uppercase tracking-widest">
+                  <p className="text-xs font-semibold uppercase tracking-widest">
                     {s.title}
                   </p>
                 </div>

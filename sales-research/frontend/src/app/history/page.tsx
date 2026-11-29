@@ -118,7 +118,7 @@ export default function HistoryPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center gap-1"
+            className="text-[9px] h-4 px-1.5 bg-success/10 text-success border-success/25 flex items-center gap-1"
           >
             <ShieldCheck className="w-2.5 h-2.5" />
             Verified
@@ -131,7 +131,7 @@ export default function HistoryPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-red-600 text-white border-red-700 flex items-center gap-1 font-bold shadow-sm"
+            className="text-[9px] h-4 px-1.5 bg-error text-on-accent border-error flex items-center gap-1 font-semibold shadow-sm"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             {s === "invalid" ? "Invalid" : "Error"}
@@ -143,7 +143,7 @@ export default function HistoryPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-amber-100 text-amber-700 border-amber-300 flex items-center gap-1 font-bold"
+            className="text-[9px] h-4 px-1.5 bg-warning/10 text-warning border-warning/25 flex items-center gap-1 font-semibold"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             Risky
@@ -153,7 +153,7 @@ export default function HistoryPage() {
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-gray-50 text-gray-600 border-gray-200 flex items-center gap-1"
+            className="text-[9px] h-4 px-1.5 bg-muted/50 text-muted-foreground border-border flex items-center gap-1"
           >
             <ShieldQuestion className="w-2.5 h-2.5" />
             {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -184,7 +184,7 @@ export default function HistoryPage() {
       <button
         onClick={() => toggleSort(column)}
         className={`flex items-center gap-1 hover:text-primary transition-colors ${
-          isActive ? "text-primary font-bold" : ""
+          isActive ? "text-primary font-semibold" : ""
         }`}
       >
         {label}
@@ -251,7 +251,7 @@ export default function HistoryPage() {
     <DashboardLayout>
       <div className="flex flex-col gap-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-3xl font-semibold tracking-tight">
             Research History
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -361,7 +361,7 @@ export default function HistoryPage() {
                             />
                             <div className="flex flex-col">
                               <div className="flex items-center gap-2">
-                                <span className="font-bold text-sm">
+                                <span className="font-semibold text-sm">
                                   {item.fullname || "Anonymous"}
                                 </span>
                                 {renderEmailVerificationBadge(item.email_verification_status)}
@@ -371,7 +371,7 @@ export default function HistoryPage() {
                                   href={item.linkedin_url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[10px] text-blue-600 hover:underline flex items-center gap-1"
+                                  className="text-[10px] text-info hover:underline flex items-center gap-1"
                                 >
                                   LinkedIn{" "}
                                 </a>
@@ -380,7 +380,7 @@ export default function HistoryPage() {
                                     href={ensureProtocol(item.website)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[10px] text-emerald-600 hover:underline flex items-center gap-1"
+                                    className="text-[10px] text-success hover:underline flex items-center gap-1"
                                   >
                                     Website <Globe className="h-2.5 w-2.5" />
                                   </a>
@@ -389,9 +389,9 @@ export default function HistoryPage() {
                                   <Badge 
                                     variant="outline" 
                                     className={`text-[9px] h-4 px-1 flex items-center gap-0.5 border-none ${
-                                      item.email_verification_status === 'verified' ? 'text-emerald-600 bg-emerald-50' : 
-                                      item.email_verification_status === 'invalid' ? 'text-rose-600 bg-rose-50' : 
-                                      'text-amber-600 bg-amber-50'
+                                      item.email_verification_status === 'verified' ? 'text-success bg-success/10' : 
+                                      item.email_verification_status === 'invalid' ? 'text-error bg-error/10' : 
+                                      'text-warning bg-warning/10'
                                     }`}
                                   >
                                     {item.email_verification_status === 'verified' && <ShieldCheck className="h-2.5 w-2.5" />}

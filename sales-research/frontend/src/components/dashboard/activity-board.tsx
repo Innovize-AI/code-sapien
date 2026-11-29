@@ -45,23 +45,23 @@ export function ActivityBoard({ className }: { className?: string }) {
 
     const getIcon = (type: string) => {
         switch (type) {
-            case "meeting": return <Calendar className="w-4 h-4 text-purple-500" />;
-            case "email": return <Mail className="w-4 h-4 text-blue-500" />;
-            case "comment": return <MessageSquare className="w-4 h-4 text-green-500" />;
-            case "analysis": return <BarChart3 className="w-4 h-4 text-slate-500" />;
-            case "high_potential": return <Zap className="w-4 h-4 text-orange-500" />;
-            default: return <Clock className="w-4 h-4 text-slate-400" />;
+            case "meeting": return <Calendar className="w-4 h-4 text-plum" />;
+            case "email": return <Mail className="w-4 h-4 text-info" />;
+            case "comment": return <MessageSquare className="w-4 h-4 text-success" />;
+            case "analysis": return <BarChart3 className="w-4 h-4 text-muted-foreground" />;
+            case "high_potential": return <Zap className="w-4 h-4 text-warning" />;
+            default: return <Clock className="w-4 h-4 text-muted-foreground" />;
         }
     };
 
     const getBgColor = (type: string) => {
         switch (type) {
-            case "meeting": return "bg-purple-500/10";
-            case "email": return "bg-blue-500/10";
-            case "comment": return "bg-green-500/10";
-            case "analysis": return "bg-slate-500/10";
-            case "high_potential": return "bg-orange-500/10";
-            default: return "bg-slate-500/10";
+            case "meeting": return "bg-plum/10";
+            case "email": return "bg-info/10";
+            case "comment": return "bg-success/10";
+            case "analysis": return "bg-muted-foreground/10";
+            case "high_potential": return "bg-warning/10";
+            default: return "bg-muted-foreground/10";
         }
     };
 
@@ -69,7 +69,7 @@ export function ActivityBoard({ className }: { className?: string }) {
         <Card className={className}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b">
                 <div className="space-y-1">
-                    <CardTitle className="text-xl font-bold">Activity Board</CardTitle>
+                    <CardTitle className="text-xl font-semibold">Activity Board</CardTitle>
                     <CardDescription>Real-time updates from your pipeline.</CardDescription>
                 </div>
             </CardHeader>

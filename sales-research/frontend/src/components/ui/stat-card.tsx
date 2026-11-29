@@ -24,7 +24,7 @@ export function StatCard({ title, value, description, icon: Icon, trend, classNa
                 </div>
                 <div className="flex items-center justify-between pt-2">
                     <div className="flex flex-col gap-1">
-                        <div className="text-2xl font-bold">{value}</div>
+                        <div className="text-2xl font-semibold">{value}</div>
                         {description && (
                             <p className="text-xs text-muted-foreground">{description}</p>
                         )}
@@ -32,7 +32,7 @@ export function StatCard({ title, value, description, icon: Icon, trend, classNa
                     {trend && (
                         <div className={cn(
                             "text-xs font-medium px-2 py-1 rounded-full",
-                            trend.isPositive ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                            trend.isPositive ? "bg-success/10 text-success" : "bg-error/10 text-error"
                         )}>
                             {trend.isPositive ? "+" : ""}{trend.value}%
                         </div>

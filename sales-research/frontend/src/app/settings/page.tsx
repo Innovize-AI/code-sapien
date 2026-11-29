@@ -460,7 +460,7 @@ export default function SettingsPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold">Settings</h1>
+            <h1 className="text-3xl font-semibold">Settings</h1>
             <p className="text-muted-foreground mt-1">
               Manage your personal preferences and organization defaults.
             </p>
@@ -471,7 +471,7 @@ export default function SettingsPage() {
           className={
             isAdmin
               ? "text-primary border-primary/20 bg-primary/5"
-              : "text-amber-500 border-amber-500/20 bg-amber-500/5"
+              : "text-warning border-warning/20 bg-warning/5"
           }
         >
           {isAdmin ? (
@@ -490,7 +490,7 @@ export default function SettingsPage() {
         </Alert>
       )}
       {success && (
-        <Alert className="mb-6 border-green-500/20 bg-green-500/5 text-green-700">
+        <Alert className="mb-6 border-success/20 bg-success/5 text-success">
           <AlertTitle>Success</AlertTitle>
           <AlertDescription>{success}</AlertDescription>
         </Alert>
@@ -506,9 +506,9 @@ export default function SettingsPage() {
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
              <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border">
-                <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Deep Researches</span>
+                <span className="text-xs text-muted-foreground uppercase font-semibold tracking-wider">Deep Researches</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold">{usage.research.used}</span>
+                  <span className="text-2xl font-semibold">{usage.research.used}</span>
                   <span className="text-sm text-muted-foreground">/ {usage.research.limit} used</span>
                 </div>
                 <div className="w-full h-1.5 bg-muted rounded-full mt-2 overflow-hidden">
@@ -522,9 +522,9 @@ export default function SettingsPage() {
                 </span>
              </div>
               <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border">
-                <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Profile Classifications</span>
+                <span className="text-xs text-muted-foreground uppercase font-semibold tracking-wider">Profile Classifications</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold">{usage.classification.used}</span>
+                  <span className="text-2xl font-semibold">{usage.classification.used}</span>
                   <span className="text-sm text-muted-foreground">/ {usage.classification.limit} leads</span>
                 </div>
                 <div className="w-full h-1.5 bg-muted rounded-full mt-2 overflow-hidden">
@@ -538,14 +538,14 @@ export default function SettingsPage() {
                 </span>
              </div>
              <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border md:col-span-2">
-                <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Lead Discovery Bank</span>
+                <span className="text-xs text-muted-foreground uppercase font-semibold tracking-wider">Lead Discovery Bank</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold">{usage.lead_discovery.used}</span>
+                  <span className="text-2xl font-semibold">{usage.lead_discovery.used}</span>
                   <span className="text-sm text-muted-foreground">/ {usage.lead_discovery.limit} profiles identified</span>
                 </div>
                 <div className="w-full h-1.5 bg-muted rounded-full mt-2 overflow-hidden">
                   <div 
-                    className="h-full bg-orange-500 transition-all" 
+                    className="h-full bg-warning transition-all" 
                     style={{ width: `${Math.min(100, (usage.lead_discovery.used / usage.lead_discovery.limit) * 100)}%` }}
                   />
                 </div>
@@ -572,12 +572,12 @@ export default function SettingsPage() {
           value="personal"
           className="space-y-6 animate-in fade-in slide-in-from-top-2"
         >
-          <Alert className="border-blue-500/20 bg-blue-500/5">
-            <UserCheck className="h-4 w-4 text-blue-500" />
-            <AlertTitle className="text-blue-500">
+          <Alert className="border-info/20 bg-info/5">
+            <UserCheck className="h-4 w-4 text-info" />
+            <AlertTitle className="text-info">
               Member Configuration
             </AlertTitle>
-            <AlertDescription className="text-blue-500/80">
+            <AlertDescription className="text-info/80">
               Settings configured here apply <strong>only to you</strong> and
               override organization defaults.
             </AlertDescription>
@@ -663,9 +663,9 @@ export default function SettingsPage() {
                     Customize the Ideal Customer Profile for your specific
                     territory or focus.
                   </CardDescription>
-                  <Alert className="mt-4 border-amber-500/20 bg-amber-500/5">
-                    <ShieldAlert className="h-4 w-4 text-amber-600" />
-                    <AlertDescription className="text-amber-700 text-xs font-medium">
+                  <Alert className="mt-4 border-warning/20 bg-warning/5">
+                    <ShieldAlert className="h-4 w-4 text-warning" />
+                    <AlertDescription className="text-warning text-xs font-medium">
                       Note: Personal overrides will completely bypass organization-wide ICP settings for your account.
                     </AlertDescription>
                   </Alert>
@@ -790,11 +790,11 @@ export default function SettingsPage() {
           {!isAdmin && (
             <Alert
               variant="destructive"
-              className="border-amber-500/20 bg-amber-500/5"
+              className="border-warning/20 bg-warning/5"
             >
-              <Lock className="h-4 w-4 text-amber-500" />
-              <AlertTitle className="text-amber-500">Read Only Mode</AlertTitle>
-              <AlertDescription className="text-amber-500/80">
+              <Lock className="h-4 w-4 text-warning" />
+              <AlertTitle className="text-warning">Read Only Mode</AlertTitle>
+              <AlertDescription className="text-warning/80">
                 You are viewing organization-wide defaults. Only administrators
                 can modify these settings.
               </AlertDescription>
@@ -1211,7 +1211,7 @@ export default function SettingsPage() {
                     </div>
                   ))}
                   {competitors.length === 0 && (
-                    <p className="text-sm text-muted-foreground italic">
+                    <p className="text-sm text-muted-foreground">
                       No competitors tracked.
                     </p>
                   )}

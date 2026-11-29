@@ -36,10 +36,10 @@ const TIERS = ["hot", "hand_raiser", "qualified", "unqualified"] as const;
 type Tier = typeof TIERS[number];
 
 const TIER_COLORS: Record<Tier, string> = {
-    hot:         "#ef4444",
-    hand_raiser: "#10b981",
-    qualified:   "#3b82f6",
-    unqualified: "#94a3b8",
+    hot:         "var(--error)",
+    hand_raiser: "var(--data-revenue)",
+    qualified:   "var(--data-cost)",
+    unqualified: "var(--data-neutral)",
 };
 
 const TIER_LABELS: Record<Tier, string> = {
@@ -62,7 +62,7 @@ const channelLabel = (s: string) => CHANNEL_LABELS[s] ?? s.replace(/_/g, " ").re
 const _cache = new Map<AnalyticsPeriod, DashboardAnalytics>();
 
 const CARD_CLASS =
-    "overflow-hidden border-none bg-gradient-to-br from-white to-zinc-50/50 dark:from-zinc-900/50 dark:to-zinc-950 shadow-2xl shadow-zinc-200/50 dark:shadow-none ring-1 ring-zinc-200/50 dark:ring-zinc-800/50";
+    "overflow-hidden border-none bg-gradient-to-br from-card to-muted/50 shadow-2xl shadow-border/50 dark:shadow-none ring-1 ring-border/50";
 
 // ── Shared hook ───────────────────────────────────────────────────────────────
 
@@ -91,13 +91,13 @@ function PeriodToggle({
     value, onChange, loading,
 }: { value: AnalyticsPeriod; onChange: (p: AnalyticsPeriod) => void; loading?: boolean }) {
     return (
-        <div className="flex rounded-md border border-zinc-200 dark:border-zinc-800 overflow-hidden shrink-0">
+        <div className="flex rounded-md border border-border overflow-hidden shrink-0">
             {PERIOD_OPTIONS.map((opt) => (
                 <button
                     key={opt.value}
                     onClick={() => onChange(opt.value)}
                     disabled={loading}
-                    className={`px-2 py-1 text-[10px] font-bold transition-colors ${
+                    className={`px-2 py-1 text-[10px] font-semibold transition-colors ${
                         value === opt.value
                             ? "bg-primary text-primary-foreground"
                             : "bg-transparent text-muted-foreground hover:bg-muted"
@@ -114,7 +114,7 @@ function TierLegend() {
     return (
         <div className="flex gap-4 mt-1 flex-wrap">
             {TIERS.map((t) => (
-                <span key={t} className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <span key={t} className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
                     <span className="inline-block w-2 h-2 rounded-full" style={{ background: TIER_COLORS[t] }} />
                     {TIER_LABELS[t]}
                 </span>
@@ -127,10 +127,10 @@ function DeltaBadge({ current, previous }: { current: number; previous: number }
     if (previous === 0 && current === 0) return null;
     const delta = current - previous;
     const pct   = previous > 0 ? Math.round((delta / previous) * 100) : null;
-    if (delta === 0) return <Minus className="w-3 h-3 text-zinc-400" />;
+    if (delta === 0) return <Minus className="w-3 h-3 text-muted-foreground" />;
     const up = delta > 0;
     return (
-        <span className={`flex items-center gap-0.5 text-[10px] font-black ${up ? "text-emerald-600" : "text-red-500"}`}>
+        <span className={`flex items-center gap-0.5 text-[10px] font-semibold ${up ? "text-success" : "text-error"}`}>
             {up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
             {pct !== null ? `${up ? "+" : ""}${pct}%` : (up ? `+${delta}` : delta)}
         </span>
@@ -140,9 +140,9 @@ function DeltaBadge({ current, previous }: { current: number; previous: number }
 const TrendTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null;
     return (
-        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 rounded-xl shadow-xl">
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-1">{label}</p>
-            <p className="text-sm font-black text-primary">{payload[0].value} profiles</p>
+        <div className="bg-card border border-border p-3 rounded-xl shadow-xl">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+            <p className="text-sm font-semibold text-primary">{payload[0].value} profiles</p>
         </div>
     );
 };
@@ -150,12 +150,12 @@ const TrendTooltip = ({ active, payload, label }: any) => {
 const CompTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null;
     return (
-        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 rounded-xl shadow-xl min-w-[160px]">
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">{label}</p>
+        <div className="bg-card border border-border p-3 rounded-xl shadow-xl min-w-[160px]">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-2">{label}</p>
             {payload.map((p: any) => (
                 <div key={p.dataKey} className="flex items-center justify-between gap-4 text-xs">
                     <span style={{ color: p.fill ?? p.stroke }}>{TIER_LABELS[p.dataKey as Tier] ?? p.name}</span>
-                    <span className="font-black">{p.value}</span>
+                    <span className="font-semibold">{p.value}</span>
                 </div>
             ))}
         </div>
@@ -178,7 +178,7 @@ function TrendChart({ initialData }: { initialData: DashboardAnalytics }) {
             <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">{title} Growth</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">{title} Growth</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">{subtitle}</p>
                     </div>
                     <PeriodToggle value={period} onChange={setPeriod} loading={loading} />
@@ -190,15 +190,15 @@ function TrendChart({ initialData }: { initialData: DashboardAnalytics }) {
                         <AreaChart data={trendData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%"  stopColor="var(--primary)" stopOpacity={0.3} />
-                                    <stop offset="95%" stopColor="var(--primary)" stopOpacity={0}   />
+                                    <stop offset="5%"  stopColor="var(--accent)" stopOpacity={0.3} />
+                                    <stop offset="95%" stopColor="var(--accent)" stopOpacity={0}   />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="opacity-[0.05]" />
                             <XAxis dataKey="formattedDate" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600 }} dy={10} />
                             <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600 }} />
                             <Tooltip content={<TrendTooltip />} />
-                            <Area type="monotone" dataKey="count" name="Profiles" stroke="var(--primary)" strokeWidth={4} fillOpacity={1} fill="url(#colorCount)" animationDuration={1500} />
+                            <Area type="monotone" dataKey="count" name="Profiles" stroke="var(--accent)" strokeWidth={4} fillOpacity={1} fill="url(#colorCount)" animationDuration={1500} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -229,17 +229,17 @@ function PeriodComparisonChart({ initialData }: { initialData: DashboardAnalytic
             <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">Period Comparison</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">Period Comparison</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">Each tier — current vs previous</p>
                     </div>
                     <PeriodToggle value={period} onChange={setPeriod} loading={loading} />
                 </div>
                 <div className="flex gap-4 mt-1">
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
                         <span className="inline-block w-3 h-2 rounded-sm bg-primary" /> Current ({short})
                     </span>
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
-                        <span className="inline-block w-3 h-2 rounded-sm bg-zinc-300 dark:bg-zinc-600 opacity-60" /> Previous ({short})
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
+                        <span className="inline-block w-3 h-2 rounded-sm bg-border opacity-60" /> Previous ({short})
                     </span>
                 </div>
             </CardHeader>
@@ -247,15 +247,15 @@ function PeriodComparisonChart({ initialData }: { initialData: DashboardAnalytic
                 {/* Total summary */}
                 <div className="flex gap-3 mb-3">
                     <div className="flex-1 bg-muted/40 rounded-lg px-3 py-2">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Current</p>
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Current</p>
                         <div className="flex items-end gap-2">
-                            <p className="text-2xl font-black">{totalCurr}</p>
+                            <p className="text-2xl font-semibold">{totalCurr}</p>
                             <DeltaBadge current={totalCurr} previous={totalPrev} />
                         </div>
                     </div>
                     <div className="flex-1 bg-muted/40 rounded-lg px-3 py-2">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Previous</p>
-                        <p className="text-2xl font-black">{totalPrev}</p>
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Previous</p>
+                        <p className="text-2xl font-semibold">{totalPrev}</p>
                     </div>
                 </div>
 
@@ -265,7 +265,7 @@ function PeriodComparisonChart({ initialData }: { initialData: DashboardAnalytic
                         <div key={row.tier} className="flex items-center gap-2 text-[11px]">
                             <span className="w-2 h-2 rounded-full shrink-0" style={{ background: row.color }} />
                             <span className="w-24 font-semibold text-muted-foreground shrink-0">{TIER_LABELS[row.tier]}</span>
-                            <span className="font-black">{row.current}</span>
+                            <span className="font-semibold">{row.current}</span>
                             <DeltaBadge current={row.current} previous={row.previous} />
                             <span className="text-muted-foreground ml-auto">prev {row.previous}</span>
                         </div>
@@ -290,18 +290,18 @@ function PeriodComparisonChart({ initialData }: { initialData: DashboardAnalytic
                                     if (!active || !payload?.length) return null;
                                     const row = chartData.find((r) => r.name === lbl);
                                     return (
-                                        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 rounded-xl shadow-xl min-w-[150px]">
-                                            <p className="text-xs font-bold mb-2" style={{ color: row?.color }}>{lbl}</p>
+                                        <div className="bg-card border border-border p-3 rounded-xl shadow-xl min-w-[150px]">
+                                            <p className="text-xs font-semibold mb-2" style={{ color: row?.color }}>{lbl}</p>
                                             {payload.map((p: any) => (
                                                 <div key={p.dataKey} className="flex justify-between gap-4 text-xs">
-                                                    <span className="text-zinc-500">{p.dataKey === "current" ? `Current (${short})` : `Previous (${short})`}</span>
-                                                    <span className="font-black">{p.value}</span>
+                                                    <span className="text-muted-foreground">{p.dataKey === "current" ? `Current (${short})` : `Previous (${short})`}</span>
+                                                    <span className="font-semibold">{p.value}</span>
                                                 </div>
                                             ))}
                                             {row && (
-                                                <div className="border-t border-zinc-100 dark:border-zinc-800 mt-1.5 pt-1.5 flex justify-between text-xs">
-                                                    <span className="text-zinc-400">Δ</span>
-                                                    <span className={`font-black ${row.current >= row.previous ? "text-emerald-600" : "text-red-500"}`}>
+                                                <div className="border-t border-border mt-1.5 pt-1.5 flex justify-between text-xs">
+                                                    <span className="text-muted-foreground">Δ</span>
+                                                    <span className={`font-semibold ${row.current >= row.previous ? "text-success" : "text-error"}`}>
                                                         {row.current - row.previous >= 0 ? "+" : ""}{row.current - row.previous}
                                                     </span>
                                                 </div>
@@ -317,7 +317,7 @@ function PeriodComparisonChart({ initialData }: { initialData: DashboardAnalytic
                                 ))}
                             </Bar>
                             {/* Previous: uniform gray */}
-                            <Bar dataKey="previous" name="Previous" fill="#94a3b8" fillOpacity={0.5} radius={[3, 3, 0, 0]} maxBarSize={22} animationDuration={900} />
+                            <Bar dataKey="previous" name="Previous" fill="var(--data-neutral)" fillOpacity={0.5} radius={[3, 3, 0, 0]} maxBarSize={22} animationDuration={900} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -345,17 +345,17 @@ function DiscoverySourceChart({ initialData }: { initialData: DashboardAnalytics
             <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">Discovery Channels</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">Discovery Channels</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">Leads by source — current vs previous period</p>
                     </div>
                     <PeriodToggle value={period} onChange={setPeriod} loading={loading} />
                 </div>
                 <div className="flex gap-4 mt-1">
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
                         <span className="inline-block w-2 h-2 rounded-full bg-primary" /> Current
                     </span>
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
-                        <span className="inline-block w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-600" /> Previous
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
+                        <span className="inline-block w-2 h-2 rounded-full bg-border" /> Previous
                     </span>
                 </div>
             </CardHeader>
@@ -368,9 +368,9 @@ function DiscoverySourceChart({ initialData }: { initialData: DashboardAnalytics
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                             {items.map((item) => (
                                 <div key={item.name} className="bg-muted/40 rounded-lg p-3">
-                                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{channelLabel(item.name)}</p>
+                                    <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest truncate">{channelLabel(item.name)}</p>
                                     <div className="flex items-end gap-2 mt-1">
-                                        <p className="text-xl font-black">{item.total}</p>
+                                        <p className="text-xl font-semibold">{item.total}</p>
                                         <DeltaBadge current={item.total} previous={item.prev_total} />
                                     </div>
                                     {/* Tier mini bar */}
@@ -400,8 +400,8 @@ function DiscoverySourceChart({ initialData }: { initialData: DashboardAnalytics
                                     <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fontWeight: 700 }} />
                                     <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600 }} />
                                     <Tooltip cursor={{ fill: "transparent" }} formatter={(v: any, name?: string) => [v, name === "current" ? "Current period" : "Previous period"]} />
-                                    <Bar dataKey="current"  name="Current"  fill="var(--primary)"   radius={[4, 4, 0, 0]} maxBarSize={40} animationDuration={900} />
-                                    <Bar dataKey="previous" name="Previous" fill="#94a3b8"           radius={[4, 4, 0, 0]} maxBarSize={40} animationDuration={900} fillOpacity={0.6} />
+                                    <Bar dataKey="current"  name="Current"  fill="var(--accent)"   radius={[4, 4, 0, 0]} maxBarSize={40} animationDuration={900} />
+                                    <Bar dataKey="previous" name="Previous" fill="var(--data-neutral)"           radius={[4, 4, 0, 0]} maxBarSize={40} animationDuration={900} fillOpacity={0.6} />
                                 </BarChart>
                             </ResponsiveContainer>
                         </div>
@@ -445,20 +445,20 @@ function SourceComparisonChart({ initialData, dataKey, label, className }: {
             <CardHeader className="pb-3">
                 <div className="flex items-center justify-between gap-2">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">{label}</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">{label}</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">Current tiers + prev total — grouped</p>
                     </div>
                     <PeriodToggle value={period} onChange={setPeriod} loading={loading} />
                 </div>
                 <div className="flex gap-4 mt-1 flex-wrap">
                     {TIERS.map((t) => (
-                        <span key={t} className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                        <span key={t} className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
                             <span className="w-2 h-2 rounded-full inline-block" style={{ background: TIER_COLORS[t] }} />
                             {TIER_LABELS[t]}
                         </span>
                     ))}
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
-                        <span className="w-2 h-2 rounded-full inline-block bg-zinc-300 dark:bg-zinc-600" />
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground">
+                        <span className="w-2 h-2 rounded-full inline-block bg-border" />
                         ◁ Prev total
                     </span>
                 </div>
@@ -473,7 +473,7 @@ function SourceComparisonChart({ initialData, dataKey, label, className }: {
                             {items.slice(0, 5).map((item) => (
                                 <div key={item.name} className="flex items-center gap-2 text-[11px]">
                                     <span className="w-28 truncate font-semibold shrink-0" title={item.name}>{item.name}</span>
-                                    <span className="font-black">{item.total}</span>
+                                    <span className="font-semibold">{item.total}</span>
                                     <DeltaBadge current={item.total} previous={item.prev_total} />
                                     <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden flex ml-1">
                                         {TIERS.map((t) => item[t] > 0 ? (
@@ -508,12 +508,12 @@ function SourceComparisonChart({ initialData, dataKey, label, className }: {
                                         if (!active || !payload?.length) return null;
                                         const item = items.find((i) => i.name.startsWith(lbl?.replace("…", "")));
                                         return (
-                                            <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 rounded-xl shadow-xl min-w-[160px]">
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2 truncate">{item?.name ?? lbl}</p>
+                                            <div className="bg-card border border-border p-3 rounded-xl shadow-xl min-w-[160px]">
+                                                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-2 truncate">{item?.name ?? lbl}</p>
                                                 {payload.map((p: any) => (
                                                     <div key={p.dataKey} className="flex justify-between gap-4 text-xs">
                                                         <span style={{ color: p.fill }}>{p.dataKey === "prev" ? "◁ Previous" : (TIER_LABELS[p.dataKey as Tier] ?? p.dataKey)}</span>
-                                                        <span className="font-black">{p.value}</span>
+                                                        <span className="font-semibold">{p.value}</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -524,7 +524,7 @@ function SourceComparisonChart({ initialData, dataKey, label, className }: {
                                         <Bar key={t} dataKey={t} name={TIER_LABELS[t]} fill={TIER_COLORS[t]} radius={[0, 3, 3, 0]} maxBarSize={10} animationDuration={900} />
                                     ))}
                                     {/* Previous total — gray bar for comparison */}
-                                    <Bar dataKey="prev" name="Previous total" fill="#94a3b8" radius={[0, 3, 3, 0]} maxBarSize={10} animationDuration={900} fillOpacity={0.5} />
+                                    <Bar dataKey="prev" name="Previous total" fill="var(--data-neutral)" radius={[0, 3, 3, 0]} maxBarSize={10} animationDuration={900} fillOpacity={0.5} />
                                 </BarChart>
                             </ResponsiveContainer>
                         </div>
@@ -590,7 +590,7 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
             <CardHeader className="pb-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">Source Breakdown</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">Source Breakdown</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">Current → previous with delta, per tier</p>
                     </div>
                     <PeriodToggle value={period} onChange={setPeriod} loading={loading} />
@@ -602,7 +602,7 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
                         <button
                             key={t.key}
                             onClick={() => setTab(t.key)}
-                            className={`px-3 py-1 text-xs font-bold rounded-full transition-colors ${
+                            className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${
                                 tab === t.key
                                     ? "bg-primary text-primary-foreground"
                                     : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -620,15 +620,15 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
                 ) : (
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b border-zinc-100 dark:border-zinc-800">
-                                <th className="text-left py-2 pr-4 text-[10px] font-bold text-muted-foreground uppercase tracking-widest w-44">
+                            <tr className="border-b border-border">
+                                <th className="text-left py-2 pr-4 text-[10px] font-semibold text-muted-foreground uppercase tracking-widest w-44">
                                     Source
                                 </th>
                                 {TABLE_COLS.map((col) => (
                                     <th
                                         key={col.key}
                                         onClick={() => handleSort(col.key)}
-                                        className={`text-right py-2 px-3 text-[10px] font-bold uppercase tracking-widest cursor-pointer select-none whitespace-nowrap transition-colors ${
+                                        className={`text-right py-2 px-3 text-[10px] font-semibold uppercase tracking-widest cursor-pointer select-none whitespace-nowrap transition-colors ${
                                             sortKey === col.key
                                                 ? "text-primary"
                                                 : "text-muted-foreground hover:text-foreground"
@@ -646,7 +646,7 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
                             {sorted.map((item) => (
                                 <tr
                                     key={item.name}
-                                    className="border-b border-zinc-50 dark:border-zinc-800/50 last:border-0 hover:bg-muted/30 transition-colors"
+                                    className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors"
                                 >
                                     {/* Source name */}
                                     <td className="py-2.5 pr-4">
@@ -668,7 +668,7 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
                                                 <div className="flex flex-col items-end gap-0.5">
                                                     {/* current value */}
                                                     <span
-                                                        className="text-sm font-black"
+                                                        className="text-sm font-semibold"
                                                         style={color ? { color } : undefined}
                                                     >
                                                         {curr}
@@ -678,7 +678,7 @@ function SourceComparisonTable({ initialData }: { initialData: DashboardAnalytic
                                                     <div className="flex items-center gap-1 justify-end">
                                                         <span className="text-[10px] text-muted-foreground">→ {prev}</span>
                                                         {delta !== 0 && (
-                                                            <span className={`text-[10px] font-black ${delta > 0 ? "text-emerald-600" : "text-red-500"}`}>
+                                                            <span className={`text-[10px] font-semibold ${delta > 0 ? "text-success" : "text-error"}`}>
                                                                 {delta > 0 ? "↑" : "↓"}
                                                                 {pct !== null ? `${Math.abs(pct)}%` : Math.abs(delta)}
                                                             </span>
@@ -717,19 +717,19 @@ function ReclassificationTable({ rows, emptyMsg }: {
     return (
         <table className="w-full text-xs">
             <thead>
-                <tr className="border-b border-zinc-100 dark:border-zinc-800">
-                    <th className="text-left py-1.5 pr-3 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Name</th>
-                    <th className="text-left py-1.5 pr-3 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Basic AI</th>
-                    <th className="text-right py-1.5 pr-3 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Research Score</th>
-                    <th className="text-right py-1.5 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Report</th>
+                <tr className="border-b border-border">
+                    <th className="text-left py-1.5 pr-3 font-semibold text-muted-foreground uppercase tracking-widest text-[10px]">Name</th>
+                    <th className="text-left py-1.5 pr-3 font-semibold text-muted-foreground uppercase tracking-widest text-[10px]">Basic AI</th>
+                    <th className="text-right py-1.5 pr-3 font-semibold text-muted-foreground uppercase tracking-widest text-[10px]">Research Score</th>
+                    <th className="text-right py-1.5 font-semibold text-muted-foreground uppercase tracking-widest text-[10px]">Report</th>
                 </tr>
             </thead>
             <tbody>
                 {rows.map((item, i) => {
                     const badge = TIER_BADGE[item.initial_tier];
-                    const scoreColor = item.lead_score < 40 ? "#ef4444" : item.lead_score > 70 ? "#10b981" : "#f59e0b";
+                    const scoreColor = item.lead_score < 40 ? "var(--error)" : item.lead_score > 70 ? "var(--success)" : "var(--warning)";
                     return (
-                        <tr key={i} className="border-b border-zinc-50 dark:border-zinc-800/50 last:border-0 hover:bg-muted/30 transition-colors">
+                        <tr key={i} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                             {/* Name + optional LinkedIn */}
                             <td className="py-2 pr-3">
                                 <div className="flex items-center gap-1.5">
@@ -745,15 +745,15 @@ function ReclassificationTable({ rows, emptyMsg }: {
 
                             {/* Basic AI tier badge */}
                             <td className="py-2 pr-3">
-                                <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full whitespace-nowrap"
-                                    style={{ background: `${badge?.color}22`, color: badge?.color }}>
+                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap"
+                                    style={{ background: `color-mix(in srgb, ${badge?.color} 13%, transparent)`, color: badge?.color }}>
                                     {badge?.label ?? item.initial_tier}
                                 </span>
                             </td>
 
                             {/* Research score */}
                             <td className="py-2 pr-3 text-right">
-                                <span className="font-black text-sm" style={{ color: scoreColor }}>{item.lead_score}</span>
+                                <span className="font-semibold text-sm" style={{ color: scoreColor }}>{item.lead_score}</span>
                                 <span className="text-muted-foreground text-[10px] ml-0.5">/100</span>
                             </td>
 
@@ -761,7 +761,7 @@ function ReclassificationTable({ rows, emptyMsg }: {
                             <td className="py-2 text-right">
                                 {item.report_id ? (
                                     <Link href={`/reports?id=${item.report_id}`}
-                                        className="inline-flex items-center gap-1 text-[10px] font-bold text-primary hover:underline whitespace-nowrap">
+                                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary hover:underline whitespace-nowrap">
                                         <FileText className="w-3 h-3" />
                                         View
                                     </Link>
@@ -787,7 +787,7 @@ function ReclassificationCard({ initialData }: { initialData: DashboardAnalytics
             <CardHeader className="pb-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                        <CardTitle className="text-lg font-black italic uppercase tracking-tight">AI Accuracy Check</CardTitle>
+                        <CardTitle className="text-lg font-semibold uppercase tracking-tight">AI Accuracy Check</CardTitle>
                         <p className="text-xs text-muted-foreground font-medium">
                             Basic classification vs deep research score — where did the AI get it wrong?
                         </p>
@@ -805,22 +805,22 @@ function ReclassificationCard({ initialData }: { initialData: DashboardAnalytics
                         {/* Summary stat row */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                             <div className="bg-muted/40 rounded-lg p-3">
-                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Leads Analysed</p>
-                                <p className="text-2xl font-black mt-1">{r.total_with_reports}</p>
+                                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Leads Analysed</p>
+                                <p className="text-2xl font-semibold mt-1">{r.total_with_reports}</p>
                             </div>
-                            <div className="bg-emerald-500/10 rounded-lg p-3">
-                                <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">AI Accuracy</p>
-                                <p className="text-2xl font-black mt-1 text-emerald-600">{r.accuracy_pct}%</p>
+                            <div className="bg-success/10 rounded-lg p-3">
+                                <p className="text-[10px] font-semibold text-success uppercase tracking-widest">AI Accuracy</p>
+                                <p className="text-2xl font-semibold mt-1 text-success">{r.accuracy_pct}%</p>
                                 <p className="text-[10px] text-muted-foreground">{r.confirmed_high_count + r.confirmed_low_count} agreed</p>
                             </div>
-                            <div className="bg-red-500/10 rounded-lg p-3">
-                                <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Overestimated</p>
-                                <p className="text-2xl font-black mt-1 text-red-500">{r.overestimated_count}</p>
+                            <div className="bg-error/10 rounded-lg p-3">
+                                <p className="text-[10px] font-semibold text-error uppercase tracking-widest">Overestimated</p>
+                                <p className="text-2xl font-semibold mt-1 text-error">{r.overestimated_count}</p>
                                 <p className="text-[10px] text-muted-foreground">said good → score &lt; 40</p>
                             </div>
-                            <div className="bg-amber-500/10 rounded-lg p-3">
-                                <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest">Hidden Gems</p>
-                                <p className="text-2xl font-black mt-1 text-amber-600">{r.underestimated_count}</p>
+                            <div className="bg-warning/10 rounded-lg p-3">
+                                <p className="text-[10px] font-semibold text-warning uppercase tracking-widest">Hidden Gems</p>
+                                <p className="text-2xl font-semibold mt-1 text-warning">{r.underestimated_count}</p>
                                 <p className="text-[10px] text-muted-foreground">said unfit → score &gt; 70</p>
                             </div>
                         </div>
@@ -829,9 +829,9 @@ function ReclassificationCard({ initialData }: { initialData: DashboardAnalytics
                         <div className="flex gap-1 mb-3">
                             <button
                                 onClick={() => setTab("overestimated")}
-                                className={`px-3 py-1 text-xs font-bold rounded-full transition-colors ${
+                                className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${
                                     tab === "overestimated"
-                                        ? "bg-red-500 text-white"
+                                        ? "bg-error text-on-accent"
                                         : "bg-muted text-muted-foreground hover:bg-muted/80"
                                 }`}
                             >
@@ -839,9 +839,9 @@ function ReclassificationCard({ initialData }: { initialData: DashboardAnalytics
                             </button>
                             <button
                                 onClick={() => setTab("underestimated")}
-                                className={`px-3 py-1 text-xs font-bold rounded-full transition-colors ${
+                                className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${
                                     tab === "underestimated"
-                                        ? "bg-amber-500 text-white"
+                                        ? "bg-warning text-on-accent"
                                         : "bg-muted text-muted-foreground hover:bg-muted/80"
                                 }`}
                             >

@@ -112,7 +112,7 @@ export default function Home() {
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-primary">
+            <h1 className="text-3xl font-semibold tracking-tight text-primary">
               Innovize AI
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -141,9 +141,9 @@ export default function Home() {
             <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 py-4">
                {/* Research Usage */}
                <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border">
-                  <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Deep Researches</span>
+                  <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Deep Researches</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xl font-bold">{stats.research_usage?.used}</span>
+                    <span className="text-xl font-semibold">{stats.research_usage?.used}</span>
                     <span className="text-xs text-muted-foreground">/ {stats.research_usage?.limit} used</span>
                   </div>
                   <div className="w-full h-1 bg-muted rounded-full mt-2 overflow-hidden">
@@ -159,14 +159,14 @@ export default function Home() {
 
                {/* Classification Usage */}
                <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border">
-                  <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Classifications</span>
+                  <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Classifications</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xl font-bold">{stats.classification_usage?.used}</span>
+                    <span className="text-xl font-semibold">{stats.classification_usage?.used}</span>
                     <span className="text-xs text-muted-foreground">/ {stats.classification_usage?.limit} used</span>
                   </div>
                   <div className="w-full h-1 bg-muted rounded-full mt-2 overflow-hidden">
                     <div 
-                      className="h-full bg-emerald-500 transition-all" 
+                      className="h-full bg-success transition-all" 
                       style={{ width: `${Math.min(100, ((stats.classification_usage?.used || 0) / (stats.classification_usage?.limit || 1)) * 100)}%` }}
                     />
                   </div>
@@ -177,14 +177,14 @@ export default function Home() {
 
                {/* Discovery Usage */}
                <div className="flex flex-col gap-1 p-3 rounded-lg bg-card border">
-                  <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Lead Discovery Bank</span>
+                  <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Lead Discovery Bank</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xl font-bold">{stats.lead_discovery_usage?.used}</span>
+                    <span className="text-xl font-semibold">{stats.lead_discovery_usage?.used}</span>
                     <span className="text-xs text-muted-foreground">/ {stats.lead_discovery_usage?.limit} used</span>
                   </div>
                   <div className="w-full h-1 bg-muted rounded-full mt-2 overflow-hidden">
                     <div 
-                      className="h-full bg-orange-500 transition-all" 
+                      className="h-full bg-warning transition-all" 
                       style={{ width: `${Math.min(100, ((stats.lead_discovery_usage?.used || 0) / (stats.lead_discovery_usage?.limit || 1)) * 100)}%` }}
                     />
                   </div>
@@ -249,7 +249,7 @@ export default function Home() {
               <Link href="/analyze">
                 <Card className="hover:bg-muted/50 transition-colors cursor-pointer border-dashed border-2">
                   <CardContent className="flex flex-col items-center justify-center p-6 text-center gap-2">
-                    <div className="p-3 bg-blue-500/10 rounded-full text-blue-500">
+                    <div className="p-3 bg-info/10 rounded-full text-info">
                       <BarChart3 className="w-6 h-6" />
                     </div>
                     <h3 className="font-semibold">Analyze Profile</h3>
@@ -262,7 +262,7 @@ export default function Home() {
               <Link href="/competitors">
                 <Card className="hover:bg-muted/50 transition-colors cursor-pointer border-dashed border-2">
                   <CardContent className="flex flex-col items-center justify-center p-6 text-center gap-2">
-                    <div className="p-3 bg-orange-500/10 rounded-full text-orange-500">
+                    <div className="p-3 bg-warning/10 rounded-full text-warning">
                       <Users className="w-6 h-6" />
                     </div>
                     <h3 className="font-semibold">Competitor Post Analysis</h3>
@@ -297,7 +297,7 @@ export default function Home() {
                     <Link href={`/reports?id=${report.id}`} key={report.id}>
                       <div className="flex items-center justify-between pb-4 border-b last:border-0 last:pb-0 hover:bg-muted/50 p-2 rounded-md transition-colors cursor-pointer">
                         <div className="flex items-center gap-4">
-                          <div className="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-xs">
+                          <div className="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-semibold text-xs">
                             {(report.fullname || "U")[0]}
                           </div>
                           <div className="space-y-1">
@@ -315,9 +315,9 @@ export default function Home() {
                           <span
                             className={
                               (report.lead_score || 0) > 70
-                                ? "text-green-600 font-bold"
+                                ? "text-success font-semibold"
                                 : (report.lead_score || 0) > 40
-                                  ? "text-yellow-600"
+                                  ? "text-warning"
                                   : "text-muted-foreground"
                             }
                           >

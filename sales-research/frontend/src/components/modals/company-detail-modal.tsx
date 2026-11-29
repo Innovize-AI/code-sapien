@@ -122,7 +122,7 @@ export function CompanyDetailModal({
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center gap-1"
+            className="text-[9px] h-4 px-1.5 bg-success/10 text-success border-success/25 flex items-center gap-1"
           >
             <ShieldCheck className="w-2.5 h-2.5" />
             Verified
@@ -135,7 +135,7 @@ export function CompanyDetailModal({
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-red-600 text-white border-red-700 flex items-center gap-1 font-bold shadow-sm"
+            className="text-[9px] h-4 px-1.5 bg-error text-on-accent border-error flex items-center gap-1 font-semibold shadow-sm"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             {s === "invalid" ? "Invalid" : "Error"}
@@ -147,7 +147,7 @@ export function CompanyDetailModal({
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-amber-100 text-amber-700 border-amber-300 flex items-center gap-1 font-bold"
+            className="text-[9px] h-4 px-1.5 bg-warning/10 text-warning border-warning/25 flex items-center gap-1 font-semibold"
           >
             <ShieldAlert className="w-2.5 h-2.5" />
             Risky
@@ -157,7 +157,7 @@ export function CompanyDetailModal({
         return (
           <Badge
             variant="outline"
-            className="text-[9px] h-4 px-1.5 bg-gray-50 text-gray-600 border-gray-200 flex items-center gap-1"
+            className="text-[9px] h-4 px-1.5 bg-muted/50 text-muted-foreground border-border flex items-center gap-1"
           >
             <ShieldQuestion className="w-2.5 h-2.5" />
             {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -187,7 +187,7 @@ export function CompanyDetailModal({
           <div className="flex flex-col h-full bg-background">
             {/* Header Content */}
             <div className="p-6 border-b bg-muted/5">
-              <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-4">
+              <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase font-semibold tracking-widest mb-4">
                 <span>Profiles</span>
                 <ChevronRight className="w-3 h-3" />
                 <span className="text-primary/70">{company.name}</span>
@@ -195,17 +195,17 @@ export function CompanyDetailModal({
 
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-2xl border border-primary/20 shadow-sm">
+                  <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-semibold text-2xl border border-primary/20 shadow-sm">
                     {company.name.charAt(0)}
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold tracking-tight">
+                    <h2 className="text-2xl font-semibold tracking-tight">
                       {company.name}
                     </h2>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge
                         variant="outline"
-                        className="bg-green-50 text-green-700 border-green-200 text-[10px] font-bold"
+                        className="bg-success/10 text-success border-success/25 text-[10px] font-semibold"
                       >
                         Expansion Potential
                       </Badge>
@@ -257,25 +257,25 @@ export function CompanyDetailModal({
                 <TabsList className="bg-transparent border-0 h-11 p-0 gap-6">
                   <TabsTrigger
                     value="overview"
-                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-bold text-xs uppercase tracking-tight"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-semibold text-xs uppercase tracking-tight"
                   >
                     Overview
                   </TabsTrigger>
                   <TabsTrigger
                     value="signals"
-                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-bold text-xs uppercase tracking-tight"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-semibold text-xs uppercase tracking-tight"
                   >
                     Signals
                   </TabsTrigger>
                   <TabsTrigger
                     value="people"
-                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-bold text-xs uppercase tracking-tight"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-semibold text-xs uppercase tracking-tight"
                   >
                     People
                   </TabsTrigger>
                   <TabsTrigger
                     value="activity"
-                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-bold text-xs uppercase tracking-tight"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-11 p-0 font-semibold text-xs uppercase tracking-tight"
                   >
                     Recent Activity
                   </TabsTrigger>
@@ -290,13 +290,13 @@ export function CompanyDetailModal({
                 {/* Field Grid */}
                 <div className="grid grid-cols-3 gap-y-6 gap-x-8">
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Company Name
                     </p>
                     <p className="text-sm font-semibold">{company.name}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Industry
                     </p>
                     <p className="text-sm font-semibold">
@@ -306,7 +306,7 @@ export function CompanyDetailModal({
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Employee Count
                     </p>
                     <p className="text-sm font-semibold">
@@ -314,15 +314,15 @@ export function CompanyDetailModal({
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Revenue
                     </p>
-                    <p className="text-sm font-semibold text-emerald-600 font-bold">
+                    <p className="text-sm font-semibold text-success">
                       {company.revenue || "—"}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Domain
                     </p>
                     <p className="text-sm font-semibold truncate hover:text-primary transition-colors cursor-pointer">
@@ -332,7 +332,7 @@ export function CompanyDetailModal({
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       Headquarters
                     </p>
                     <p className="text-sm font-semibold">
@@ -343,7 +343,7 @@ export function CompanyDetailModal({
 
                 {/* Tech Stack (Moved from Signals) */}
                 <div className="space-y-4 pt-4 border-t">
-                  <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-primary/70">
+                  <div className="flex items-center gap-2 font-semibold text-xs uppercase tracking-widest text-primary/70">
                     <Cpu className="w-4 h-4" />
                     Tech Stack
                   </div>
@@ -356,13 +356,13 @@ export function CompanyDetailModal({
                         <Badge
                           key={i}
                           variant="secondary"
-                          className="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-100/50 py-1 px-3"
+                          className="bg-info/10 text-info hover:bg-info/10 border-info/50 py-1 px-3"
                         >
                           {tech}
                         </Badge>
                       ))
                     ) : (
-                      <span className="text-xs text-muted-foreground italic pl-1">
+                      <span className="text-xs text-muted-foreground pl-1">
                         No technology data available.
                       </span>
                     )}
@@ -374,14 +374,14 @@ export function CompanyDetailModal({
                   <div className="p-4 border-b border-primary/10 flex items-center justify-between bg-primary/[0.02]">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-primary" />
-                      <h3 className="text-sm font-bold tracking-tight">
+                      <h3 className="text-sm font-semibold tracking-tight">
                         Company Summary ✨
                       </h3>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge
                         variant="outline"
-                        className="text-[9px] font-bold text-primary/60 border-primary/20"
+                        className="text-[9px] font-semibold text-primary/60 border-primary/20"
                       >
                         AI ENRICHED
                       </Badge>
@@ -400,23 +400,23 @@ export function CompanyDetailModal({
               >
                 {/* Growth Trends (Moved from Overview to Signals) */}
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-primary/70">
+                  <div className="flex items-center gap-2 font-semibold text-xs uppercase tracking-widest text-primary/70">
                     <TrendingUp className="w-4 h-4" />
                     Growth Trends
                   </div>
                   <div className="grid grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl border border-muted-foreground/10 bg-muted/10 space-y-1 text-center">
-                      <p className="text-[10px] font-bold uppercase text-muted-foreground/70">
+                      <p className="text-[10px] font-semibold uppercase text-muted-foreground/70">
                         6 Months
                       </p>
                       <p
                         className={cn(
-                          "text-lg font-bold",
+                          "text-lg font-semibold",
                           (parseJson(company.headcount_growth as any) as any)[
                             "6_month"
                           ] >= 0
-                            ? "text-emerald-600"
-                            : "text-rose-600",
+                            ? "text-success"
+                            : "text-error",
                         )}
                       >
                         {(parseJson(company.headcount_growth as any) as any)[
@@ -427,17 +427,17 @@ export function CompanyDetailModal({
                       </p>
                     </div>
                     <div className="p-4 rounded-xl border border-muted-foreground/10 bg-muted/10 space-y-1 text-center">
-                      <p className="text-[10px] font-bold uppercase text-muted-foreground/70">
+                      <p className="text-[10px] font-semibold uppercase text-muted-foreground/70">
                         12 Months
                       </p>
                       <p
                         className={cn(
-                          "text-lg font-bold",
+                          "text-lg font-semibold",
                           (parseJson(company.headcount_growth as any) as any)[
                             "12_month"
                           ] >= 0
-                            ? "text-emerald-600"
-                            : "text-rose-600",
+                            ? "text-success"
+                            : "text-error",
                         )}
                       >
                         {(parseJson(company.headcount_growth as any) as any)[
@@ -448,17 +448,17 @@ export function CompanyDetailModal({
                       </p>
                     </div>
                     <div className="p-4 rounded-xl border border-muted-foreground/10 bg-muted/10 space-y-1 text-center">
-                      <p className="text-[10px] font-bold uppercase text-muted-foreground/70">
+                      <p className="text-[10px] font-semibold uppercase text-muted-foreground/70">
                         24 Months
                       </p>
                       <p
                         className={cn(
-                          "text-lg font-bold",
+                          "text-lg font-semibold",
                           (parseJson(company.headcount_growth as any) as any)[
                             "24_month"
                           ] >= 0
-                            ? "text-emerald-600"
-                            : "text-rose-600",
+                            ? "text-success"
+                            : "text-error",
                         )}
                       >
                         {(parseJson(company.headcount_growth as any) as any)[
@@ -473,7 +473,7 @@ export function CompanyDetailModal({
 
                 {/* Hiring */}
                 <div className="space-y-4 pt-4 border-t">
-                  <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-primary/70">
+                  <div className="flex items-center gap-2 font-semibold text-xs uppercase tracking-widest text-primary/70">
                     <Briefcase className="w-4 h-4" />
                     Recent Hiring
                   </div>
@@ -501,7 +501,7 @@ export function CompanyDetailModal({
                                   href={url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[10px] text-blue-600 hover:underline flex items-center gap-1 mt-0.5"
+                                  className="text-[10px] text-info hover:underline flex items-center gap-1 mt-0.5"
                                 >
                                   View Posting{" "}
                                   <ExternalLink className="w-2 h-2" />
@@ -510,7 +510,7 @@ export function CompanyDetailModal({
                             </div>
                             <Badge
                               variant="outline"
-                              className="text-[10px] uppercase font-bold bg-background/50"
+                              className="text-[10px] uppercase font-semibold bg-background/50"
                             >
                               {category}
                             </Badge>
@@ -518,7 +518,7 @@ export function CompanyDetailModal({
                         );
                       })
                     ) : (
-                      <span className="text-xs text-muted-foreground italic pl-1">
+                      <span className="text-xs text-muted-foreground pl-1">
                         No recent hiring signals found.
                       </span>
                     )}
@@ -527,7 +527,7 @@ export function CompanyDetailModal({
 
                 {/* News */}
                 <div className="space-y-4 pt-4 border-t">
-                  <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-primary/70">
+                  <div className="flex items-center gap-2 font-semibold text-xs uppercase tracking-widest text-primary/70">
                     <Newspaper className="w-4 h-4" />
                     Latest News
                   </div>
@@ -547,10 +547,10 @@ export function CompanyDetailModal({
                             key={i}
                             className="p-3 rounded-lg bg-muted/10 border border-muted/50 space-y-2 group/news"
                           >
-                            <h4 className="text-sm font-bold line-clamp-2 leading-tight group-hover/news:text-primary transition-colors">
+                            <h4 className="text-sm font-semibold line-clamp-2 leading-tight group-hover/news:text-primary transition-colors">
                               {title}
                             </h4>
-                            <div className="flex items-center justify-between text-[10px] text-muted-foreground uppercase font-bold tracking-tight">
+                            <div className="flex items-center justify-between text-[10px] text-muted-foreground uppercase font-semibold tracking-tight">
                               <div className="flex items-center gap-2">
                                 <span>{source}</span>
                                 {url && (
@@ -558,7 +558,7 @@ export function CompanyDetailModal({
                                     href={url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-blue-600 hover:underline flex items-center gap-1"
+                                    className="text-info hover:underline flex items-center gap-1"
                                   >
                                     Read <ExternalLink className="w-2 h-2" />
                                   </a>
@@ -570,7 +570,7 @@ export function CompanyDetailModal({
                         );
                       })
                     ) : (
-                      <span className="text-xs text-muted-foreground italic pl-1">
+                      <span className="text-xs text-muted-foreground pl-1">
                         No recent news events found.
                       </span>
                     )}
@@ -619,8 +619,8 @@ export function CompanyDetailModal({
                                 description: `Commented: "${comment}" on "${post.title}"`,
                                 icon: <MessageSquare className="w-4 h-4" />,
                                 color: isKeyword
-                                  ? "text-amber-600 bg-amber-50 border-amber-100"
-                                  : "text-blue-600 bg-blue-50 border-blue-100",
+                                  ? "text-warning bg-warning/10 border-warning/25"
+                                  : "text-info bg-info/10 border-info/25",
                                 url: post.url,
                                 is_buy_signal: p.is_buy_signal,
                                 is_strategic_seller: p.is_strategic_seller,
@@ -639,8 +639,8 @@ export function CompanyDetailModal({
                               description: `Interacted with post: "${post.title}"`,
                               icon: <Activity className="w-4 h-4" />,
                               color: isKeyword
-                                ? "text-amber-600 bg-amber-50 border-amber-100"
-                                : "text-blue-600 bg-blue-50 border-blue-100",
+                                ? "text-warning bg-warning/10 border-warning/25"
+                                : "text-info bg-info/10 border-info/25",
                               url: post.url,
                               is_buy_signal: p.is_buy_signal,
                               is_strategic_seller: p.is_strategic_seller,
@@ -665,7 +665,7 @@ export function CompanyDetailModal({
                       title: `${f.type || "Funding Round"} Announced`,
                       description: `Raised ${f.amount || "a significant amount"} ${f.currency || "USD"}${f.investors ? ` from ${f.investors}` : ""}.`,
                       icon: <DollarSign className="w-4 h-4" />,
-                      color: "text-amber-600 bg-amber-50 border-amber-100",
+                      color: "text-warning bg-warning/10 border-warning/25",
                       url: f.news_url,
                     });
                   });
@@ -681,7 +681,7 @@ export function CompanyDetailModal({
                         ? n
                         : n.source || "Corporate announcement",
                       icon: <Newspaper className="w-4 h-4" />,
-                      color: "text-indigo-600 bg-indigo-50 border-indigo-100",
+                      color: "text-info bg-info/10 border-info/25",
                       url: isStr ? null : n.url || n.link,
                     });
                   });
@@ -698,7 +698,7 @@ export function CompanyDetailModal({
                       description: isStr ? h : h.title,
                       icon: <Briefcase className="w-4 h-4" />,
                       color:
-                        "text-emerald-600 bg-emerald-50 border-emerald-100",
+                        "text-success bg-success/10 border-success/25",
                       url: isStr ? null : h.url,
                     });
                   });
@@ -714,7 +714,7 @@ export function CompanyDetailModal({
                     return (
                       <div className="flex flex-col items-center justify-center h-[400px] text-center space-y-2 opacity-50">
                         <Activity className="w-10 h-10 mb-2" />
-                        <h4 className="text-sm font-bold">
+                        <h4 className="text-sm font-semibold">
                           No Activity Recorded
                         </h4>
                         <p className="text-xs">
@@ -745,7 +745,7 @@ export function CompanyDetailModal({
 
                             <div className="space-y-1.5">
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                                <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">
                                   {item.date
                                     ? new Date(item.date).toLocaleDateString(
                                         undefined,
@@ -763,22 +763,22 @@ export function CompanyDetailModal({
                               <div className="bg-muted/5 border border-muted/50 rounded-xl p-4 hover:bg-muted/10 transition-all hover:border-primary/20 shadow-sm relative overflow-hidden">
                                 <div className="flex items-start justify-between gap-4">
                                   <div className="flex-1">
-                                    <h5 className="text-sm font-bold tracking-tight mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
+                                    <h5 className="text-sm font-semibold tracking-tight mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
                                       {item.title}
                                       {item.sentiment === "positive" && (
                                         <div
-                                          className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"
+                                          className="w-1.5 h-1.5 rounded-full bg-success shadow-[0_0_8px_rgba(34,197,94,0.5)]"
                                           title="Positive Sentiment"
                                         />
                                       )}
                                       {item.sentiment === "negative" && (
                                         <div
-                                          className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]"
+                                          className="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_8px_rgba(244,63,94,0.5)]"
                                           title="Negative Sentiment"
                                         />
                                       )}
                                     </h5>
-                                    <p className="text-xs text-muted-foreground leading-relaxed italic">
+                                    <p className="text-xs text-muted-foreground leading-relaxed">
                                       {item.description}
                                     </p>
                                   </div>
@@ -788,7 +788,7 @@ export function CompanyDetailModal({
                                     {item.is_buy_signal && (
                                       <Badge
                                         variant="outline"
-                                        className="text-[8px] h-4 bg-violet-50 text-violet-700 border-violet-200 uppercase font-bold px-1 animate-pulse"
+                                        className="text-[8px] h-4 bg-plum/10 text-plum border-plum/25 uppercase font-semibold px-1 animate-pulse"
                                       >
                                         <Zap className="w-2 h-2 mr-0.5" />
                                         Buy Signal
@@ -797,7 +797,7 @@ export function CompanyDetailModal({
                                     {item.is_strategic_seller && (
                                       <Badge
                                         variant="outline"
-                                        className="text-[8px] h-4 bg-zinc-100 text-zinc-600 border-zinc-200 uppercase font-bold px-1"
+                                        className="text-[8px] h-4 bg-muted text-muted-foreground border-border uppercase font-semibold px-1"
                                       >
                                         Strategic Seller
                                       </Badge>
@@ -810,7 +810,7 @@ export function CompanyDetailModal({
                                     href={item.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-600 hover:underline mt-3 uppercase tracking-tight"
+                                    className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-info hover:underline mt-3 uppercase tracking-tight"
                                   >
                                     View Source
                                     <ExternalLink className="w-2.5 h-2.5" />
@@ -831,7 +831,7 @@ export function CompanyDetailModal({
                 className="flex-1 p-6 space-y-6 m-0 overflow-y-auto"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-primary/70">
+                  <div className="flex items-center gap-2 font-semibold text-xs uppercase tracking-widest text-primary/70">
                     <Users className="w-4 h-4" />
                     Identified Profiles ({company.people?.length || 0})
                   </div>
@@ -847,14 +847,14 @@ export function CompanyDetailModal({
                         <div className="absolute top-0 right-0 p-4 flex flex-col gap-1 items-end">
                           <Badge
                             variant={person.is_fit ? "default" : "secondary"}
-                            className="text-[10px] font-bold"
+                            className="text-[10px] font-semibold"
                           >
                             {person.is_fit ? "FIT" : "REJECTED"}
                           </Badge>
                           {person.is_buy_signal && (
                             <Badge
                               variant="outline"
-                              className="text-[9px] h-5 bg-violet-50 text-violet-700 border-violet-200 uppercase font-bold px-1.5 animate-pulse"
+                              className="text-[9px] h-5 bg-plum/10 text-plum border-plum/25 uppercase font-semibold px-1.5 animate-pulse"
                             >
                               <Zap className="w-2.5 h-2.5 mr-1" />
                               Buy Signal
@@ -863,7 +863,7 @@ export function CompanyDetailModal({
                           {person.is_strategic_seller && (
                             <Badge
                               variant="outline"
-                              className="text-[9px] h-5 bg-zinc-100 text-zinc-600 border-zinc-200 uppercase font-bold px-1.5"
+                              className="text-[9px] h-5 bg-muted text-muted-foreground border-border uppercase font-semibold px-1.5"
                             >
                               Strategic Seller
                             </Badge>
@@ -871,7 +871,7 @@ export function CompanyDetailModal({
                           {person.intent && (
                             <Badge
                               variant="outline"
-                              className="text-[9px] h-5 bg-blue-50 text-blue-700 border-blue-200 uppercase font-bold px-1.5"
+                              className="text-[9px] h-5 bg-info/10 text-info border-info/25 uppercase font-semibold px-1.5"
                             >
                               {person.intent}
                             </Badge>
@@ -879,11 +879,11 @@ export function CompanyDetailModal({
                         </div>
 
                         <div className="flex items-start gap-4">
-                          <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-lg ring-1 ring-primary/20 shrink-0">
+                          <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-semibold text-lg ring-1 ring-primary/20 shrink-0">
                             {person.name?.charAt(0) || "?"}
                           </div>
                           <div className="flex-1 pr-16">
-                            <h4 className="font-bold text-base group-hover/person:text-primary transition-colors mb-0.5">
+                            <h4 className="font-semibold text-base group-hover/person:text-primary transition-colors mb-0.5">
                               {person.name || "Unknown"}
                             </h4>
                             <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-3">
@@ -894,7 +894,7 @@ export function CompanyDetailModal({
                                 href={person.linkedin_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[11px] text-[#0077b5] font-bold hover:underline flex items-center gap-1.5"
+                                className="text-[11px] text-[#0077b5] font-semibold hover:underline flex items-center gap-1.5"
                               >
                                 <Linkedin className="w-3.5 h-3.5" />
                                 LinkedIn Profile
@@ -913,7 +913,7 @@ export function CompanyDetailModal({
                                   onClick={() =>
                                     onOpenReport(person.latest_report_id!)
                                   }
-                                  className="text-[11px] text-primary font-bold hover:underline flex items-center gap-1.5"
+                                  className="text-[11px] text-primary font-semibold hover:underline flex items-center gap-1.5"
                                 >
                                   <FileText className="w-3.5 h-3.5" />
                                   View Report
@@ -925,7 +925,7 @@ export function CompanyDetailModal({
 
                         {person.fit_reasoning && (
                           <div className="mt-4 pt-4 border-t border-muted/30">
-                            <p className="text-[11px] text-muted-foreground leading-relaxed italic line-clamp-2">
+                            <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">
                               &ldquo;{person.fit_reasoning}&rdquo;
                             </p>
                           </div>

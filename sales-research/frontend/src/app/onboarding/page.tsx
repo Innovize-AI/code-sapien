@@ -153,7 +153,7 @@ export default function OnboardingPage() {
 
   if (isChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-card">
         <Spinner size="lg" />
       </div>
     );
@@ -162,10 +162,10 @@ export default function OnboardingPage() {
   const currentStep = STEPS[step - 1];
 
   return (
-    <div className="h-screen overflow-hidden bg-white flex flex-col">
+    <div className="h-screen overflow-hidden bg-card flex flex-col">
 
       {/* Progress bar — very top */}
-      <div className="h-[3px] w-full bg-zinc-100">
+      <div className="h-[3px] w-full bg-muted">
         <div
           className="h-full bg-primary transition-all duration-500 ease-out"
           style={{ width: `${(step / STEPS.length) * 100}%` }}
@@ -173,30 +173,30 @@ export default function OnboardingPage() {
       </div>
 
       {/* Header */}
-      <header className="flex-shrink-0 flex items-center justify-between px-8 py-4 border-b border-zinc-100">
+      <header className="flex-shrink-0 flex items-center justify-between px-8 py-4 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
             <Zap className="w-3.5 h-3.5 text-primary-foreground" />
           </div>
-          <span className="font-black text-sm tracking-tight">Glial</span>
-          <span className="text-zinc-400 text-xs ml-1">by Innovize AI</span>
+          <span className="font-semibold text-sm tracking-tight">Glial</span>
+          <span className="text-muted-foreground text-xs ml-1">by Innovize AI</span>
         </div>
 
         {/* Step dots */}
         <div className="flex items-center gap-2">
           {STEPS.map((s, i) => (
             <div key={i} className="flex items-center gap-2">
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold transition-all ${
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold transition-all ${
                 i + 1 < step
                   ? "bg-primary text-primary-foreground"
                   : i + 1 === step
                   ? "border-2 border-primary text-primary"
-                  : "border border-zinc-200 text-zinc-400"
+                  : "border border-border text-muted-foreground"
               }`}>
                 {i + 1 < step ? "✓" : i + 1}
               </div>
               {i < STEPS.length - 1 && (
-                <div className={`w-8 h-px transition-colors ${i + 1 < step ? "bg-primary" : "bg-zinc-200"}`} />
+                <div className={`w-8 h-px transition-colors ${i + 1 < step ? "bg-primary" : "bg-border"}`} />
               )}
             </div>
           ))}
@@ -210,13 +210,13 @@ export default function OnboardingPage() {
 
           {/* Step heading */}
           <div className="mb-6">
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.2em] mb-2">
+            <p className="text-[11px] font-semibold text-primary uppercase tracking-[0.2em] mb-2">
               Step {step} of {STEPS.length}
             </p>
-            <h1 className="text-3xl font-black tracking-tight text-zinc-900 mb-2">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground mb-2">
               {currentStep.title}
             </h1>
-            <p className="text-sm text-zinc-500 leading-relaxed">{currentStep.description}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{currentStep.description}</p>
           </div>
 
           {/* ── Step 1: Brand Identity ── */}
@@ -229,14 +229,14 @@ export default function OnboardingPage() {
                     name="company_name"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5">
-                        <Label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest">
+                        <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                           Company Name
                         </Label>
                         <FormControl>
                           <Input
                             placeholder="Acme Corp"
                             {...field}
-                            className="h-11 bg-zinc-50 border-zinc-200 focus-visible:ring-primary"
+                            className="h-11 bg-muted/50 border-border focus-visible:ring-primary"
                           />
                         </FormControl>
                         <FormMessage />
@@ -248,14 +248,14 @@ export default function OnboardingPage() {
                     name="primary_product"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5">
-                        <Label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest">
+                        <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                           Main Product / Service
                         </Label>
                         <FormControl>
                           <Input
                             placeholder="Enterprise Cloud Storage"
                             {...field}
-                            className="h-11 bg-zinc-50 border-zinc-200 focus-visible:ring-primary"
+                            className="h-11 bg-muted/50 border-border focus-visible:ring-primary"
                           />
                         </FormControl>
                         <FormMessage />
@@ -269,17 +269,17 @@ export default function OnboardingPage() {
                   name="description"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <Label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest">
+                      <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                         Company Bio
                       </Label>
                       <FormControl>
                         <Textarea
                           placeholder="What does your company do at a high level?"
-                          className="min-h-[76px] resize-none bg-zinc-50 border-zinc-200 focus-visible:ring-primary"
+                          className="min-h-[76px] resize-none bg-muted/50 border-border focus-visible:ring-primary"
                           {...field}
                         />
                       </FormControl>
-                      <p className="text-[11px] text-zinc-400">Used as context in your research reports.</p>
+                      <p className="text-[11px] text-muted-foreground">Used as context in your research reports.</p>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -290,13 +290,13 @@ export default function OnboardingPage() {
                   name="product_description"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <Label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest">
+                      <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                       Value Proposition
                       </Label>
                       <FormControl>
                         <Textarea
                           placeholder="What problem does your product solve?"
-                          className="min-h-[76px] resize-none bg-zinc-50 border-zinc-200 focus-visible:ring-primary"
+                          className="min-h-[76px] resize-none bg-muted/50 border-border focus-visible:ring-primary"
                           {...field}
                         />
                       </FormControl>
@@ -305,7 +305,7 @@ export default function OnboardingPage() {
                   )}
                 />
 
-                <Button type="submit" className="w-full h-11 font-bold">
+                <Button type="submit" className="w-full h-11 font-semibold">
                   Continue <ChevronRight className="ml-2 h-4 w-4" />
                 </Button>
               </form>
@@ -400,14 +400,14 @@ export default function OnboardingPage() {
                   name="value_proposition"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <Label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest">
+                      <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                         Custom Pitch Context{" "}
-                        <span className="normal-case font-normal text-zinc-400">(optional)</span>
+                        <span className="normal-case font-normal text-muted-foreground">(optional)</span>
                       </Label>
                       <FormControl>
                         <Textarea
                           placeholder="Any specific angle you want the AI to take?"
-                          className="min-h-[60px] resize-none bg-zinc-50 border-zinc-200 focus-visible:ring-primary"
+                          className="min-h-[60px] resize-none bg-muted/50 border-border focus-visible:ring-primary"
                           {...field}
                         />
                       </FormControl>
@@ -417,9 +417,9 @@ export default function OnboardingPage() {
                 />
 
                 {error && (
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-rose-50 border border-rose-200">
-                    <div className="w-1.5 h-1.5 rounded-full bg-rose-500 flex-shrink-0" />
-                    <p className="text-xs text-rose-600">{error}</p>
+                  <div className="flex items-center gap-2 p-3 rounded-lg bg-error/10 border border-error/25">
+                    <div className="w-1.5 h-1.5 rounded-full bg-error flex-shrink-0" />
+                    <p className="text-xs text-error">{error}</p>
                   </div>
                 )}
 
@@ -428,11 +428,11 @@ export default function OnboardingPage() {
                     type="button"
                     variant="outline"
                     onClick={() => setStep(1)}
-                    className="h-11 px-5 border-zinc-200 text-zinc-600 hover:bg-zinc-50"
+                    className="h-11 px-5 border-border text-muted-foreground hover:bg-muted/50"
                   >
                     <ChevronLeft className="mr-1 h-4 w-4" /> Back
                   </Button>
-                  <Button type="submit" className="flex-1 h-11 font-bold" disabled={isLoading}>
+                  <Button type="submit" className="flex-1 h-11 font-semibold" disabled={isLoading}>
                     {isLoading ? (
                       <><Spinner size="md" className="mr-2" /> Finalizing...</>
                     ) : (
@@ -446,7 +446,7 @@ export default function OnboardingPage() {
 
         </div>
         </div>
-        <p className="text-center text-zinc-400 text-xs py-4">
+        <p className="text-center text-muted-foreground text-xs py-4">
           You can update these settings anytime from your dashboard.
         </p>
       </main>

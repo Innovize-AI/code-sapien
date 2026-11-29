@@ -72,7 +72,7 @@ export default function CompetitorLeadsPage() {
         <DashboardLayout>
             <div className="flex flex-col gap-8 max-w-6xl mx-auto">
                 <div className="flex flex-col gap-2">
-                    <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+                    <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-2">
                         <Users className="w-8 h-8 text-primary" />
                         Competitor Lead Discovery
                     </h1>
@@ -99,8 +99,8 @@ export default function CompetitorLeadsPage() {
                             <CardContent className="p-6">
                                 <div className="flex justify-between items-start mb-4">
                                     <div>
-                                        <h3 className="text-lg font-bold">{lead.name}</h3>
-                                        <p className="text-sm text-muted-foreground italic">"{lead.comment_text}"</p>
+                                        <h3 className="text-lg font-semibold">{lead.name}</h3>
+                                        <p className="text-sm text-muted-foreground">"{lead.comment_text}"</p>
                                     </div>
                                     <div className="flex flex-col items-end gap-2">
                                         <Badge variant="outline">Commented on {lead.competitor}</Badge>

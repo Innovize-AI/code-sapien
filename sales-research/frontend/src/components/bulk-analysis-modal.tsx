@@ -81,12 +81,12 @@ export function BulkAnalysisModal({
                     </div>
 
                     {globalError && (
-                        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
-                            <p className="text-sm font-medium text-red-500 flex items-center gap-2">
+                        <div className="p-4 bg-error/10 border border-error/20 rounded-lg">
+                            <p className="text-sm font-medium text-error flex items-center gap-2">
                                 <XCircle className="w-4 h-4" />
                                 Run Error
                             </p>
-                            <p className="text-sm text-red-500/80 mt-1 ml-6">{globalError}</p>
+                            <p className="text-sm text-error/80 mt-1 ml-6">{globalError}</p>
                         </div>
                     )}
 
@@ -105,8 +105,8 @@ export function BulkAnalysisModal({
                                     <div className="flex shrink-0 items-center">
                                         {lead.status === "pending" && <CircleDashed className="w-4 h-4 text-muted-foreground" />}
                                         {lead.status === "analyzing" && <Spinner size="md" />}
-                                        {lead.status === "completed" && <CheckCircle2 className="w-4 h-4 text-green-500" />}
-                                        {lead.status === "error" && <XCircle className="w-4 h-4 text-red-500" />}
+                                        {lead.status === "completed" && <CheckCircle2 className="w-4 h-4 text-success" />}
+                                        {lead.status === "error" && <XCircle className="w-4 h-4 text-error" />}
                                     </div>
                                 </div>
                                 {lead.status === "analyzing" && lead.progress !== undefined && (
@@ -115,7 +115,7 @@ export function BulkAnalysisModal({
                                     </div>
                                 )}
                                 {lead.error && (
-                                    <p className="text-[10px] text-red-500/80 mt-1 line-clamp-1">{lead.error}</p>
+                                    <p className="text-[10px] text-error/80 mt-1 line-clamp-1">{lead.error}</p>
                                 )}
                             </div>
                         ))}

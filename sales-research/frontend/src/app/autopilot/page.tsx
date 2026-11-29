@@ -331,7 +331,7 @@ export default function AutopilotPage() {
       <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+            <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-3">
               <Zap className="w-8 h-8 text-primary fill-primary/20" />
               Lead Discovery Autopilot
             </h1>
@@ -485,7 +485,7 @@ export default function AutopilotPage() {
                       </Label>
 
                       {apolloRules.length === 0 ? (
-                        <p className="text-xs text-muted-foreground italic p-4 text-center border-2 border-dashed rounded-lg">
+                        <p className="text-xs text-muted-foreground p-4 text-center border-2 border-dashed rounded-lg">
                           No Apollo rules defined yet.
                         </p>
                       ) : (
@@ -509,7 +509,7 @@ export default function AutopilotPage() {
                                 className="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/10 group"
                               >
                                 <div className="flex items-center gap-3">
-                                  <div className="h-7 w-7 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary border border-primary/20">
+                                  <div className="h-7 w-7 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-semibold text-primary border border-primary/20">
                                     {initials}
                                   </div>
                                   <div className="flex flex-col text-xs">
@@ -607,7 +607,7 @@ export default function AutopilotPage() {
 
                     <div className="flex flex-col gap-3 pt-2">
                       {keywordRules.length === 0 ? (
-                        <p className="text-sm text-muted-foreground italic p-4 text-center w-full border-2 border-dashed rounded-lg">
+                        <p className="text-sm text-muted-foreground p-4 text-center w-full border-2 border-dashed rounded-lg">
                           No keywords added yet.
                         </p>
                       ) : (
@@ -629,7 +629,7 @@ export default function AutopilotPage() {
                                   <TooltipProvider>
                                     <Tooltip>
                                       <TooltipTrigger>
-                                        <div className="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary border border-primary/20">
+                                        <div className="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-semibold text-primary border border-primary/20">
                                           {initials}
                                         </div>
                                       </TooltipTrigger>
@@ -706,7 +706,7 @@ export default function AutopilotPage() {
 
                     <div className="grid gap-3 pt-2">
                       {competitors.length === 0 ? (
-                        <p className="text-sm text-muted-foreground italic p-8 text-center w-full border-2 border-dashed rounded-lg">
+                        <p className="text-sm text-muted-foreground p-8 text-center w-full border-2 border-dashed rounded-lg">
                           No competitors being monitored yet.
                         </p>
                       ) : (
@@ -727,7 +727,7 @@ export default function AutopilotPage() {
                                 <TooltipProvider>
                                   <Tooltip>
                                     <TooltipTrigger>
-                                      <div className="h-7 w-7 rounded-full bg-secondary/30 flex items-center justify-center text-[10px] font-bold text-secondary-foreground border border-secondary/20">
+                                      <div className="h-7 w-7 rounded-full bg-secondary/30 flex items-center justify-center text-[10px] font-semibold text-secondary-foreground border border-secondary/20">
                                         {initials}
                                       </div>
                                     </TooltipTrigger>

@@ -56,8 +56,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/generic",
     docsUrl: "#",
     category: "Form",
-    accentColor: "bg-blue-500",
-    iconBg: "bg-blue-500/10 text-blue-500",
+    accentColor: "bg-info",
+    iconBg: "bg-info/10 text-info",
   },
   {
     id: "typeform",
@@ -67,8 +67,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/typeform",
     docsUrl: "https://www.typeform.com/help/a/webhooks-360029581471/",
     category: "Form",
-    accentColor: "bg-zinc-700",
-    iconBg: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
+    accentColor: "bg-muted-foreground",
+    iconBg: "bg-muted-foreground/10 text-muted-foreground",
   },
   {
     id: "calendly",
@@ -78,8 +78,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/calendly",
     docsUrl: "https://help.calendly.com/hc/en-us/articles/223195488-Webhooks",
     category: "Scheduler",
-    accentColor: "bg-orange-500",
-    iconBg: "bg-orange-500/10 text-orange-500",
+    accentColor: "bg-warning",
+    iconBg: "bg-warning/10 text-warning",
   },
   {
     id: "cal",
@@ -89,8 +89,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/cal",
     docsUrl: "https://docs.cal.com/core-features/webhooks",
     category: "Scheduler",
-    accentColor: "bg-zinc-900",
-    iconBg: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
+    accentColor: "inverse",
+    iconBg: "bg-muted-foreground/10 text-muted-foreground",
   },
   {
     id: "convertkit",
@@ -100,8 +100,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/convertkit",
     docsUrl: "https://developers.convertkit.com/#webhooks",
     category: "Email",
-    accentColor: "bg-rose-500",
-    iconBg: "bg-rose-500/10 text-rose-500",
+    accentColor: "bg-error",
+    iconBg: "bg-error/10 text-error",
   },
   {
     id: "hubspot",
@@ -111,8 +111,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/api/webhooks/hubspot",
     docsUrl: "https://developers.hubspot.com/docs/api/overview",
     category: "CRM & Tools",
-    accentColor: "bg-orange-600",
-    iconBg: "bg-orange-500/10 text-orange-600",
+    accentColor: "bg-warning",
+    iconBg: "bg-warning/10 text-warning",
   },
   {
     id: "slack",
@@ -122,8 +122,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "/slack/interactions",
     docsUrl: "https://api.slack.com/messaging/webhooks",
     category: "CRM & Tools",
-    accentColor: "bg-violet-500",
-    iconBg: "bg-violet-500/10 text-violet-500",
+    accentColor: "bg-plum",
+    iconBg: "bg-plum/10 text-plum",
   },
   {
     id: "million_verifier",
@@ -133,8 +133,8 @@ const INTEGRATIONS: IntegrationMetadata[] = [
     webhookPath: "",
     docsUrl: "https://www.millionverifier.com/api-docs/",
     category: "CRM & Tools",
-    accentColor: "bg-emerald-500",
-    iconBg: "bg-emerald-500/10 text-emerald-600",
+    accentColor: "bg-success",
+    iconBg: "bg-success/10 text-success",
   },
 ];
 
@@ -238,7 +238,7 @@ export default function IntegrationsPage() {
               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Plug className="w-4 h-4 text-primary" />
               </div>
-              <h1 className="text-2xl font-black tracking-tight">Integrations</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">Integrations</h1>
             </div>
             <p className="text-sm text-muted-foreground pl-10">
               Connect your tools to automate research and sync your pipeline.
@@ -246,23 +246,23 @@ export default function IntegrationsPage() {
           </div>
           <div className="flex items-center gap-3 pl-10 md:pl-0">
             {connectedCount > 0 ? (
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-success/10 border border-success/20">
+                <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                <span className="text-xs font-semibold text-success">
                   {connectedCount} connected
                 </span>
               </div>
             ) : (
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-                <div className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-                <span className="text-xs font-bold text-zinc-500">None connected</span>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted border border-border">
+                <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40" />
+                <span className="text-xs font-semibold text-muted-foreground">None connected</span>
               </div>
             )}
           </div>
         </div>
 
         {/* Category tabs */}
-        <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl w-fit">
+        <div className="flex items-center gap-1 p-1 bg-muted rounded-xl w-fit">
           {CATEGORIES.map((cat) => {
             const count = cat === "All"
               ? INTEGRATIONS.length
@@ -273,15 +273,15 @@ export default function IntegrationsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeCategory === cat
-                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-sm"
-                    : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {cat}
-                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
                   activeCategory === cat
                     ? "bg-primary/10 text-primary"
-                    : "bg-zinc-200 dark:bg-zinc-600 text-zinc-500 dark:text-zinc-400"
+                    : "bg-border text-muted-foreground"
                 }`}>
                   {count}
                 </span>
@@ -300,19 +300,19 @@ export default function IntegrationsPage() {
             return (
               <div
                 key={app.id}
-                className={`relative rounded-2xl border bg-white dark:bg-zinc-900 overflow-hidden transition-all ${
+                className={`relative rounded-2xl border bg-card overflow-hidden transition-all ${
                   isEnabled
-                    ? "border-zinc-200 dark:border-zinc-700 shadow-sm"
-                    : "border-zinc-100 dark:border-zinc-800"
+                    ? "border-border shadow-sm"
+                    : "border-border"
                 } ${isLocked ? "opacity-60" : ""}`}
               >
                 {/* Accent bar */}
-                <div className={`absolute top-0 left-0 right-0 h-0.5 ${isEnabled ? app.accentColor : "bg-zinc-200 dark:bg-zinc-700"}`} />
+                <div className={`absolute top-0 left-0 right-0 h-0.5 ${isEnabled ? app.accentColor : "bg-border"}`} />
 
                 {/* Trial lock overlay */}
                 {isLocked && (
                   <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                    <Badge className="bg-amber-500 hover:bg-amber-500 text-white border-none gap-1.5 py-1 px-3 shadow-xl text-xs">
+                    <Badge className="bg-warning hover:bg-warning text-on-accent border-none gap-1.5 py-1 px-3 shadow-xl text-xs">
                       <Lock className="w-3 h-3" /> Not available in trial
                     </Badge>
                   </div>
@@ -326,19 +326,19 @@ export default function IntegrationsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-sm text-zinc-900 dark:text-white">{app.name}</h3>
-                        <span className={`text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-md ${
-                          app.category === "Form" ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400" :
-                          app.category === "Scheduler" ? "bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400" :
-                          app.category === "Email" ? "bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400" :
-                          "bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400"
+                        <h3 className="font-semibold text-sm text-foreground">{app.name}</h3>
+                        <span className={`text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded-md ${
+                          app.category === "Form" ? "bg-info/10 text-info" :
+                          app.category === "Scheduler" ? "bg-warning/10 text-warning" :
+                          app.category === "Email" ? "bg-error/10 text-error" :
+                          "bg-plum/10 text-plum"
                         }`}>
                           {app.category}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {isEnabled && (
-                          <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-500">
+                          <span className="flex items-center gap-1 text-[10px] font-semibold text-success">
                             <CheckCircle2 className="w-3 h-3" /> Active
                           </span>
                         )}
@@ -349,7 +349,7 @@ export default function IntegrationsPage() {
                         />
                       </div>
                     </div>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                       {app.description}
                     </p>
                   </div>
@@ -357,19 +357,19 @@ export default function IntegrationsPage() {
 
                 {/* Expanded config */}
                 {isEnabled && (
-                  <div className="border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 px-5 py-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="border-t border-border bg-muted/50 px-5 py-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
 
                     {/* Webhook URL (shown for all integrations that have a path, except config-only ones) */}
                     {app.webhookPath && app.id !== "million_verifier" && (
                       <div className="space-y-1.5">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                        <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                           {app.id === "slack" ? "Interactivity Request URL" : "Webhook URL"}
                         </Label>
                         <div className="flex gap-2">
                           <Input
                             readOnly
                             value={webhookUrl}
-                            className="bg-white dark:bg-zinc-800 text-xs h-8 font-mono border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300"
+                            className="bg-card text-xs h-8 font-mono border-border text-muted-foreground"
                           />
                           <Button
                             size="icon"
@@ -385,45 +385,45 @@ export default function IntegrationsPage() {
 
                     {/* ConvertKit config */}
                     {app.id === "convertkit" && (
-                      <div className="space-y-4 pt-2 border-t border-zinc-200 dark:border-zinc-700">
+                      <div className="space-y-4 pt-2 border-t border-border">
                         <div className="flex items-center justify-between">
-                          <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">API Configuration</Label>
+                          <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">API Configuration</Label>
                           {settings?.kit_api_key && (
-                            <Badge variant="outline" className="text-[9px] h-4 bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
+                            <Badge variant="outline" className="text-[9px] h-4 bg-success/10 text-success border-success/20">
                               Connected
                             </Badge>
                           )}
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div className="space-y-1.5">
-                            <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Public API Key (v3)</Label>
+                            <Label className="text-xs font-semibold text-muted-foreground">Public API Key (v3)</Label>
                             <Input
                               type="password"
                               placeholder="Paste public key..."
-                              className="h-9 text-xs bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                              className="h-9 text-xs bg-card border-border"
                               defaultValue={settings?.kit_api_key || ""}
                               onBlur={(e) => handleSaveKitKey(e.target.value, false)}
                             />
                           </div>
                           <div className="space-y-1.5">
-                            <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">API Secret (v3)</Label>
+                            <Label className="text-xs font-semibold text-muted-foreground">API Secret (v3)</Label>
                             <Input
                               type="password"
                               placeholder="Paste secret key..."
-                              className="h-9 text-xs bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                              className="h-9 text-xs bg-card border-border"
                               defaultValue={settings?.kit_api_secret || ""}
                               onBlur={(e) => handleSaveKitKey(e.target.value, true)}
                             />
                           </div>
                         </div>
-                        <p className="text-[10px] text-zinc-400">Public key lists forms · Secret key tracks activity</p>
+                        <p className="text-[10px] text-muted-foreground">Public key lists forms · Secret key tracks activity</p>
 
                         {settings?.kit_api_key && (
-                          <div className="space-y-3 pt-2 border-t border-zinc-200 dark:border-zinc-700">
+                          <div className="space-y-3 pt-2 border-t border-border">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                                <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Active Forms</Label>
+                                <div className="w-1.5 h-1.5 rounded-full bg-error animate-pulse" />
+                                <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Active Forms</Label>
                               </div>
                               <Button variant="ghost" size="sm" className="h-7 text-[10px]" onClick={loadKitForms} disabled={isLoadingForms}>
                                 {isLoadingForms ? <Spinner size="sm" className="mr-1" /> : <RefreshCw className="w-3 h-3 mr-1" />}
@@ -432,25 +432,25 @@ export default function IntegrationsPage() {
                             </div>
                             <div className="grid gap-2 max-h-[200px] overflow-y-auto">
                               {isLoadingForms && kitForms.length === 0 ? (
-                                <div className="flex items-center justify-center py-6 gap-2 text-zinc-400">
+                                <div className="flex items-center justify-center py-6 gap-2 text-muted-foreground">
                                   <Spinner size="md" />
                                   <span className="text-xs">Fetching forms...</span>
                                 </div>
                               ) : kitForms.length > 0 ? (
                                 kitForms.slice(0, 10).map((form) => (
-                                  <div key={form.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
+                                  <div key={form.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-card border border-border">
                                     <div>
-                                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate max-w-[160px]">{form.name}</p>
-                                      <p className="text-[10px] text-zinc-400">{new Date(form.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</p>
+                                      <p className="text-xs font-semibold text-foreground truncate max-w-[160px]">{form.name}</p>
+                                      <p className="text-[10px] text-muted-foreground">{new Date(form.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</p>
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                       <Badge variant="outline" className="text-[9px] h-4">{form.type}</Badge>
-                                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                      <div className="w-1.5 h-1.5 rounded-full bg-success" />
                                     </div>
                                   </div>
                                 ))
                               ) : (
-                                <p className="text-xs text-zinc-400 text-center py-4 italic">No active forms found in your Kit account.</p>
+                                <p className="text-xs text-muted-foreground text-center py-4">No active forms found in your Kit account.</p>
                               )}
                             </div>
                           </div>
@@ -460,14 +460,14 @@ export default function IntegrationsPage() {
 
                     {/* HubSpot config */}
                     {app.id === "hubspot" && (
-                      <div className="space-y-4 pt-2 border-t border-zinc-200 dark:border-zinc-700">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">HubSpot Configuration</Label>
+                      <div className="space-y-4 pt-2 border-t border-border">
+                        <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">HubSpot Configuration</Label>
                         <div className="space-y-1.5">
-                          <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Private App Access Token</Label>
+                          <Label className="text-xs font-semibold text-muted-foreground">Private App Access Token</Label>
                           <Input
                             type="password"
                             placeholder="pat-na1-..."
-                            className="h-9 text-xs bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                            className="h-9 text-xs bg-card border-border"
                             defaultValue={settings?.hubspot_access_token || ""}
                             onBlur={(e) => {
                               if (settings) {
@@ -480,10 +480,10 @@ export default function IntegrationsPage() {
                             }}
                           />
                         </div>
-                        <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
+                        <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-card border border-border">
                           <div>
-                            <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Automated CRM Sync</p>
-                            <p className="text-[10px] text-zinc-400 mt-0.5">Sync deals, champions and visits every 12 hours.</p>
+                            <p className="text-xs font-semibold text-foreground">Automated CRM Sync</p>
+                            <p className="text-[10px] text-muted-foreground mt-0.5">Sync deals, champions and visits every 12 hours.</p>
                           </div>
                           <Switch
                             checked={settings?.hubspot_sync_enabled}
@@ -503,14 +503,14 @@ export default function IntegrationsPage() {
 
                     {/* Slack config */}
                     {app.id === "slack" && (
-                      <div className="space-y-3 pt-2 border-t border-zinc-200 dark:border-zinc-700">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Slack Configuration</Label>
+                      <div className="space-y-3 pt-2 border-t border-border">
+                        <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Slack Configuration</Label>
                         <div className="space-y-1.5">
-                          <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Incoming Webhook URL</Label>
+                          <Label className="text-xs font-semibold text-muted-foreground">Incoming Webhook URL</Label>
                           <Input
                             type="password"
                             placeholder="https://hooks.slack.com/services/..."
-                            className="h-9 text-xs bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                            className="h-9 text-xs bg-card border-border"
                             defaultValue={settings?.slack_webhook_url || ""}
                             onBlur={(e) => {
                               if (settings) {
@@ -522,21 +522,21 @@ export default function IntegrationsPage() {
                               }
                             }}
                           />
-                          <p className="text-[10px] text-zinc-400">Found under your Slack App → Incoming Webhooks.</p>
+                          <p className="text-[10px] text-muted-foreground">Found under your Slack App → Incoming Webhooks.</p>
                         </div>
                       </div>
                     )}
 
                     {/* Million Verifier config */}
                     {app.id === "million_verifier" && (
-                      <div className="space-y-3 pt-2 border-t border-zinc-200 dark:border-zinc-700">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Million Verifier Configuration</Label>
+                      <div className="space-y-3 pt-2 border-t border-border">
+                        <Label className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Million Verifier Configuration</Label>
                         <div className="space-y-1.5">
-                          <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">API Key</Label>
+                          <Label className="text-xs font-semibold text-muted-foreground">API Key</Label>
                           <Input
                             type="password"
                             placeholder="mv-..."
-                            className="h-9 text-xs bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                            className="h-9 text-xs bg-card border-border"
                             defaultValue={settings?.million_verifier_api_key || ""}
                             onBlur={(e) => {
                               if (settings) {
@@ -548,7 +548,7 @@ export default function IntegrationsPage() {
                               }
                             }}
                           />
-                          <p className="text-[10px] text-zinc-400">Your API key for automated email verification.</p>
+                          <p className="text-[10px] text-muted-foreground">Your API key for automated email verification.</p>
                         </div>
                       </div>
                     )}
@@ -556,17 +556,17 @@ export default function IntegrationsPage() {
                 )}
 
                 {/* Footer */}
-                <div className={`px-5 py-3 flex items-center justify-between border-t ${isEnabled ? "border-zinc-100 dark:border-zinc-800" : "border-transparent"}`}>
+                <div className={`px-5 py-3 flex items-center justify-between border-t ${isEnabled ? "border-border" : "border-transparent"}`}>
                   <a
                     href={app.docsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+                    className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <ExternalLink className="w-3 h-3" /> View docs
                   </a>
                   {!isEnabled && (
-                    <span className="text-[10px] text-zinc-400 font-medium">Toggle to connect</span>
+                    <span className="text-[10px] text-muted-foreground font-medium">Toggle to connect</span>
                   )}
                 </div>
               </div>
@@ -580,8 +580,8 @@ export default function IntegrationsPage() {
             <Info className="w-4 h-4 text-primary" />
           </div>
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">Webhook setup tip</p>
-            <p className="text-xs text-zinc-500 leading-relaxed">
+            <p className="text-sm font-semibold text-foreground">Webhook setup tip</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
               All integrations require at least an <code className="px-1 py-0.5 rounded bg-primary/10 text-primary font-mono text-[11px]">email</code> or{" "}
               <code className="px-1 py-0.5 rounded bg-primary/10 text-primary font-mono text-[11px]">linkedin_url</code> field to trigger analysis.
               Extra fields like job title or use case are automatically detected and used to improve recommendation quality.

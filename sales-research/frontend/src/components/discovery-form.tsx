@@ -1027,7 +1027,7 @@ export function DiscoveryForm({
                       <FormItem>
                         <FormLabel>Keywords</FormLabel>
                         <div className="space-y-2">
-                          <div className="flex flex-wrap gap-2 p-2 border rounded-md bg-white focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                          <div className="flex flex-wrap gap-2 p-2 border rounded-md bg-card focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                             {strings.map((k: string, i: number) => (
                               <Badge
                                 key={i}
@@ -1100,7 +1100,7 @@ export function DiscoveryForm({
                         <FormItem>
                           <FormLabel>Job Title / Keywords</FormLabel>
                           <div className="space-y-2">
-                            <div className="flex flex-wrap gap-2 p-2 border rounded-md bg-white focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                            <div className="flex flex-wrap gap-2 p-2 border rounded-md bg-card focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                               {strings.map((k: string, i: number) => (
                                 <Badge
                                   key={i}
@@ -1371,13 +1371,13 @@ export function DiscoveryForm({
                 <div className="space-y-2 mt-4 p-4 bg-muted/30 rounded-lg border border-dashed">
                   <FormLabel className="flex justify-between items-center">
                     Monitor Competitors
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                    <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
                       {selectedCompetitorUrls.length} Selected
                     </span>
                   </FormLabel>
                   <div className="grid gap-2 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
                     {allCompetitors.length === 0 ? (
-                      <p className="text-xs text-muted-foreground py-2 italic text-center">
+                      <p className="text-xs text-muted-foreground py-2 text-center">
                         No competitors configured. Add some in Settings.
                       </p>
                     ) : (
@@ -1461,7 +1461,7 @@ export function DiscoveryForm({
               </Button>
             </form>
           </Form>
-          {error && <div className="text-red-500 text-sm mt-4">{error}</div>}
+          {error && <div className="text-error text-sm mt-4">{error}</div>}
         </CardContent>
       </Card>
 
@@ -1486,7 +1486,7 @@ export function DiscoveryForm({
               return (
                 <Card
                   key={i}
-                  className={`overflow-hidden transition-colors ${status === "completed" ? "border-green-500/50 bg-green-50/10" : "hover:border-primary/50"}`}
+                  className={`overflow-hidden transition-colors ${status === "completed" ? "border-success/50 bg-success/10" : "hover:border-primary/50"}`}
                 >
                   <CardContent className="p-4 flex items-start gap-4">
                     <div className="flex-1 min-w-0">
@@ -1495,7 +1495,7 @@ export function DiscoveryForm({
                           {lead.is_enriched === false ? (
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <Lock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                              <span className="text-sm font-medium text-muted-foreground truncate italic">
+                              <span className="text-sm font-medium text-muted-foreground truncate">
                                 {lead.name || "Unenriched Lead"}
                               </span>
                             </div>
@@ -1513,7 +1513,7 @@ export function DiscoveryForm({
                             {status === "analyzing" && (
                               <Badge
                                 variant="secondary"
-                                className="text-[9px] h-4 px-1 bg-blue-100 text-blue-700 animate-pulse border-blue-200"
+                                className="text-[9px] h-4 px-1 bg-info/10 text-info animate-pulse border-info/25"
                               >
                                 <Spinner size="xs" className="mr-1" />
                                 Researching...
@@ -1522,7 +1522,7 @@ export function DiscoveryForm({
                             {status === "pending" && (
                               <Badge
                                 variant="secondary"
-                                className="text-[9px] h-4 px-1 bg-gray-100 text-gray-500 border-gray-200"
+                                className="text-[9px] h-4 px-1 bg-muted text-muted-foreground border-border"
                               >
                                 Queued
                               </Badge>
@@ -1538,7 +1538,7 @@ export function DiscoveryForm({
                               status !== "pending" && (
                                 <Badge
                                   variant="secondary"
-                                  className="text-[9px] h-4 px-1 bg-gray-100 text-gray-500 animate-pulse"
+                                  className="text-[9px] h-4 px-1 bg-muted text-muted-foreground animate-pulse"
                                 >
                                   AI Analyzing...
                                 </Badge>
@@ -1554,7 +1554,7 @@ export function DiscoveryForm({
                             {lead.metadata?.is_fit && (
                               <Badge
                                 variant="outline"
-                                className="text-[9px] h-4 px-1 bg-green-50 text-green-700 border-green-200"
+                                className="text-[9px] h-4 px-1 bg-success/10 text-success border-success/25"
                                 title={lead.metadata?.fit_reasoning}
                               >
                                 Fit
@@ -1563,7 +1563,7 @@ export function DiscoveryForm({
                             {lead.metadata?.is_decision_maker && (
                               <Badge
                                 variant="outline"
-                                className="text-[9px] h-4 px-1 bg-blue-50 text-blue-700 border-blue-200"
+                                className="text-[9px] h-4 px-1 bg-info/10 text-info border-info/25"
                               >
                                 Decision Maker
                               </Badge>
@@ -1571,7 +1571,7 @@ export function DiscoveryForm({
                             {lead.metadata?.is_buy_signal && (
                               <Badge
                                 variant="outline"
-                                className="text-[9px] h-4 px-1 bg-violet-50 text-violet-700 border-violet-200"
+                                className="text-[9px] h-4 px-1 bg-plum/10 text-plum border-plum/25"
                               >
                                 Buy Signal
                               </Badge>
@@ -1579,7 +1579,7 @@ export function DiscoveryForm({
                             {lead.metadata?.is_strategic_seller && (
                               <Badge
                                 variant="outline"
-                                className="text-[9px] h-4 px-1 bg-zinc-50 text-zinc-700 border-zinc-200"
+                                className="text-[9px] h-4 px-1 bg-muted/50 text-foreground border-border"
                               >
                                 Strategic Seller
                               </Badge>
@@ -1603,10 +1603,10 @@ export function DiscoveryForm({
                         {lead.metadata?.email_status && (
                           <Badge 
                             variant="outline" 
-                            className={`text-[8px] h-3.5 px-1 py-0 uppercase tracking-tighter font-bold ${
-                              lead.metadata.email_status === 'verified' ? 'bg-green-50 text-green-700 border-green-200' : 
-                              lead.metadata.email_status === 'extrapolated' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-                              'bg-gray-50 text-gray-500 border-gray-200'
+                            className={`text-[8px] h-3.5 px-1 py-0 uppercase tracking-tighter font-semibold ${
+                              lead.metadata.email_status === 'verified' ? 'bg-success/10 text-success border-success/25' : 
+                              lead.metadata.email_status === 'extrapolated' ? 'bg-warning/10 text-warning border-warning/25' :
+                              'bg-muted/50 text-muted-foreground border-border'
                             }`}
                           >
                             {lead.metadata.email_status}
@@ -1620,7 +1620,7 @@ export function DiscoveryForm({
                       </div>
 
                       {lead.metadata?.fit_reasoning && (
-                        <div className="mt-2 text-[10px] text-muted-foreground bg-muted/40 p-2 rounded border border-muted/50 italic leading-relaxed">
+                        <div className="mt-2 text-[10px] text-muted-foreground bg-muted/40 p-2 rounded border border-muted/50 leading-relaxed">
                           <span className="font-semibold not-italic text-primary/70 mr-1">
                             AI Reasoning:
                           </span>
@@ -1630,7 +1630,7 @@ export function DiscoveryForm({
 
                       {lead.comment ? (
                         <div className="space-y-2 mt-1">
-                          <p className="text-[10px] text-muted-foreground italic line-clamp-4 opacity-70 whitespace-pre-line">
+                          <p className="text-[10px] text-muted-foreground line-clamp-4 opacity-70 whitespace-pre-line">
                             "{lead.comment}"
                           </p>
                           {lead.source_post_url &&
@@ -1652,10 +1652,10 @@ export function DiscoveryForm({
                                         href={url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[10px] text-muted-foreground hover:text-blue-600 hover:underline flex items-start gap-1 group/post"
+                                        className="text-[10px] text-muted-foreground hover:text-info hover:underline flex items-start gap-1 group/post"
                                       >
                                         <ExternalLink className="w-2.5 h-2.5 mt-0.5 shrink-0 opacity-40 group-hover/post:opacity-100" />
-                                        <span className="line-clamp-1 italic">
+                                        <span className="line-clamp-1">
                                           "{text}"
                                         </span>
                                       </a>

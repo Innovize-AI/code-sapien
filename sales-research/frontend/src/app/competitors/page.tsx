@@ -63,7 +63,7 @@ export default function CompetitorAnalysisPage() {
         <DashboardLayout>
             <div className="flex flex-col gap-8 max-w-4xl mx-auto">
                 <div className="flex flex-col gap-2">
-                    <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+                    <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-2">
                         <Users className="w-8 h-8 text-primary" />
                         Competitor Analysis
                     </h1>

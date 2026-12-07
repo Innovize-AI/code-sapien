@@ -1,7 +1,7 @@
 substitutions:
   _REGION: us-central1
   _REPO: sales-research
-  _PIPELINE: glial-sales-pipeline
+  _PIPELINE: glial-sales-deploy-pipeline
 
 options:
   logging: CLOUD_LOGGING_ONLY

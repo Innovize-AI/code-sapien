@@ -21,7 +21,7 @@ PROJECT_ID="${GCP_PROJECT:-$(gcloud config get-value project 2>/dev/null)}"
 REGION="${GCP_REGION:-us-central1}"
 REPO="sales-research"
 BRANCH="${DEPLOY_BRANCH:-sales-research-v2}"
-PIPELINE="glial-sales-pipeline"
+PIPELINE="glial-sales-deploy-pipeline"
 
 if [[ -z "$PROJECT_ID" ]]; then
   echo "ERROR: set GCP_PROJECT or run: gcloud config set project YOUR_PROJECT_ID"

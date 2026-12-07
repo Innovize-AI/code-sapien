@@ -1,0 +1,38 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: glial-slack-gateway
+  annotations:
+    run.googleapis.com/minScale: "0"
+    # Public on purpose: Slack cannot sign in. server.js checks Slack's signature.
+    run.googleapis.com/invoker-iam-disabled: "true"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "2"
+        run.googleapis.com/startup-cpu-boost: "true"
+        # CPU stays on after the reply, so the request can still be passed to the backend.
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      containerConcurrency: 40
+      timeoutSeconds: 30
+      serviceAccountName: glial-slack-gateway-sa@innovize-ai.iam.gserviceaccount.com
+      containers:
+        - image: IMAGE_PLACEHOLDER_SLACK_GATEWAY
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          env:
+            - name: BACKEND_URL
+              value: "https://glial-research-backend-service-512561667165.us-central1.run.app"
+            - name: SLACK_SIGNING_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: SLACK_SIGNING_SECRET
+                  key: latest

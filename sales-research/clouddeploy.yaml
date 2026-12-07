@@ -1,0 +1,46 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: CustomTargetType
+metadata:
+  name: cloud-run-multi
+description: Deploys multiple Cloud Run services via gcloud in a single action
+customActions:
+  renderAction: render-cloud-run  # Separate render step
+  deployAction: deploy-cloud-run  # Separate deploy step
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: glial-sales-deploy-pipeline
+description: Glial — backend + frontend to staging, production, then trial
+serialPipeline:
+  stages:
+    - targetId: staging
+    - targetId: production
+    - targetId: trial
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: staging
+description: Cloud Run — us-central1 staging
+requireApproval: false
+customTarget:
+  customTargetType: cloud-run-multi
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: production
+description: Cloud Run — us-central1 production (manual promote required)
+requireApproval: true
+customTarget:
+  customTargetType: cloud-run-multi
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: trial
+description: Cloud Run — us-central1 trial
+requireApproval: false
+customTarget:
+  customTargetType: cloud-run-multi

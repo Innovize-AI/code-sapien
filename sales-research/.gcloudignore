@@ -1,0 +1,27 @@
+.gcloudignore
+.git
+.gitignore
+
+# Python
+backend/.venv
+backend/__pycache__
+backend/**/__pycache__
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.env
+backend/.env.*
+backend/.pytest_cache
+backend/.mypy_cache
+backend/.ruff_cache
+
+# Node
+frontend/node_modules
+frontend/.next
+frontend/.turbo
+frontend/.env
+frontend/.env.*
+
+# Misc
+**/.DS_Store
+/docs
+/scripts

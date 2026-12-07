@@ -1,0 +1,45 @@
+substitutions:
+  _REGION: us-central1
+  _REPO: sales-research
+  _PIPELINE: glial-sales-pipeline
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  # ── 1. Build + push both images, output artifacts.json ──────────────────────
+  - id: build-and-push
+    name: "gcr.io/k8s-skaffold/skaffold:v2.12.0"
+    entrypoint: sh
+    args:
+      - -c
+      - |
+        gcloud auth configure-docker ${_REGION}-docker.pkg.dev --quiet
+        cd /workspace/sales-research
+        skaffold build \
+          --file-output=/workspace/artifacts.json \
+          --tag=$SHORT_SHA
+        # Embed artifacts.json in source dir so the Cloud Deploy render container can read image tags
+        cp /workspace/artifacts.json /workspace/sales-research/artifacts.json
+
+  # ── 2. Create Cloud Deploy release → auto-deploys to staging ────────────────
+  - id: create-release
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    waitFor: [build-and-push]
+    entrypoint: sh
+    args:
+      - -c
+      - |
+        gcloud deploy releases create release-$SHORT_SHA \
+          --delivery-pipeline=${_PIPELINE} \
+          --region=${_REGION} \
+          --source=sales-research \
+          --skaffold-file=skaffold.yaml \
+          --build-artifacts=/workspace/artifacts.json \
+          --project=$PROJECT_ID \
+          --quiet
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/glial-research-backend-image:$SHORT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/glial-research-frontend-image:$SHORT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/glial-slack-gateway-image:$SHORT_SHA

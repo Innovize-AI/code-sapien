@@ -1,0 +1,31 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: glial-research-frontend-service-staging
+  annotations:
+    run.googleapis.com/minScale: "0"
+    run.googleapis.com/invoker-iam-disabled: "false"
+    run.googleapis.com/iap-enabled: "true"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/cpu-throttling: "false"
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 3600
+      serviceAccountName: glial-frontend-sa@innovize-ai.iam.gserviceaccount.com
+      containers:
+        - image: IMAGE_PLACEHOLDER_FRONTEND
+          ports:
+            - name: http1
+              containerPort: 3000
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          env:
+            - name: BACKEND_URL
+              value: "https://glial-research-backend-service-staging-512561667165.us-central1.run.app"

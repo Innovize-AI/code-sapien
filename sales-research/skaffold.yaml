@@ -1,0 +1,159 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: glial-sales-research
+
+build:
+  artifacts:
+    - image: us-central1-docker.pkg.dev/innovize-ai/sales-research/glial-research-backend-image
+      context: backend
+      docker:
+        dockerfile: Dockerfile
+    - image: us-central1-docker.pkg.dev/innovize-ai/sales-research/glial-research-frontend-image
+      context: frontend
+      docker:
+        dockerfile: Dockerfile
+    - image: us-central1-docker.pkg.dev/innovize-ai/sales-research/glial-slack-gateway-image
+      context: slack-gateway
+      docker:
+        dockerfile: Dockerfile
+
+customActions:
+  # ── PHASE 1: RENDER ACTION ──────────────────────────────────────────────────
+  - name: render-cloud-run
+    containers:
+      - name: renderer
+        image: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+        command: ["/bin/bash", "-c"]
+        args:
+          - |
+            set -e
+
+            # Download and extract the source archive uploaded by Cloud Build
+            echo "Source: $CLOUD_DEPLOY_INPUT_GCS_PATH"
+            gsutil cp "$CLOUD_DEPLOY_INPUT_GCS_PATH" /tmp/source.tgz
+            mkdir -p /tmp/source
+            tar -xzf /tmp/source.tgz -C /tmp/source
+            echo "=== Extracted source ===" && ls -la /tmp/source/
+
+            # Determine environment using the correct env var (CLOUD_DEPLOY_TARGET, not TARGET_ID)
+            if [ "$CLOUD_DEPLOY_TARGET" = "production" ]; then
+              ENV_NAME="production"
+            elif [ "$CLOUD_DEPLOY_TARGET" = "trial" ]; then
+              ENV_NAME="trial"
+            else
+              ENV_NAME="staging"
+            fi
+            echo "Target: $CLOUD_DEPLOY_TARGET → ENV: $ENV_NAME"
+
+            # Read image tags from artifacts.json embedded in the source archive by cloudbuild.yaml
+            BACKEND_IMAGE=$(python3 -c "
+            import json
+            d = json.load(open('/tmp/source/artifacts.json'))
+            print(next(b['tag'] for b in d['builds'] if 'glial-research-backend' in b['imageName']))
+            ")
+            FRONTEND_IMAGE=$(python3 -c "
+            import json
+            d = json.load(open('/tmp/source/artifacts.json'))
+            print(next(b['tag'] for b in d['builds'] if 'glial-research-frontend' in b['imageName']))
+            ")
+            echo "Backend image: $BACKEND_IMAGE"
+            echo "Frontend image: $FRONTEND_IMAGE"
+
+            # Copy and patch run-config templates
+            cp /tmp/source/run-configs/$ENV_NAME/backend.yaml /tmp/backend.yaml
+            cp /tmp/source/run-configs/$ENV_NAME/frontend.yaml /tmp/frontend.yaml
+            sed -i "s|IMAGE_PLACEHOLDER_BACKEND|${BACKEND_IMAGE}|g" /tmp/backend.yaml
+            sed -i "s|IMAGE_PLACEHOLDER_FRONTEND|${FRONTEND_IMAGE}|g" /tmp/frontend.yaml
+
+            # Merge manifests into a single file
+            cat /tmp/backend.yaml > /tmp/manifest.yaml
+            echo "---" >> /tmp/manifest.yaml
+            cat /tmp/frontend.yaml >> /tmp/manifest.yaml
+
+            # Slack gateway: only where the environment has a run-config for it (production)
+            if [ -f "/tmp/source/run-configs/$ENV_NAME/slack-gateway.yaml" ]; then
+              GATEWAY_IMAGE=$(python3 -c "
+            import json
+            d = json.load(open('/tmp/source/artifacts.json'))
+            print(next(b['tag'] for b in d['builds'] if 'slack-gateway' in b['imageName']))
+            ")
+              cp /tmp/source/run-configs/$ENV_NAME/slack-gateway.yaml /tmp/slack-gateway.yaml
+              sed -i "s|IMAGE_PLACEHOLDER_SLACK_GATEWAY|${GATEWAY_IMAGE}|g" /tmp/slack-gateway.yaml
+              echo "---" >> /tmp/manifest.yaml
+              cat /tmp/slack-gateway.yaml >> /tmp/manifest.yaml
+            fi
+
+            # Log manifest content for verification
+            echo "=== manifest.yaml ===" && cat /tmp/manifest.yaml
+
+            # Upload rendered manifest and results.json to GCS output path
+            gsutil cp /tmp/manifest.yaml "${CLOUD_DEPLOY_OUTPUT_GCS_PATH}/manifest.yaml"
+            printf '{"resultStatus":"SUCCEEDED","manifestFile":"%s/manifest.yaml","failureMessage":"","metadata":{}}' "${CLOUD_DEPLOY_OUTPUT_GCS_PATH}" > /tmp/results.json
+            gsutil cp /tmp/results.json "${CLOUD_DEPLOY_OUTPUT_GCS_PATH}/results.json"
+
+            echo "Render complete. Output uploaded to $CLOUD_DEPLOY_OUTPUT_GCS_PATH"
+
+  # ── PHASE 2: DEPLOY ACTION ──────────────────────────────────────────────────
+  - name: deploy-cloud-run
+    containers:
+      - name: deployer
+        image: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+        command: ["/bin/bash", "-c"]
+        args:
+          - |
+            set -e
+
+            # Download the rendered manifest uploaded by the render action
+            # For the deploy phase, CLOUD_DEPLOY_INPUT_GCS_PATH points to the render output directory
+            echo "Manifest source: $CLOUD_DEPLOY_INPUT_GCS_PATH"
+            gsutil cp "${CLOUD_DEPLOY_INPUT_GCS_PATH}/manifest.yaml" /tmp/manifest.yaml
+
+            echo "=== manifest.yaml ===" && cat /tmp/manifest.yaml
+
+            # Split the multi-document manifest on '---' dividers
+            csplit -s -f /tmp/service_ -b "%02d.yaml" /tmp/manifest.yaml '/^---$/' '{*}'
+
+            # Remove separator lines so gcloud accepts the files cleanly
+            for f in /tmp/service_*.yaml; do
+              sed -i '/^---$/d' "$f"
+            done
+
+            # Log split files for verification
+            echo "=== service_00.yaml ===" && cat /tmp/service_00.yaml
+            echo "=== service_01.yaml ===" && cat /tmp/service_01.yaml
+
+            # Declaratively replace Cloud Run service definitions
+            echo "Deploying Backend service..."
+            gcloud run services replace /tmp/service_00.yaml --region=us-central1 --project=innovize-ai --quiet
+            BACKEND_SVC=$(grep "^  name:" /tmp/service_00.yaml | awk '{print $2}')
+            gcloud run services add-iam-policy-binding "$BACKEND_SVC" \
+              --member=serviceAccount:glial-frontend-sa@innovize-ai.iam.gserviceaccount.com --role=roles/run.invoker \
+              --region=us-central1 --project=innovize-ai --quiet
+            gcloud run services remove-iam-policy-binding "$BACKEND_SVC" \
+              --member=allUsers --role=roles/run.invoker \
+              --region=us-central1 --project=innovize-ai --quiet || true
+
+            echo "Deploying Frontend service..."
+            gcloud run services replace /tmp/service_01.yaml --region=us-central1 --project=innovize-ai --quiet
+            FRONTEND_SVC=$(grep "^  name:" /tmp/service_01.yaml | awk '{print $2}')
+            gcloud run services add-iam-policy-binding "$FRONTEND_SVC" \
+              --member=serviceAccount:service-512561667165@gcp-sa-iap.iam.gserviceaccount.com --role=roles/run.invoker \
+              --region=us-central1 --project=innovize-ai --quiet
+            gcloud run services remove-iam-policy-binding "$FRONTEND_SVC" \
+              --member=allUsers --role=roles/run.invoker \
+              --region=us-central1 --project=innovize-ai --quiet || true
+
+            if [ -f /tmp/service_02.yaml ]; then
+              echo "Deploying Slack gateway..."
+              gcloud run services replace /tmp/service_02.yaml --region=us-central1 --project=innovize-ai --quiet
+              gcloud run services add-iam-policy-binding "$BACKEND_SVC" \
+                --member=serviceAccount:glial-slack-gateway-sa@innovize-ai.iam.gserviceaccount.com --role=roles/run.invoker \
+                --region=us-central1 --project=innovize-ai --quiet
+            fi
+
+            # Signal success to Cloud Deploy
+            printf '{"resultStatus":"SUCCEEDED","artifactFiles":["%s/manifest.yaml"],"failureMessage":"","skipMessage":"","metadata":{}}' "${CLOUD_DEPLOY_OUTPUT_GCS_PATH}" > /tmp/results.json
+            gsutil cp /tmp/results.json "${CLOUD_DEPLOY_OUTPUT_GCS_PATH}/results.json"
+
+            echo "Deploy complete."

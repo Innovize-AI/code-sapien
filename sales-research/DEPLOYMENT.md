@@ -135,18 +135,18 @@ After validating staging:
 ```bash
 # List releases
 gcloud deploy releases list \
-  --delivery-pipeline=glial-sales-pipeline \
+  --delivery-pipeline=glial-sales-deploy-pipeline \
   --region=us-central1 --project=innovize-ai
 
 # Promote (requires approval in GCP Console)
 gcloud deploy releases promote \
   --release=release-<SHA> \
-  --delivery-pipeline=glial-sales-pipeline \
+  --delivery-pipeline=glial-sales-deploy-pipeline \
   --to-target=production \
   --region=us-central1 --project=innovize-ai
 ```
 
-Or approve directly in GCP Console: Cloud Deploy → `glial-sales-pipeline` → Approve.
+Or approve directly in GCP Console: Cloud Deploy → `glial-sales-deploy-pipeline` → Approve.
 
 ---
 
